@@ -236,6 +236,29 @@
     "conclusion": "The review confirms that ketogenic interventions are metabolically feasible and safe in ADPKD — no adverse effects on lipids, kidney function, or blood pressure. Current evidence supports metabolic feasibility more consistently than renal disease modification. The authors emphasize that longer trials with appropriate comparators are needed before KDIs can be formally recommended. Notably, the review was published before the Juntendo 12-month data (WCN 2026) which subsequently demonstrated significant TKV reduction.",
     "tags": ["systematic review", "meta-analysis", "Greece", "2026", "evidence synthesis", "safety confirmed"]
   },
+  "weimbs-case-series-2026": {
+    "title": "Long-Term Ketogenic Therapy Halts Cyst Progression — Case Series",
+    "subtitle": "Four ADPKD patients with truncating PKD1 mutations show TKV stabilization or reduction over 6 months to 4 years",
+    "type": "observational",
+    "status": "completed",
+    "date": "June 2026",
+    "presentation": "",
+    "publication": "Frontiers in Nutrition",
+    "doi": "10.3389/fnut.2026.1843178",
+    "authors": ["Melina Messing", "Emily Muensterman", "Serena Marcon", "Thomas Weimbs"],
+    "institution": "UC Santa Barbara / Santa Barbara Nutrients",
+    "design": "Retrospective case series of four self-referred individuals (ages 33-71) with genetically confirmed truncating PKD1 variants. All had severe genotypes associated with rapid progression. Intervention periods ranged from 6 months to approximately 4 years. TKV measured via MRI and analyzed with TRACEORG automated segmentation in blinded fashion. Mayo Imaging Classification used to track progression trajectory.",
+    "intervention": "Combined metabolic approach: ketogenic diet (<25-50 g carbs/day, ~75% fat), intermittent fasting (16:8 time-restricted feeding), and KetoCitra supplementation (5.3g BHB, 3.5g citrate, 600mg potassium, 300mg calcium, 250mg magnesium, 51 mEq alkaline base per day). Blood BHB >0.5 mmol/L and glucose <100 mg/dL used as markers of nutritional ketosis.",
+    "results": [
+      {"label": "TKV Trajectory", "value": "Stabilized or reversed in all 4 cases", "detail": "All participants showed downward shifts in Mayo imaging trajectory. One shifted from Class 1C to 1B. Case 4 reversed from +77 mL/year growth to -47 mL/year reduction.", "positive": true},
+      {"label": "eGFR", "value": "Preserved in all cases", "detail": "No decline in kidney function. Case 4 (age 71) showed eGFR improvement from 55.3 to 63 mL/min/1.73 m2 over 3 years.", "positive": true},
+      {"label": "Liver Volume", "value": "Reduced in polycystic liver cases", "detail": "Cases with polycystic liver disease showed liver volume reductions (Case 3: 2,176 to 1,801 mL). Liver growth rate attenuated in Case 4 from +141 to +24 mL/year.", "positive": true},
+      {"label": "Safety", "value": "No serious adverse events", "detail": "No kidney stones despite elevated risk with keto diets. No metabolic acidosis, electrolyte disturbances, or liver dysfunction. Mild transient keto-flu symptoms reported.", "positive": true}
+    ],
+    "comparison": "Spontaneous downward shifts in TKV are not a known feature of ADPKD. Truncating PKD1 variants are associated with the most severe disease course. These results in high-risk genotypes are consistent with the Juntendo 12-month trial data and the Ren-Nu real-world outcomes, extending the evidence to longer intervention durations (up to 4 years).",
+    "conclusion": "This is the longest-duration published data on ketogenic metabolic therapy in ADPKD, with one participant followed for approximately 4 years. All four individuals — carrying the most severe PKD1 genotype class — demonstrated TKV stabilization or reduction and preserved kidney function. The combination of ketogenic diet, intermittent fasting, and KetoCitra supplementation was feasible and well-tolerated long-term. Results are exploratory and hypothesis-generating, supporting the need for prospective controlled trials.",
+    "tags": ["case series", "long-term", "truncating PKD1", "TKV reduction", "KetoCitra", "intermittent fasting", "4-year follow-up"]
+  },
   "nutritional-adequacy-2026": {
     "title": "Nutritional Adequacy of Ketogenic Diets for ADPKD",
     "subtitle": "Well-planned keto diets can meet ADPKD nutritional requirements with minimal supplementation",

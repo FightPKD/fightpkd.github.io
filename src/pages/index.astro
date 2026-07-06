@@ -14,7 +14,7 @@ const totalActiveTrials = activeDrugs + activeTherapies + activeKetoStudies;
 const recruitingCount = drugs.filter(d => d.status === 'recruiting').length;
 const totalDrugs = drugs.length;
 const ketoStudyCount = Object.keys(ketoStudies).length;
-const lastUpdated = 'June 5, 2026';
+const lastUpdated = 'July 6, 2026';
 
 const homepageSchema = {
   "@context": "https://schema.org",
@@ -29,7 +29,7 @@ const homepageSchema = {
     "code": { "@type": "MedicalCode", "code": "Q61.2", "codingSystem": "ICD-10" }
   },
   "specialty": { "@type": "MedicalSpecialty", "name": "Nephrology" },
-  "lastReviewed": "2026-06-05",
+  "lastReviewed": "2026-07-06",
   "mainEntity": {
     "@type": "ItemList",
     "name": "PKD Drug Pipeline",
