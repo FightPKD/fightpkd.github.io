@@ -98,9 +98,94 @@
       "The transdermal patch delivery system offers convenience advantages over tolvaptan's oral dosing and associated water balance challenges. However, dopamine agonists carry their own side effect profile including potential nausea, dizziness, and impulse control issues.",
       "This trial represents yet another novel mechanism entering the PKD pipeline, further diversifying the range of approaches being explored. The trial is currently listed as not yet recruiting, and limited details about trial design, endpoints, and enrollment targets are available."
     ],
-    "relatedDrugs": [],
+    "relatedDrugs": ["rotigotine"],
     "sourceUrl": "https://clinicaltrials.gov/study/NCT06291116",
     "sourceName": "ClinicalTrials.gov",
     "tags": ["rotigotine", "dopamine-agonist", "phase-2", "repurposed", "novel-mechanism"]
+  },
+  {
+    "id": "lanreotide-three-year-trial-negative",
+    "title": "Lanreotide Fails to Slow Kidney Function Decline in 3-Year Trial",
+    "date": "2026-06-19",
+    "category": "clinical-data",
+    "summary": "A three-year randomized, placebo-controlled trial of monthly lanreotide in 144 patients with stage 2/3 ADPKD missed its primary endpoint: measured GFR decline was no different from placebo. An unexpected hypoglycemia signal was also reported.",
+    "body": [
+      "Results published in Kidney International (June 2026) report that lanreotide, a long-acting somatostatin analogue, did not slow kidney function decline in adults with ADPKD and measured GFR of 30-89 mL/min/1.73 m². The French trial (NCT02127437), led by Dominique Joly, randomized patients to monthly lanreotide 120 mg or placebo for three years, with iohexol-clearance measured GFR as the primary endpoint.",
+      "The primary endpoint was not met. The annualized between-arm difference in measured GFR trajectory was -0.3 mL/min/1.73 m² per year (95% CI -3.4 to 2.8). A creatinine-based eGFR analysis did show a +1.2 mL/min/1.73 m² per year difference favoring lanreotide, but that signal was not reproduced by cystatin C-based eGFR or urinary creatinine clearance — consistent with an effect on creatinine physiology rather than on true kidney function.",
+      "Kidney event rates and quality-of-life scores were similar between arms. Gastrointestinal adverse events were more frequent with lanreotide, and hypoglycemia occurred in 11.1% of lanreotide-treated participants versus 1.4% on placebo — a signal the authors flag for monitoring. Enrollment stopped at 144 of 180 planned participants due to slow recruitment.",
+      "Somatostatin analogues have consistently reduced kidney and liver cyst volume in ADPKD without translating that into preserved kidney function, and this trial reinforces that pattern. For patients, the practical takeaway is that volume-based improvements do not automatically mean functional benefit — a caution worth carrying into the interpretation of any TKV-based result."
+    ],
+    "relatedDrugs": [],
+    "sourceUrl": "https://doi.org/10.1016/j.kint.2026.05.018",
+    "sourceName": "Kidney International",
+    "tags": ["lanreotide", "somatostatin-analogue", "negative-result", "phase-3", "GFR"]
+  },
+  {
+    "id": "virta-low-carb-ckd-prevention-study",
+    "title": "Low-Carb Program Linked to 62% Lower Risk of Advanced Kidney Disease",
+    "date": "2026-07-16",
+    "category": "clinical-data",
+    "summary": "A matched analysis of 22,154 adults found that participants in a telehealth carbohydrate-reduction program had 36% lower incidence of new CKD, 43% lower risk of stage 3+, and 62% lower risk of stage 4+ disease — with no increase in kidney-related adverse events.",
+    "body": [
+      "Published in Diabetes, Obesity and Metabolism (July 2026), this study is the largest real-world dataset yet linking carbohydrate restriction to kidney protection. Researchers matched 11,077 adults with type 2 diabetes or obesity enrolled in Virta Health's individualized nutrition therapy 1:1 against usual-care controls drawn from the Komodo Healthcare Map claims database, following both groups for up to five years.",
+      "Participants in the low-carbohydrate program had a lower incidence of new-onset CKD (10.1 vs. 15.6 cases per 1,000 person-years; HR 0.64, 95% CI 0.53-0.77), a 43% lower risk of reaching CKD stage 3 or higher (HR 0.57), and a 62% lower risk of advanced stage 4+ disease (HR 0.38). The advanced-CKD result rests on the fewest events and has the widest confidence interval.",
+      "Renal safety endpoints were reassuring: no increase in kidney stones, metabolic acidosis, diabetic ketoacidosis, or gout. Those are precisely the concerns most often raised about carbohydrate-restricted diets in kidney disease, and this cohort is large enough to detect them.",
+      "The population is type 2 diabetes and obesity, not ADPKD, so the results speak to carbohydrate restriction and kidney function generally rather than to cyst growth. They remain directly relevant to PKD patients: Thomas Weimbs — the lead ADPKD ketosis researcher — is a co-author, and the safety data address the main practical objection to a low-carb approach in kidney disease. The design is observational and claims-based, with diagnoses drawn from billing codes."
+    ],
+    "relatedDrugs": [],
+    "sourceUrl": "https://doi.org/10.1111/dom.71086",
+    "sourceName": "Diabetes, Obesity and Metabolism",
+    "tags": ["low-carbohydrate", "CKD-prevention", "Virta Health", "Weimbs", "real-world-evidence"]
+  },
+  {
+    "id": "bhb-renoprotective-hormone-review",
+    "title": "Weimbs Lab: BHB Is the Active Ingredient in Ketogenic Therapy for PKD",
+    "date": "2026-07-30",
+    "category": "clinical-data",
+    "summary": "A review in the American Journal of Physiology argues that β-hydroxybutyrate acts as a renoprotective signaling hormone in ADPKD — reframing ketogenic therapy around the ketone body itself rather than carbohydrate restriction alone.",
+    "body": [
+      "Jacob Torres, Elizabeth Sharpe and Thomas Weimbs (UC Santa Barbara) published a review on July 30, 2026 in the American Journal of Physiology - Endocrinology and Metabolism making the case that β-hydroxybutyrate (BHB) is the principal renoprotective mediator behind ketogenic metabolic therapy in ADPKD.",
+      "The argument starts from the now well-supported view of ADPKD as a metabolic disease at the cellular level: cyst-lining cells show impaired mitochondrial function and a pathological reliance on glucose metabolism. Ketogenic metabolic therapy — ketogenic diets, intermittent fasting, time-restricted feeding, or exogenous BHB supplementation — targets that vulnerability.",
+      "The authors describe BHB as doing more than substituting for glucose as fuel. They summarize evidence that BHB acts as a signaling molecule with pleiotropic effects: reduced cyst proliferation, inflammation, oxidative stress and fibrosis, alongside improved mitochondrial function. On that basis they characterize it as a renoprotective hormone rather than a metabolic byproduct.",
+      "The review also notes that modern dietary and lifestyle patterns chronically suppress endogenous ketogenesis, which may deprive tissues of BHB's signaling functions. That framing matters practically: it is the rationale for exogenous ketone products such as KetoCitra and for the ketone-supplement trials now running, since the benefit is attributed to BHB exposure rather than to carbohydrate restriction per se. As a narrative review, it synthesizes existing evidence rather than reporting new trial data."
+    ],
+    "relatedDrugs": [],
+    "sourceUrl": "https://doi.org/10.1152/ajpendo.00067.2026",
+    "sourceName": "Am J Physiol Endocrinol Metab",
+    "tags": ["BHB", "ketogenic", "Weimbs", "mechanism", "review"]
+  },
+  {
+    "id": "gsk-enters-pkd-pipeline-gsk4771261",
+    "title": "GSK Quietly Enters the PKD Pipeline with GSK4771261",
+    "date": "2026-07-30",
+    "category": "trial-update",
+    "summary": "GlaxoSmithKline has an 86-participant Phase 1a/1b study of GSK4771261 running in healthy volunteers and ADPKD patients across 23 sites in eight countries. The trial closed to enrollment in July 2026; GSK has not disclosed the drug's mechanism.",
+    "body": [
+      "A Phase 1a/1b study of GSK4771261 (NCT06734234) has been running since December 2024 in healthy participants and people with ADPKD, and moved to active-not-recruiting status in July 2026. It is GSK's first disclosed program in polycystic kidney disease, adding another large pharmaceutical company to a pipeline that now includes Novartis, AstraZeneca, Vertex, AbbVie/Calico and Otsuka.",
+      "The randomized, double-blind, placebo-controlled study enrolls 86 participants across 23 sites in the United States, Canada, the United Kingdom, Germany, France, Spain, Belgium and the Netherlands. Part A tests single ascending doses in healthy volunteers; Part B gives the drug to ADPKD patients, with blood and urine biomarker readouts alongside safety, pharmacokinetics and pharmacodynamics.",
+      "GSK has not disclosed the target or mechanism. The registry entry lists anti-drug antibody (immunogenicity) endpoints, which points to a biologic — an antibody or protein therapeutic — rather than an oral small molecule, though that is an inference from trial design rather than a company statement.",
+      "Study completion is estimated for July 2027. With enrollment closed, the next meaningful signal would be a conference presentation or a decision to advance into Phase 2 — worth watching at ASN Kidney Week and ERA."
+    ],
+    "relatedDrugs": ["gsk4771261"],
+    "sourceUrl": "https://clinicaltrials.gov/study/NCT06734234",
+    "sourceName": "ClinicalTrials.gov",
+    "tags": ["GSK4771261", "GSK", "phase-1", "new-entrant", "biologic"]
+  },
+  {
+    "id": "vx-407-aglow-fully-enrolled",
+    "title": "Vertex Closes Enrollment in VX-407 Phase 2a Trial",
+    "date": "2026-08-11",
+    "category": "trial-update",
+    "summary": "Vertex's AGLOW study of VX-407 — a precision-medicine approach for specific PKD1 variants — is no longer recruiting, with 26 participants enrolled and primary completion estimated for July 2027.",
+    "body": [
+      "The ClinicalTrials.gov record for AGLOW (NCT07161037) was updated in August 2026 to active, not recruiting, with 26 participants enrolled against an initial target of 24. The Phase 2a study began in November 2025 and now has a primary completion estimate of July 2027.",
+      "VX-407 is Vertex's oral candidate for ADPKD patients carrying a specific subset of PKD1 variants. The approach mirrors the company's playbook in cystic fibrosis, where CFTR modulators correct the function of specific mutant proteins rather than treating downstream symptoms. If it works in PKD, it would be the first genotype-targeted therapy for the disease — but by design it would apply only to patients with qualifying variants.",
+      "The trial is small and enrollment closed quickly, which is typical of a variant-restricted proof-of-concept study. For patients, the relevant point is that genetic testing determines eligibility for this class of therapy; knowing your specific PKD1 variant is becoming practically useful rather than merely academic.",
+      "Vertex completed a 159-participant Phase 1 program before this study. With enrollment closed, initial data would be the next milestone."
+    ],
+    "relatedDrugs": ["vx-407"],
+    "sourceUrl": "https://clinicaltrials.gov/study/NCT07161037",
+    "sourceName": "ClinicalTrials.gov",
+    "tags": ["VX-407", "Vertex", "phase-2", "precision-medicine", "PKD1"]
   }
 ]

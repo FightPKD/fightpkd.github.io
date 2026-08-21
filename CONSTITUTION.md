@@ -35,6 +35,13 @@ Add it to the Sources Log section below with:
 | 2026-06-05 | Farabursen | Novartis ERA 2026 press release (May 26, 2026) | Global Phase 3 trial design presented at ERA 2026 Glasgow (Abstract #3398, oral June 4). Phase 3 imminent. |
 | 2026-06-05 | JMKX003142 | ClinicalTrials.gov | Multiple Phase 1 studies registered (NCT07565441, NCT07470177, NCT07463053). DDI study est. start May 2026. |
 | 2026-06-05 | Rotigotine | ClinicalTrials.gov | Phase 2 for ADPKD registered (NCT06291116), dopamine agonist, est. start March 2026. |
+| 2026-08-21 | All drugs | ClinicalTrials.gov API v2 | Full pipeline sweep (records updated since 2026-06-01). VX-407 closed enrollment (n=26, active not recruiting). Bempedoic acid start slipped to Sep 2026. PYC-003 target raised to 166. Completion dates extended: ABBV-CLS-628 (2029-08), AZD1613 (2027-05), dapagliflozin (2030-05), rotigotine (2030-07, first patient May 2026). |
+| 2026-08-21 | GSK4771261 | ClinicalTrials.gov (NCT06734234) | New entry. GSK Phase 1a/1b in healthy volunteers + ADPKD, n=86, 23 sites/8 countries, active not recruiting Jul 2026. Mechanism undisclosed; ADA endpoints imply a biologic (inference, not company-stated). |
+| 2026-08-21 | Hydrochlorothiazide | ClinicalTrials.gov (NCT05373264) | New entry. HYDRO-PROTECT Phase 3, UMC Groningen, n=300, HCTZ 25mg vs placebo on top of tolvaptan. Primary completion 2030-07. |
+| 2026-08-21 | Lanreotide | Kidney International, 10.1016/j.kint.2026.05.018 | Negative 3-year RCT (NCT02127437, n=144): no mGFR benefit; hypoglycemia 11.1% vs 1.4%. Added as news, not added to pipeline. |
+| 2026-08-21 | Keto / BHB | Am J Physiol Endocrinol Metab, 10.1152/ajpendo.00067.2026 | Torres, Sharpe, Weimbs narrative review (Jul 30 2026): BHB as renoprotective signaling hormone. Added to keto-studies + news. |
+| 2026-08-21 | Low-carb / CKD | Diabetes Obes Metab, 10.1111/dom.71086 | Virta VINT matched cohort, n=22,154: HR 0.64 new CKD, 0.57 stage 3+, 0.38 stage 4+; no renal safety signal. Weimbs co-author. Added to keto-studies + news. |
+| 2026-08-21 | Camurus CAM2029 | ClinicalTrials.gov (NCT05281328) | POSITANO Phase 2/3 octreotide SC depot — polycystic *liver* disease (incl. ADPKD-associated). Reviewed and deliberately not added: out of scope for the kidney pipeline. |
 
 ## Data Validation Checklist
 

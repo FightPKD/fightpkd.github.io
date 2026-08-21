@@ -134,7 +134,7 @@ Dedicated research pages for ketogenic/metabolic intervention studies in PKD.
 }
 ```
 
-**Current studies (9):**
+**Current studies (15):**
 - `juntendo-12-month` — WCN 2026, first kidney volume decrease in ADPKD
 - `juntendo-3-month` — ASN 2025, controlled study, -5.01% TKV
 - `cleveland-clinic` — NCT07454174, independent validation (recruiting)
@@ -144,6 +144,15 @@ Dedicated research pages for ketogenic/metabolic intervention studies in PKD.
 - `food-restriction-2016` — First dietary intervention evidence
 - `crystals-citrate-2019` — JCI, rationale for citrate
 - `ketosis-diabetic-ckd` — 262 patients, Virta Health
+- `ohio-state-volek` — Ohio State ketogenic trial (recruiting)
+- `systematic-review-2026` — Metabolism Open, first systematic review of keto in ADPKD
+- `weimbs-case-series-2026` — Frontiers in Nutrition, long-term KMT + exogenous BHB
+- `nutritional-adequacy-2026` — J Nephrol, PKD-Keto meal plans are nutritionally adequate
+- `bhb-renoprotective-hormone-2026` — AJP-Endo review, BHB as renoprotective hormone
+- `virta-ckd-prevention-2026` — Diabetes Obes Metab, 22,154 adults, CKD incidence
+
+Note: narrative and systematic reviews use `type: "post_hoc"` — the keto page and research
+template only render `clinical_trial`, `observational`, `post_hoc`, and `preclinical`.
 
 ## How to Update the Keto Page
 

@@ -281,5 +281,51 @@
     "comparison": "Addresses a key clinical concern: whether ketogenic diets can meet the unique nutritional requirements of ADPKD patients who may have reduced kidney function, stone risk, and electrolyte sensitivities.",
     "conclusion": "This study from the University of Sydney demonstrates that a well-planned ketogenic diet tailored for ADPKD is nutritionally adequate and can be safely adapted for patients with kidney stone or hyperkalemia risk. The authors recommend supplementation of iodine, iron, and zinc for long-term use. This practical guidance supports the clinical implementation of ketogenic interventions being studied in ongoing trials.",
     "tags": ["nutritional adequacy", "meal planning", "Australia", "2026", "practical guidance", "safety"]
+  },
+  "bhb-renoprotective-hormone-2026": {
+    "title": "β-Hydroxybutyrate: A Renoprotective Hormone in PKD",
+    "subtitle": "Weimbs lab review argues BHB itself — not carbohydrate restriction alone — is the active agent behind ketogenic therapy in ADPKD",
+    "type": "post_hoc",
+    "status": "completed",
+    "date": "July 2026",
+    "presentation": "",
+    "publication": "American Journal of Physiology - Endocrinology and Metabolism",
+    "doi": "10.1152/ajpendo.00067.2026",
+    "authors": ["Jacob A. Torres", "Elizabeth H. Sharpe", "Thomas Weimbs"],
+    "institution": "University of California, Santa Barbara",
+    "design": "Narrative review (published July 30, 2026) synthesizing preclinical and clinical evidence on Ketogenic Metabolic Therapy (KMT) in ADPKD and on β-hydroxybutyrate (BHB) as the mediator of its effects.",
+    "intervention": "Covers the full range of KMT approaches: ketogenic diets, intermittent fasting, time-restricted feeding, and supplementation with exogenous BHB.",
+    "results": [
+      {"label": "Core Thesis", "value": "BHB is the mediator", "detail": "The authors argue accumulating evidence points to BHB as the principal renoprotective mediator behind the benefits of ketogenic metabolic therapy — a signaling hormone, not merely an alternative fuel.", "positive": true},
+      {"label": "Metabolic Defect", "value": "Glucose dependence", "detail": "ADPKD is characterized at the cellular level by impaired mitochondrial function and a pathological reliance on glucose metabolism — the vulnerability KMT targets.", "positive": true},
+      {"label": "BHB Signaling", "value": "Pleiotropic", "detail": "Beyond fuel, BHB is described as reducing cyst proliferation, inflammation, oxidative stress and fibrosis while enhancing mitochondrial function.", "positive": true},
+      {"label": "Modern Diets", "value": "Ketogenesis suppressed", "detail": "Chronic suppression of endogenous ketogenesis is common in modern societies due to dietary and lifestyle patterns, potentially depriving tissues of BHB's signaling functions.", "positive": true}
+    ],
+    "comparison": "Complements the 2026 systematic review of ketogenic interventions in ADPKD by shifting focus from the diet as a whole to BHB as the specific active molecule — the rationale behind exogenous ketone products such as KetoCitra and behind the ketone-supplement RCTs now underway.",
+    "conclusion": "This review comes from the lab that produced the original preclinical ADPKD ketosis work (Torres et al., Cell Metabolism 2019). It frames BHB as a renoprotective signaling hormone and positions ketogenic metabolic therapy — whether by diet, fasting, or exogenous BHB — as a safe, non-invasive and potentially disease-modifying intervention in ADPKD. As a narrative review it synthesizes existing evidence rather than adding new trial data.",
+    "tags": ["review", "BHB", "mechanism", "Weimbs", "ketone supplementation", "2026"]
+  },
+  "virta-ckd-prevention-2026": {
+    "title": "Low-Carbohydrate Telehealth Care Cuts CKD Incidence in 11,077 Adults",
+    "subtitle": "Largest real-world dataset yet linking carbohydrate reduction to lower risk of new and advancing chronic kidney disease",
+    "type": "observational",
+    "status": "completed",
+    "date": "July 2026",
+    "presentation": "",
+    "publication": "Diabetes, Obesity and Metabolism",
+    "doi": "10.1111/dom.71086",
+    "authors": ["Shaminie J. Athinarayanan", "Petter Bjornstad", "Priya V. Shanmugam", "Thomas Weimbs", "Adam J. Wolfberg", "Jeff S. Volek", "Jonathan Himmelfarb", "Richard J. Johnson"],
+    "institution": "Virta Health / University of Washington / UC Santa Barbara / Ohio State University / Mount Sinai / University of Colorado Anschutz",
+    "design": "Retrospective, propensity score-matched cohort study using the Komodo Healthcare Map US administrative claims database. 11,077 adults with type 2 diabetes or obesity enrolled in Virta's individualized nutrition therapy (VINT) were matched 1:1 to usual-care controls on demographic, clinical and medication covariates (including kidney-protective drugs), with up to 5 years of follow-up. Cox proportional hazards and Poisson regression models.",
+    "intervention": "Telehealth-delivered individualized nutrition therapy emphasizing carbohydrate reduction, with remote clinician and health coach support.",
+    "results": [
+      {"label": "New-Onset CKD", "value": "36% lower", "detail": "10.1 vs. 15.6 cases per 1,000 person-years; HR 0.64 (95% CI 0.53-0.77), p<0.001.", "positive": true},
+      {"label": "CKD Stage 3+", "value": "43% lower", "detail": "HR 0.57 (95% CI 0.45-0.73), p<0.001.", "positive": true},
+      {"label": "CKD Stage 4+", "value": "62% lower", "detail": "HR 0.38 (95% CI 0.18-0.79) — the advanced-CKD endpoint, based on the smallest number of events and therefore the widest confidence interval.", "positive": true},
+      {"label": "Renal Safety", "value": "No increase", "detail": "No rise in kidney-related adverse events, including kidney stones, metabolic acidosis, diabetic ketoacidosis and gout.", "positive": true}
+    ],
+    "comparison": "Extends the earlier Virta post-hoc analysis in diabetic CKD (262 patients) to a cohort roughly 40 times larger, and moves the endpoint from eGFR slope to hard clinical CKD staging. The population is type 2 diabetes and obesity rather than ADPKD, so it speaks to carbohydrate restriction and kidney protection in general rather than to cyst growth specifically.",
+    "conclusion": "With 22,154 matched adults and up to five years of claims follow-up, this is the largest dataset to date associating a carbohydrate-restricted program with lower incidence and slower progression of chronic kidney disease, and it found no signal of renal harm. Thomas Weimbs — the principal ADPKD ketosis researcher — is a co-author, and the renal safety findings are directly relevant to PKD patients weighing a low-carbohydrate approach. The design is observational and claims-based, so diagnoses come from billing codes rather than lab confirmation.",
+    "tags": ["observational", "CKD prevention", "low-carbohydrate", "Virta Health", "11,077 patients", "claims data"]
   }
 }
