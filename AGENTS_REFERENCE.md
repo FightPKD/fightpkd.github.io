@@ -179,7 +179,8 @@ The keto page (`src/pages/keto.astro`) is a long-form article. To update it:
 | PubMed | https://pubmed.ncbi.nlm.nih.gov/ | Published results, new research |
 | PKD Foundation | https://pkdcure.org/ | Patient-facing news, research updates |
 | EudraCT/CTIS | https://euclinicaltrials.eu/ | European trials not yet on CT.gov |
-| ANZCTR | https://www.anzctr.org.au/ | Australian/NZ trials (PYC-003) |
+| ANZCTR | https://www.anzctr.org.au/ | Australian/NZ trials (PYC-003, Royal Melbourne keto) |
+| Santa Barbara Nutrients | https://santabarbaranutrients.com/blogs/news.atom, /pages/clinical-trials, /pages/publications | KetoCitra/Ren-Nu press releases, trial list (often ahead of registries), Weimbs lab papers |
 | Company press releases | Various | Pipeline updates, acquisition news |
 
 ## Drug Names & Aliases
@@ -292,7 +293,7 @@ The homepage (`src/pages/index.astro`) displays 4 stat cards. Three are computed
 
 2. **Update the number** in `src/pages/index.astro` (search for the `<p>` tag with the number, around line 96).
 
-3. **Update the `lastUpdated` variable** at the top of the file to the current date.
+3. **Update the `lastReviewed` variable** (ISO date) at the top of the file to the current date. It drives both the visible "Last updated" label and the JSON-LD `lastReviewed`. Also bump `lastReviewed` in `keto.astro` when the keto page changes.
 
 The stat card links to this same PubMed URL so users can verify the number themselves.
 
@@ -386,6 +387,7 @@ The news page at `/news` displays timely updates about PKD drug/therapy developm
     "id": "string (kebab-case slug, used in URL)",
     "title": "string (headline)",
     "date": "string (YYYY-MM-DD)",
+    "updated": "string (YYYY-MM-DD, optional — set when correcting an existing article; feeds JSON-LD dateModified)",
     "category": "string (clinical-data | regulatory | trial-update | conference | acquisition | approval)",
     "summary": "string (1-3 sentences for the feed card)",
     "body": ["string array (one string per paragraph for the full article)"],
@@ -490,5 +492,5 @@ The site has SEO infrastructure built into `BaseLayout.astro`. When adding or mo
 
 - **Dynamic colors must use inline `style` attributes**, not Tailwind class interpolation. Astro templates don't support dynamic Tailwind classes (they get purged at build time).
 - **Desktop and mobile views are separate** in PipelineTracker.astro (`hidden md:block` and `md:hidden`). Any visual change must be applied to both.
-- **Homepage `lastUpdated` variable** (line ~9 in index.astro) should be updated whenever data changes.
+- **Homepage `lastReviewed` variable** (top of index.astro) should be updated whenever data changes.
 - **The PubMed URL year filter** in the stat card link must be updated each January (change `2026` to the new year in both the URL and the label text).

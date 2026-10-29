@@ -54,10 +54,10 @@
     "trialName": "PIONEER-PKD",
     "startDate": "2025-11",
     "estimatedCompletion": "2027-05",
-    "mechanism": "PAPPA-1 inhibitor — reduces local IGF signaling that drives cyst growth",
+    "mechanism": "Human monoclonal antibody against PAPPA — blocks IGFBP4 cleavage, reducing the local IGF-1 signaling that drives cyst growth",
     "participants": 40,
     "nctId": "NCT07228364",
-    "notes": "Novel mechanism. SC/IV multiple ascending dose study. Sites in US, UK, China."
+    "notes": "Novel mechanism. SC/IV multiple ascending dose study in ADPKD patients. Sites in US, UK, China. First human results at ASN Kidney Week 2026 (healthy-volunteer study NCT06995820, 8 single-dose cohorts, n=64): no serious adverse events or discontinuations, dose-proportional pharmacokinetics, and suppression of cleaved IGFBP4 lasting more than 100 days, confirming sustained PAPPA inhibition."
   },
   {
     "id": "bempedoic-acid",
@@ -65,14 +65,14 @@
     "company": "University of Vermont (DoD-funded)",
     "companyLocation": "Burlington, VT, USA",
     "phase": 2,
-    "status": "not_yet_recruiting",
+    "status": "recruiting",
     "trialName": "BEAT-PKD",
     "startDate": "2026-09",
     "estimatedCompletion": "2029-09",
     "mechanism": "ACLY inhibitor / AMPK activator — FDA-approved for cholesterol, pro-drug activated in kidney/liver",
     "participants": 120,
     "nctId": "NCT07282821",
-    "notes": "Preclinical data showed cyst growth inhibition in ADPKD models. 180mg daily for 2 years. Start pushed from July to September 2026 per the August 2026 registry record."
+    "notes": "Preclinical data showed cyst growth inhibition in ADPKD models. 180mg daily for 2 years. Recruiting since September 2026 at the University of Vermont, University of Maryland and Tufts Medical Center. Open to rapidly progressive ADPKD (Mayo class 1C–1E, or 1B with documented eGFR decline), eGFR ≥35, ages 18–60, with or without stable tolvaptan."
   },
   {
     "id": "dapagliflozin",
@@ -102,7 +102,7 @@
     "mechanism": "SGLT2 inhibitor — testing safety in ADPKD with or without tolvaptan co-administration",
     "participants": 134,
     "nctId": "NCT06391450",
-    "notes": "Three parallel trials: EMPA-PKD (NCT06391450, Hannover, n=44, Phase 4, active not recruiting), SIDIA (NCT06435858, Graubuenden Switzerland, n=40, recruiting), Colorado Feasibility (NCT05510115, n=50, active not recruiting)."
+    "notes": "Three parallel trials: EMPA-PKD (NCT06391450, Hannover, n=44, Phase 4, active not recruiting), SIDIA (NCT06435858, Graubuenden Switzerland, n=15, completed and published in Clin Kidney J, October 2026), Colorado/Maryland Feasibility (NCT05510115, n=50, published in JASN, October 2026). In the feasibility trial, empagliflozin 25mg was well tolerated, but height-adjusted kidney volume grew faster than on placebo (10.5%/yr vs 5.1%/yr, P=0.001), with no difference in chronic eGFR slope."
   },
   {
     "id": "farabursen",
@@ -117,7 +117,22 @@
     "mechanism": "Anti-miR-17 oligonucleotide — inhibits microRNA-17, restoring polycystin-1/2 protein production to reduce cyst growth. 300mg SC every 2 weeks.",
     "participants": 0,
     "nctId": "",
-    "notes": "Phase 1b (NCT05521191, 68 patients, completed) showed htTKV growth halted (0.05% vs 2.58% placebo). Novartis acquired Regulus for $1.7B (closed Jun 2025). Phase 3 registrational trial design presented at ERA 2026 (Abstract #3398); no Phase 3 NCT ID registered yet."
+    "notes": "Phase 1b (NCT05521191, 68 patients, completed) showed htTKV growth halted (0.05% vs 2.58% placebo). Novartis acquired Regulus for $1.7B (closed Jun 2025). Phase 3 registrational trial design presented at ERA 2026 (Abstract #3398). Novartis's Q3 2026 investor presentation (Oct 27, 2026) lists the Phase 3 first patient dosed as a key study start planned for H2 2026, not yet achieved as of the end of Q3. No Phase 3 registration on ClinicalTrials.gov or the EU CTIS as of late October 2026."
+  },
+  {
+    "id": "gbp-213",
+    "name": "GBP-213",
+    "company": "RenJi Hospital, Shanghai Jiao Tong University",
+    "companyLocation": "Shanghai, China",
+    "phase": 1,
+    "status": "not_yet_recruiting",
+    "trialName": "Early Phase 1 Dose Escalation/Expansion",
+    "startDate": "2026-11",
+    "estimatedCompletion": "2027-07",
+    "mechanism": "Undisclosed. Given as a subcutaneous injection; the registry does not name the target.",
+    "participants": 24,
+    "nctId": "NCT07891364",
+    "notes": "Open-label, non-randomized dose escalation (three dose levels) and expansion study in adults 18–65 with rapidly progressive ADPKD and eGFR 30–100. Tolvaptan, somatostatin analogs and mTOR inhibitors are not allowed within 30 days of dosing. Single site at RenJi Hospital (principal investigator Leyi Gu). Primary endpoint is safety and tolerability, with pharmacokinetics, pharmacodynamics and preliminary efficacy as secondary measures. Follow-up runs to 2028-12."
   },
   {
     "id": "gsk4771261",
@@ -129,10 +144,25 @@
     "trialName": "Phase 1a/1b Single Ascending Dose",
     "startDate": "2024-12",
     "estimatedCompletion": "2027-07",
-    "mechanism": "Undisclosed target. Immunogenicity (anti-drug antibody) endpoints indicate a biologic rather than a small molecule; GSK has not published the mechanism.",
+    "mechanism": "Monoclonal antibody against a novel kidney target (per GSK's pipeline). GSK has not named the target.",
     "participants": 86,
     "nctId": "NCT06734234",
     "notes": "GSK's first disclosed ADPKD programme. Randomised, double-blind, placebo-controlled: Part A in healthy participants, Part B in ADPKD patients, with blood and urine biomarker readouts. 23 sites across the US, Canada, UK, Germany, France, Spain, Belgium and the Netherlands. No longer recruiting as of July 2026."
+  },
+  {
+    "id": "gv-100",
+    "name": "GV-100",
+    "company": "Gilva Therapeutics",
+    "companyLocation": "",
+    "phase": 1,
+    "status": "recruiting",
+    "trialName": "First-in-Human SAD/MAD",
+    "startDate": "2026-06",
+    "estimatedCompletion": "2027-03",
+    "mechanism": "Undisclosed oral drug candidate developed for ADPKD.",
+    "participants": 80,
+    "nctId": "NCT07788014",
+    "notes": "First-in-human, randomized, double-blind, placebo-controlled study in healthy volunteers, run at CMAX Clinical Research in Adelaide, Australia. Four parts: single ascending dose, multiple ascending dose, food effect and drug-drug interaction. No ADPKD patients are enrolled at this stage."
   },
   {
     "id": "hydrochlorothiazide",
@@ -204,10 +234,10 @@
     "trialName": "First-in-Human PKD1",
     "startDate": "2025-04",
     "estimatedCompletion": "2028-11",
-    "mechanism": "Peptide-PMO conjugate antisense therapy targeting PKD1 mutations, delivered IV",
+    "mechanism": "Peptide-oligonucleotide conjugate that blocks the miR-17 binding site on PKD1 mRNA, restoring polycystin-1 (PC1) production while leaving miR-17's other targets untouched. Delivered IV.",
     "participants": 166,
     "nctId": "NCT06714006",
-    "notes": "Three-part study: healthy volunteer SAD, then ADPKD patient SAD and MAD. Sites in Australia/New Zealand. Enrollment target raised from 116 to 166 in 2026."
+    "notes": "PINACLE-1: healthy volunteer SAD, then ADPKD patient SAD, MAD and an open-label extension of up to 24 months. 10 sites in Australia, 1 in New Zealand and 1 in Hong Kong. Enrollment target raised from 116 to 166 in 2026. At ASN Kidney Week 2026, single doses up to 2.4 mg/kg in 18 ADPKD patients showed no treatment-related serious adverse events or discontinuations, a directional increase in urinary PC1 and early TKV changes PYC called directionally encouraging. Multiple-dose and extension data are expected in 2027."
   },
   {
     "id": "rotigotine",
@@ -267,7 +297,7 @@
     "mechanism": "Oral small molecule — likely polycystin-1 modulator/corrector for specific PKD1 gene variants",
     "participants": 26,
     "nctId": "NCT07161037",
-    "notes": "Precision medicine approach analogous to Vertex's CFTR modulators for cystic fibrosis. Phase 1 (159 participants) fully completed. Phase 2a enrollment closed as of August 2026 with 26 participants; primary completion estimated July 2027."
+    "notes": "Precision medicine approach analogous to Vertex's CFTR modulators for cystic fibrosis. Phase 1 (159 participants) fully completed. Phase 2a enrollment closed as of August 2026 with 26 participants; primary completion estimated July 2027. In parallel, Vertex started two healthy-volunteer Phase 1 studies in autumn 2026, an oral contraceptive interaction study (NCT07792408, n=148) and a 14C mass-balance study (NCT07868926, n=8). These are routine steps companies take before a larger registrational program."
   },
   {
     "id": "tolvaptan",

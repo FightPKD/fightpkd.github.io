@@ -73,13 +73,14 @@
     "id": "beat-pkd-bempedoic-acid-approaching",
     "title": "BEAT-PKD: Bempedoic Acid Trial Nears Recruitment Start",
     "date": "2026-05-15",
+    "updated": "2026-10-28",
     "category": "trial-update",
     "summary": "The DoD-funded BEAT-PKD trial testing bempedoic acid in 120 ADPKD patients is approaching its estimated recruitment start date of July 2026, offering a kidney-specific AMPK activator as an alternative to metformin.",
     "body": [
       "The BEAT-PKD trial (NCT07282821) — a Phase 2, randomized, double-blind, placebo-controlled study of bempedoic acid in ADPKD — is approaching its estimated recruitment start date of July 2026. Funded by the U.S. Department of Defense, the trial will enroll 120 patients receiving 180mg bempedoic acid daily for 2 years.",
       "Bempedoic acid (brand name: Nexletol) is already FDA-approved for lowering LDL cholesterol, but researchers at the University of Vermont discovered it has a second, potentially more relevant property for PKD: it's a potent AMPK activator. Unlike metformin — which activates AMPK throughout the body — bempedoic acid is a pro-drug activated specifically in the liver and kidney, potentially offering targeted benefits with fewer GI side effects.",
-      "The primary endpoint is change in Total Kidney Volume (TKV) measured by MRI. AMPK activation in PKD inhibits both mTOR (reducing cell proliferation) and CFTR chloride channels (reducing cyst fluid secretion), addressing two key drivers of cyst growth.",
-      "If successful, bempedoic acid could be prescribed off-label almost immediately since it already has FDA approval and an established safety profile. This makes it one of the faster potential paths to a new PKD treatment option. The trial is expected to complete in 2028."
+      "The primary endpoints are safety and tolerability, with change in eGFR and MRI-measured kidney volume (htTKV) as secondary efficacy endpoints. AMPK activation in PKD inhibits both mTOR (reducing cell proliferation) and CFTR chloride channels (reducing cyst fluid secretion), addressing two key drivers of cyst growth.",
+      "If successful, bempedoic acid could be prescribed off-label almost immediately since it already has FDA approval and an established safety profile. This makes it one of the faster potential paths to a new PKD treatment option. Primary completion is estimated for September 2029."
     ],
     "relatedDrugs": ["bempedoic-acid"],
     "sourceUrl": "https://clinicaltrials.gov/study/NCT07282821",
@@ -158,12 +159,13 @@
     "id": "gsk-enters-pkd-pipeline-gsk4771261",
     "title": "GSK Quietly Enters the PKD Pipeline with GSK4771261",
     "date": "2026-07-30",
+    "updated": "2026-10-29",
     "category": "trial-update",
     "summary": "GlaxoSmithKline has an 86-participant Phase 1a/1b study of GSK4771261 running in healthy volunteers and ADPKD patients across 23 sites in eight countries. The trial closed to enrollment in July 2026; GSK has not disclosed the drug's mechanism.",
     "body": [
       "A Phase 1a/1b study of GSK4771261 (NCT06734234) has been running since December 2024 in healthy participants and people with ADPKD, and moved to active-not-recruiting status in July 2026. It is GSK's first disclosed program in polycystic kidney disease, adding another large pharmaceutical company to a pipeline that now includes Novartis, AstraZeneca, Vertex, AbbVie/Calico and Otsuka.",
       "The randomized, double-blind, placebo-controlled study enrolls 86 participants across 23 sites in the United States, Canada, the United Kingdom, Germany, France, Spain, Belgium and the Netherlands. Part A tests single ascending doses in healthy volunteers; Part B gives the drug to ADPKD patients, with blood and urine biomarker readouts alongside safety, pharmacokinetics and pharmacodynamics.",
-      "GSK has not disclosed the target or mechanism. The registry entry lists anti-drug antibody (immunogenicity) endpoints, which points to a biologic — an antibody or protein therapeutic — rather than an oral small molecule, though that is an inference from trial design rather than a company statement.",
+      "GSK's pipeline now describes GSK4771261 as a monoclonal antibody against a novel kidney target, consistent with the anti-drug antibody (immunogenicity) endpoints in the registry entry. GSK has not named the target.",
       "Study completion is estimated for July 2027. With enrollment closed, the next meaningful signal would be a conference presentation or a decision to advance into Phase 2 — worth watching at ASN Kidney Week and ERA."
     ],
     "relatedDrugs": ["gsk4771261"],
@@ -187,5 +189,125 @@
     "sourceUrl": "https://clinicaltrials.gov/study/NCT07161037",
     "sourceName": "ClinicalTrials.gov",
     "tags": ["VX-407", "Vertex", "phase-2", "precision-medicine", "PKD1"]
+  },
+  {
+    "id": "beat-pkd-bempedoic-acid-now-recruiting",
+    "title": "BEAT-PKD Bempedoic Acid Trial Is Now Recruiting",
+    "date": "2026-09-29",
+    "category": "trial-update",
+    "summary": "The Phase 2 BEAT-PKD trial of bempedoic acid, an FDA-approved cholesterol drug, is now enrolling 120 adults with rapidly progressive ADPKD at three US centers.",
+    "body": [
+      "BEAT-PKD (NCT07282821) moved to recruiting status in September 2026. The Phase 2, randomized, double-blind, placebo-controlled trial will give 120 adults with ADPKD either bempedoic acid 180mg once daily or a matching placebo for two years. The study is led by Kenneth Hallows at the University of Vermont and funded by the U.S. Department of Defense.",
+      "Three sites are listed: the University of Vermont Medical Center (Burlington), the University of Maryland (Baltimore) and Tufts Medical Center (Boston). Participants must be 18–60 with rapidly progressive disease (Mayo Imaging Class 1C–1E, or 1B with documented eGFR decline of more than 3 mL/min/1.73m² per year) and an eGFR of at least 35. People already on a stable dose of tolvaptan can join, which matters because the trial is testing a pathway that could complement tolvaptan rather than replace it. People with diabetes, significant proteinuria or a history of gout are excluded.",
+      "Bempedoic acid is a pro-drug activated mainly in the liver and kidney. It inhibits ATP-citrate lyase and activates AMPK, the cellular energy sensor that is suppressed in ADPKD cyst cells. AMPK activation dampens both cyst-cell growth and cyst fluid secretion.",
+      "The primary endpoints are safety and tolerability. Kidney function (eGFR), MRI kidney volume and ADPKD-specific quality-of-life scores are secondary endpoints that will give the first efficacy signal. Primary completion is estimated for September 2029. Because the drug is already approved, a positive result would have an unusually short path to patients."
+    ],
+    "relatedDrugs": ["bempedoic-acid"],
+    "sourceUrl": "https://clinicaltrials.gov/study/NCT07282821",
+    "sourceName": "ClinicalTrials.gov",
+    "tags": ["bempedoic-acid", "BEAT-PKD", "phase-2", "AMPK", "recruiting"]
+  },
+  {
+    "id": "gv-100-gbp-213-new-adpkd-trials",
+    "title": "Two New ADPKD Drugs Enter Phase 1: GV-100 and GBP-213",
+    "date": "2026-10-23",
+    "category": "trial-update",
+    "summary": "Gilva Therapeutics' oral GV-100 is in first-in-human testing in Australia, and RenJi Hospital in Shanghai has registered an injectable, GBP-213, for rapidly progressive ADPKD.",
+    "body": [
+      "Two new drug candidates for ADPKD have appeared on ClinicalTrials.gov since our last pipeline sweep, bringing the number of drugs we track to 21.",
+      "GV-100 (NCT07788014), from Gilva Therapeutics, is an oral drug developed for ADPKD. Its first-in-human study began in June 2026 at CMAX Clinical Research in Adelaide, Australia, and is enrolling 80 healthy volunteers. The randomized, double-blind, placebo-controlled study has four parts: single and multiple ascending doses, a food-effect arm and a drug-drug interaction arm. Results are expected by March 2027, after which a study in ADPKD patients would be the logical next step.",
+      "GBP-213 (NCT07891364) is a subcutaneous injection being tested directly in ADPKD patients. The early Phase 1 study at RenJi Hospital, Shanghai Jiao Tong University School of Medicine, is expected to start in November 2026. It will enroll 24 adults aged 18–65 with rapidly progressive ADPKD and eGFR between 30 and 100, across three dose-escalation levels and an expansion cohort. Alongside safety, it will measure pharmacodynamics and preliminary efficacy.",
+      "Neither sponsor has published the drug's target or mechanism. We will update both entries as details emerge, typically through a conference abstract or company announcement."
+    ],
+    "relatedDrugs": ["gv-100", "gbp-213"],
+    "sourceUrl": "https://clinicaltrials.gov/study/NCT07788014",
+    "sourceName": "ClinicalTrials.gov",
+    "tags": ["GV-100", "GBP-213", "phase-1", "new-entrant", "pipeline"]
+  },
+  {
+    "id": "royal-melbourne-keto-ketocitra-trial",
+    "title": "Royal Melbourne Hospital Tests Keto Plus KetoCitra in ADPKD",
+    "date": "2026-10-28",
+    "category": "trial-update",
+    "summary": "A 12-week Royal Melbourne Hospital study is testing a low-carb/ketogenic diet with KetoCitra and glucose monitoring in up to 50 adults with ADPKD.",
+    "body": [
+      "The Royal Melbourne Hospital in Australia is running an interventional study of a low-carbohydrate/ketogenic diet combined with ketone supplementation in adults with ADPKD. The trial is led by Professor Karen Dwyer, Director of Nephrology at the Royal Melbourne Hospital and Professor of Nephrology at the University of Melbourne, and is registered on the Australian New Zealand Clinical Trials Registry as ACTRN12625000785404.",
+      "Participants follow a structured low-carb/ketogenic program delivered through the Defeat Diabetes app, which provides meal plans, education and behavioural support. They also take KetoCitra, about 10g twice daily, and wear continuous glucose monitors during the first and third months, with the research team using the glucose data to give personalised feedback.",
+      "The primary outcomes are tolerability, quality of life (AQOL-8D) and kidney function (eGFR) at three months. Secondary outcomes include cystatin C, fasting glucose, insulin resistance (HOMA-IR), HbA1c, glucose variability, lipids, uric acid, liver function and proteinuria.",
+      "This brings the number of clinical trials of ketogenic interventions in ADPKD to five worldwide, alongside Juntendo University, Cleveland Clinic, Ohio State and the Danish KETO-CKD trial. Santa Barbara Nutrients lists the study as recruiting and enrolling up to 50 participants; the registry record has not been updated since July 2025."
+    ],
+    "relatedDrugs": [],
+    "sourceUrl": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389844&isReview=true",
+    "sourceName": "ANZCTR",
+    "tags": ["ketogenic-diet", "KetoCitra", "royal-melbourne", "australia", "recruiting"]
+  },
+  {
+    "id": "empagliflozin-feasibility-trial-jasn-2026",
+    "title": "Empagliflozin Pilot Trial: Kidneys Grew Faster Than Placebo",
+    "date": "2026-10-24",
+    "category": "clinical-data",
+    "summary": "A 12-month randomized trial in 50 ADPKD patients found empagliflozin safe and well tolerated, but kidney volume grew about twice as fast as on placebo.",
+    "body": [
+      "The first randomized trial of an SGLT2 inhibitor in ADPKD to report a full year of kidney volume data has been published in the Journal of the American Society of Nephrology. Researchers at the University of Colorado and the University of Maryland randomized 50 adults aged 18–55 with ADPKD at high risk of progression, none on tolvaptan, to empagliflozin 25mg daily or placebo for 12 months (NCT05510115).",
+      "The trial met its main goals of safety and tolerability: adverse events were similar between groups and 96% of participants in each group tolerated the full dose. But among the secondary outcomes, height-adjusted total kidney volume grew significantly faster on empagliflozin (10.5% per year) than on placebo (5.1% per year; P = 0.001).",
+      "Kidney function showed the expected SGLT2 pattern: a faster acute eGFR drop at one month on empagliflozin (−6.2 vs 0.1 mL/min/1.73m²; P = 0.01), then no difference in eGFR change from months 1 to 12 (P = 0.4). There were no between-group differences in vascular stiffness, copeptin, the kidney injury marker KIM-1 or ADPKD symptom scores.",
+      "The result adds to growing doubts about SGLT2 inhibitors in ADPKD. A separate Swiss crossover study (SIDIA, Clinical Kidney Journal, October 2026) saw copeptin, a marker of vasopressin, rise 26% after two weeks of empagliflozin. Vasopressin is the hormone that drives cyst growth and that tolvaptan blocks. An August 2026 meta-analysis of six small studies concluded that current evidence is insufficient to establish a benefit.",
+      "This was a pilot study, not powered to prove efficacy, and kidney volume was a secondary outcome. The definitive test of the class is the 420-patient STOP-PKD trial of dapagliflozin, which measures long-term kidney function over three years. Until it reports, these findings are a reason for caution about starting an SGLT2 inhibitor specifically to treat ADPKD. Patients already taking one for diabetes, heart failure or other kidney indications should discuss it with their nephrologist rather than stop on their own."
+    ],
+    "relatedDrugs": ["empagliflozin", "dapagliflozin"],
+    "sourceUrl": "https://doi.org/10.1681/ASN.0000001271",
+    "sourceName": "Journal of the American Society of Nephrology",
+    "tags": ["empagliflozin", "SGLT2", "TKV", "JASN", "clinical-data"]
+  },
+  {
+    "id": "kidney-week-2026-keto-advanced-adpkd",
+    "title": "Kidney Week 2026: Keto Therapy Data in Advanced ADPKD",
+    "date": "2026-10-24",
+    "category": "conference",
+    "summary": "At ASN Kidney Week 2026, a patient moved from CKD stage 4 to stage 3b on ketogenic therapy, and Cologne researchers showed how a keto diet reshapes kidney signaling.",
+    "body": [
+      "Ketogenic metabolic therapy featured in several ADPKD abstracts at ASN Kidney Week 2026 in Denver (October 22–25), including the first report of kidney function improving in advanced disease.",
+      "Melina Messing, Emily Muensterman and Thomas Weimbs (UC Santa Barbara and Santa Barbara Nutrients) described a 66-year-old woman with advanced ADPKD who had been on tolvaptan for about 18 years and whose eGFR had fallen from 32 to 20 mL/min/1.73m² between 2023 and June 2025. She joined the Ren-Nu ketogenic program, including daily KetoCitra, in August 2025 while continuing tolvaptan. From June to December 2025, her serum creatinine fell from 2.62 to 1.90 mg/dL and cystatin C from 2.26 to 1.72 mg/L. Her combined eGFR rose from 21.8 to 32.2 mL/min/1.73m², a move from CKD stage 4 to stage 3b in six months. Blood urea nitrogen, phosphorus and uric acid also fell, and she reported marked improvements in energy and quality of life. The authors conclude that meaningful improvement may still be achievable in later-stage ADPKD.",
+      "From Cologne, Marvin Droste, Roman-Ulrich Mueller and colleagues analysed urinary extracellular vesicles, tiny packages of kidney proteins shed into urine, from 40 participants in the KETO-ADPKD trial. The ketogenic diet group showed a strong metabolic signature of adaptation to low glucose. Proteins linked to the kinds of cell death that drive fibrosis were reduced, as were proteins in mTOR signaling, a key growth pathway in cysts. Substantially more proteins changed with the ketogenic diet than with water fasting. This is some of the first molecular evidence from human kidneys of what animal studies have long suggested about how ketosis acts in PKD.",
+      "The Weimbs group also presented its long-term case series of patients on ketogenic therapy with KetoCitra, published earlier this year in Frontiers in Nutrition, which showed stabilization or reduction of kidney volume relative to prior growth trends."
+    ],
+    "relatedDrugs": [],
+    "sourceUrl": "https://www.asn-online.org/education/kidneyweek/2026/program-abstract.aspx?controlId=4558934",
+    "sourceName": "ASN Kidney Week 2026",
+    "tags": ["ketogenic-diet", "KetoCitra", "ASN-2026", "kidney-week", "advanced-ckd"]
+  },
+  {
+    "id": "azd1613-pyc-003-first-data-kidney-week-2026",
+    "title": "First Human Data for AZD1613 and PYC-003 at Kidney Week",
+    "date": "2026-10-23",
+    "category": "conference",
+    "summary": "AstraZeneca's PAPPA antibody AZD1613 and PYC Therapeutics' PYC-003 both reported clean early safety data at ASN Kidney Week 2026, with early signs of target engagement.",
+    "body": [
+      "Two first-in-class ADPKD drugs presented their first human data at ASN Kidney Week 2026 in Denver.",
+      "AZD1613 (AstraZeneca) is a human monoclonal antibody against PAPPA, an enzyme that frees growth-promoting IGF-1 inside cystic kidneys by cleaving its binding protein IGFBP4. In 64 healthy volunteers across eight single-dose cohorts (NCT06995820), there were no serious adverse events or discontinuations and no clinically significant lab, vital-sign or ECG changes. Exposure rose in proportion to dose, and cleaved IGFBP4 — the direct readout of PAPPA activity — stayed suppressed for more than 100 days. That sustained target inhibition is what the ongoing multiple-dose study in ADPKD patients (PIONEER-PKD) is building on.",
+      "PYC-003 (PYC Therapeutics) is an antisense drug that blocks microRNA-17 from binding PKD1 mRNA, aiming to raise production of polycystin-1, the protein that is deficient in ADPKD. In an oral presentation, PYC reported single doses up to 2.4 mg/kg in 18 ADPKD patients in the PINACLE-1 trial (NCT06714006), with no treatment-related serious adverse events or discontinuations. Urinary polycystin-1 showed a directional increase, and early kidney volume changes were described as directionally encouraging but needing confirmation in the repeat-dose cohorts now underway. PYC expects multiple-dose and extension data in 2027 and is describing a registrational Phase 2/3 trial as the next step.",
+      "Both readouts are early and exploratory, but they show two genuinely new approaches clearing the first hurdle. AbbVie/Calico's ANCHOR trial of ABBV-CLS-628, another PAPPA antibody, also presented its design: 240 patients at 72 sites in 12 countries, with no efficacy data yet."
+    ],
+    "relatedDrugs": ["azd1613", "pyc-003", "abbv-cls-628"],
+    "sourceUrl": "https://www.asn-online.org/education/kidneyweek/2026/program-abstract.aspx?controlId=4559669",
+    "sourceName": "ASN Kidney Week 2026",
+    "tags": ["AZD1613", "PYC-003", "ASN-2026", "kidney-week", "phase-1"]
+  },
+  {
+    "id": "farabursen-phase-3-start-q3-2026-update",
+    "title": "Novartis: Farabursen Phase 3 Start Still Planned for 2026",
+    "date": "2026-10-27",
+    "category": "trial-update",
+    "summary": "Novartis's Q3 2026 update shows the farabursen Phase 3 had not dosed its first patient by September 30, but the start remains a planned 2026 milestone.",
+    "body": [
+      "Novartis's Q3 2026 investor presentation, published October 27, lists 'Farabursen ADPKD – PhIII FPFV' (first patient, first visit) among its key study starts planned for the second half of 2026. Other programs on the same slide are marked as started, but the farabursen entry has no status yet, meaning the first patient had not been dosed by the end of September.",
+      "As of late October 2026, the Phase 3 has not appeared on ClinicalTrials.gov or the EU Clinical Trials Information System. Novartis still lists farabursen (CYX082, a miR-17 inhibitor) in its Phase 1 pipeline table, which reflects the completed Phase 1b rather than any setback.",
+      "We have heard community reports that recruitment is starting. Nephrology centres often begin identifying candidates before a trial is publicly listed, so those reports may reflect site preparation. We will update the pipeline as soon as a registry entry or company announcement confirms the trial is open.",
+      "Farabursen remains the most closely watched drug in the ADPKD pipeline after its Phase 1b, in which kidney growth was effectively halted (0.05% vs 2.58% on placebo)."
+    ],
+    "relatedDrugs": ["farabursen"],
+    "sourceUrl": "https://www.novartis.com/sites/novartis_com/files/q3-2026-investor-presentation.pdf",
+    "sourceName": "Novartis Q3 2026 Investor Presentation",
+    "tags": ["farabursen", "novartis", "phase-3", "anti-miR-17", "trial-update"]
   }
 ]

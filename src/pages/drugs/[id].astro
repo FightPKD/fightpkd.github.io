@@ -94,7 +94,7 @@ const pColor = phaseColors[drug.phase] || 'bg-gray-100 text-gray-800 border-gray
         </div>
         <div>
           <p class="text-gray-500 mb-0.5">Location</p>
-          <p class="font-medium text-gray-900">{drug.companyLocation}</p>
+          <p class="font-medium text-gray-900">{drug.companyLocation || 'Undisclosed'}</p>
         </div>
         <div>
           <p class="text-gray-500 mb-0.5">NCT ID</p>
