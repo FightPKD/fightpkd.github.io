@@ -291,7 +291,7 @@ The homepage (`src/pages/index.astro`) displays 4 stat cards. Three are computed
    ```
    Look for the total results count at the top of the search results page.
 
-2. **Update the number** in `src/pages/index.astro` (search for the `<p>` tag with the number, around line 96).
+2. **Update the number** in `src/pages/index.astro` (search for the `<p>` tag with the number followed by `+`, e.g. `652+`).
 
 3. **Update the `lastReviewed` variable** (ISO date) at the top of the file to the current date. It drives both the visible "Last updated" label and the JSON-LD `lastReviewed`. Also bump `lastReviewed` in `keto.astro` when the keto page changes.
 
@@ -415,6 +415,7 @@ The news page at `/news` displays timely updates about PKD drug/therapy developm
 4. Write a concise `summary` (shown on the feed card) and detailed `body` paragraphs (shown on the detail page)
 5. Link `relatedDrugs` to existing drug IDs in `drugs.json` where applicable
 6. The `NewsCard` component and dynamic route `[id].astro` will automatically render it
+7. The homepage "Latest Updates" section automatically shows the 3 articles with the most recent `date`. An article entered with an older `date` will not appear there, so check the homepage after adding news
 
 ### Key Sources for PKD News
 

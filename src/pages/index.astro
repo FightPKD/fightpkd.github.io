@@ -3,6 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import drugs from '../data/drugs.json';
 import therapies from '../data/therapies.json';
 import ketoStudies from '../data/keto-studies.json';
+import news from '../data/news.json';
+import NewsCard from '../components/NewsCard.astro';
+
+const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
 const activeStatuses = ['recruiting', 'not_yet_recruiting', 'active_not_recruiting', 'enrolling_by_invitation'];
 const activeDrugs = drugs.filter(d => activeStatuses.includes(d.status)).length;
@@ -135,6 +139,26 @@ const homepageSchema = {
           </div>
         </div>
       </a>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16" aria-labelledby="latest-updates">
+    <div class="flex items-baseline justify-between mb-6">
+      <h2 id="latest-updates" class="text-2xl font-semibold text-gray-900">Latest Updates</h2>
+      <a href="/news" class="text-primary-600 hover:text-primary-700 font-medium text-sm">All news →</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {latestNews.map((article) => (
+        <NewsCard
+          id={article.id}
+          title={article.title}
+          date={article.date}
+          category={article.category}
+          summary={article.summary}
+          relatedDrugs={article.relatedDrugs}
+          tags={article.tags}
+        />
+      ))}
     </div>
   </section>
 
