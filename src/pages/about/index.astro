@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 ---
 
 <BaseLayout title="About" description="About PKD Cure Tracker — our mission to provide impartial, up-to-date information on PKD research for patients and caregivers.">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <h1 class="text-3xl font-bold text-gray-900 mb-8">About PKD Cure Tracker</h1>
+  <PageHeader title="About PKD Cure Tracker" width="max-w-3xl" />
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <div class="prose prose-gray max-w-none space-y-6 text-gray-600 leading-relaxed">
       <p class="text-lg">

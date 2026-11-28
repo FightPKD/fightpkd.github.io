@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import TherapyCard from '../components/TherapyCard.astro';
 import therapies from '../data/therapies.json';
 
@@ -33,13 +34,10 @@ const therapiesSchema = {
 
 <BaseLayout title="Therapeutic Research" description="Evidence-based therapeutic approaches and lifestyle interventions being studied for PKD." keywords="PKD therapy, ADPKD treatment, ketogenic diet kidney disease, metformin PKD, time restricted eating PKD, water intake PKD">
   <script type="application/ld+json" set:html={JSON.stringify(therapiesSchema)} slot="head" />
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold text-gray-900">Therapeutic Research</h1>
-      <p class="mt-2 text-gray-600">
-        Beyond the drug pipeline — evidence-based dietary, supplement, and lifestyle interventions being studied for PKD/ADPKD.
-      </p>
-    </div>
+  <PageHeader title="Therapeutic Research">
+    Beyond the drug pipeline — evidence-based dietary, supplement, and lifestyle interventions being studied for PKD/ADPKD.
+  </PageHeader>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     {therapiesByCategory.map((category) => (
       <section class="mb-12">

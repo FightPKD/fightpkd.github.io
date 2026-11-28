@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import drugs from '../data/drugs.json';
 import therapies from '../data/therapies.json';
 import ketoStudies from '../data/keto-studies.json';
@@ -34,13 +35,10 @@ const statusColors: Record<string, { bg: string; text: string; dot: string }> = 
 ---
 
 <BaseLayout title="Active Clinical Trials" description="All active clinical trials and studies currently in progress for Polycystic Kidney Disease — drugs, therapies, and metabolic interventions." keywords="PKD clinical trials 2026, ADPKD active studies, polycystic kidney disease research, PKD drug trials in progress">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <header class="mb-10">
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Active Clinical Trials</h1>
-      <p class="text-lg text-gray-600">
-        {totalActive} clinical trials currently in progress for PKD — including drug candidates, metabolic interventions, and lifestyle studies.
-      </p>
-    </header>
+  <PageHeader title="Active Clinical Trials" width="max-w-5xl">
+    {totalActive} clinical trials currently in progress for PKD — including drug candidates, metabolic interventions, and lifestyle studies.
+  </PageHeader>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <!-- Drug Trials -->
     <section class="mb-12">

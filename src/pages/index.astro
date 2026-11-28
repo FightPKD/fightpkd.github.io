@@ -180,10 +180,9 @@ const homepageSchema = {
   </script>
 
   <style>
-    .display { font-weight: 700; letter-spacing: -0.02em; }
-    .ink { background: #0f3f3c; }
     .lead { font-size: clamp(2.25rem, 6vw, 4.75rem); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
-    .chart { --gutter: 0px; }
+    /* End-of-bar labels can run past the right edge on narrow screens; clip rather than scroll the page. */
+    .chart { --gutter: 0px; overflow-x: clip; }
     @media (min-width: 640px) { .chart { --gutter: 11rem; } }
     .overlay {
       position: absolute; top: 1.75rem; bottom: 0; right: 0; left: var(--gutter);
@@ -201,8 +200,8 @@ const homepageSchema = {
 
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="bg-gradient-to-br from-primary-50 to-primary-100/50 rounded-xl p-8 border border-primary-200">
-        <h2 class="text-xl font-semibold text-gray-900 mb-3">Drug Pipeline</h2>
+      <div class="border-t-2 border-gray-900 pt-5">
+        <h2 class="display text-2xl text-gray-900 mb-3">Drug Pipeline</h2>
         <p class="text-gray-600 mb-4">
           Track {totalDrugs} drugs in clinical trials for PKD — from early Phase 1 studies to large Phase 3 trials.
           See which trials are currently enrolling patients.
@@ -215,8 +214,8 @@ const homepageSchema = {
         </a>
       </div>
 
-      <div class="bg-gradient-to-br from-accent-50 to-accent-100/50 rounded-xl p-8 border border-accent-200">
-        <h2 class="text-xl font-semibold text-gray-900 mb-3">Keto & Metabolic Research</h2>
+      <div class="border-t-2 border-gray-900 pt-5">
+        <h2 class="display text-2xl text-gray-900 mb-3">Keto & Metabolic Research</h2>
         <p class="text-gray-600 mb-4">
           {ketoStudyCount} published studies on ketogenic interventions for PKD — including the first trial to show actual kidney volume decrease (Juntendo, WCN 2026).
         </p>
