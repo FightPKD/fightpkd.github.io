@@ -281,29 +281,16 @@ The `PipelineTracker.astro` component uses a bar+circle design per phase. Key ru
 
 The mobile view uses the same system with slightly smaller elements. Both views must always be updated together.
 
-## Homepage Stat Cards
+## Homepage
 
-The 4 stat cards on `index.astro` are clickable links:
-- **Drugs in Pipeline** → `/pipeline`
-- **Currently Recruiting** → `/pipeline?status=recruiting`
-- **Studies In Progress** → `/therapies`
-- **Studies Published in 2026** → PubMed external link (opens in new tab)
+`src/pages/index.astro` opens with two blocks, both computed from the JSON data:
 
-## How to Update Homepage Stats
+- **Lead story** (dark band): the article in `news.json` with the most recent `date` is the headline; the next 4 are listed beside it.
+- **Trial timeline** ("When each trial expects to finish"): one bar per drug in `drugs.json` whose status is not `completed`/`approved`, drawn from `startDate` to `estimatedCompletion`, grouped by phase and colored by status (same colors as `PipelineTracker.astro`). A trial whose `estimatedCompletion` is already in the past is labelled "record not updated".
 
-The homepage (`src/pages/index.astro`) displays 4 stat cards. Three are computed automatically from the JSON data. The fourth — "Studies Published in 2026" — must be updated manually:
+One thing to maintain by hand: **`lastReviewed`** (ISO date) at the top of the file. Update it whenever data changes. It drives the visible "as of" date in the `<h1>` and the JSON-LD `lastReviewed`. Also bump `lastReviewed` in `keto.astro` when the keto page changes.
 
-1. **Fetch the count from PubMed:**
-   ```
-   https://pubmed.ncbi.nlm.nih.gov/?term=polycystic+kidney+disease&filter=dates.2026%2F1%2F1-2026%2F12%2F31
-   ```
-   Look for the total results count at the top of the search results page.
-
-2. **Update the number** in `src/pages/index.astro` (search for the `<p>` tag with the number followed by `+`, e.g. `652+`).
-
-3. **Update the `lastReviewed` variable** (ISO date) at the top of the file to the current date. It drives both the visible "Last updated" label and the JSON-LD `lastReviewed`. Also bump `lastReviewed` in `keto.astro` when the keto page changes.
-
-The stat card links to this same PubMed URL so users can verify the number themselves.
+The timeline axis sizes itself from the data, and the "Today" line follows the visitor's date. The "record not updated" labels are decided at build time, so they only change when the site is redeployed.
 
 ## Update Frequency Recommendation
 
@@ -318,7 +305,7 @@ The stat card links to this same PubMed URL so users can verify the number thems
 ```
 src/
 ├── pages/
-│   ├── index.astro          (home page with stats)
+│   ├── index.astro          (home page: lead story + trial timeline)
 │   ├── pipeline.astro       (drug pipeline dashboard)
 │   ├── phases.astro         (interactive clinical trial phases explainer)
 │   ├── drugs/
@@ -423,7 +410,7 @@ The news page at `/news` displays timely updates about PKD drug/therapy developm
 4. Write a concise `summary` (shown on the feed card) and detailed `body` paragraphs (shown on the detail page)
 5. Link `relatedDrugs` to existing drug IDs in `drugs.json` where applicable
 6. The `NewsCard` component and dynamic route `[id].astro` will automatically render it
-7. The homepage "Latest Updates" section automatically shows the 3 articles with the most recent `date`. An article entered with an older `date` will not appear there, so check the homepage after adding news
+7. The homepage automatically shows the 5 articles with the most recent `date` (the newest as the headline). An article entered with an older `date` will not appear there, so check the homepage after adding news
 
 ### Key Sources for PKD News
 
