@@ -5,6 +5,21 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 
 const recruitingDrugs = drugs.filter(d => d.status === 'recruiting');
 const totalRecruiting = recruitingDrugs.length;
+
+// `recruitment` is written by scripts/update-recruitment.mjs from ClinicalTrials.gov.
+const countryCounts: Record<string, number> = {};
+for (const d of recruitingDrugs) for (const c of d.recruitment?.countries ?? []) countryCounts[c] = (countryCounts[c] ?? 0) + 1;
+const countries = Object.keys(countryCounts).sort();
+const checkedIso = recruitingDrugs.map(d => d.recruitment?.checked ?? '').sort().at(-1);
+const checked = checkedIso && new Date(`${checkedIso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+const years = (s: string) => s.replace(' Years', '');
+function ageLabel(min?: string | null, max?: string | null) {
+  if (min && max) return `Ages ${years(min)}–${years(max)}`;
+  if (min) return `Ages ${years(min)}+`;
+  if (max) return `Ages up to ${years(max)}`;
+  return null;
+}
 ---
 
 <BaseLayout title="Currently Recruiting Trials" description="PKD clinical trials currently recruiting patients. Find enrollment links and eligibility information." keywords="PKD clinical trials recruiting, ADPKD trial enrollment, polycystic kidney disease study volunteer, PKD drug trial sign up">
@@ -12,7 +27,7 @@ const totalRecruiting = recruitingDrugs.length;
     <header class="mb-10">
       <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Currently Recruiting</h1>
       <p class="text-lg text-gray-600">
-        {totalRecruiting} drug trials actively seeking PKD patients. Links go directly to ClinicalTrials.gov enrollment pages.
+        {totalRecruiting} PKD drug trials recruiting in {countries.length} countries. Pick your country to see which ones have open sites near you.
       </p>
     </header>
 
@@ -32,17 +47,35 @@ const totalRecruiting = recruitingDrugs.length;
     <section class="mb-12">
       <h2 class="text-2xl font-semibold text-gray-900 mb-2 flex items-center gap-2">
         <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
-        Drug Trials Enrolling Patients ({recruitingDrugs.length})
+        Drug Trials Recruiting Now ({recruitingDrugs.length})
       </h2>
       <p class="text-sm text-gray-500 mb-5">Click "View on ClinicalTrials.gov" for eligibility criteria, locations, and contact information</p>
+
+      {countries.length > 0 && (
+        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-5">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <label for="country-filter" class="text-sm font-medium text-gray-900">Show trials with open sites in</label>
+            <select id="country-filter" class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+              <option value="">All countries</option>
+              {countries.map((c) => <option value={c}>{c} ({countryCounts[c]})</option>)}
+            </select>
+            <span id="country-count" class="text-sm text-gray-600" aria-live="polite"></span>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">
+            Countries with at least one site listed as recruiting on ClinicalTrials.gov, checked {checked}. Sites open and close, so confirm on the trial's page.
+          </p>
+        </div>
+      )}
+
       <div class="space-y-4">
         {recruitingDrugs.map((drug) => (
-          <div class="bg-white border border-gray-200 rounded-xl p-5 hover:border-emerald-200 transition-colors">
+          <div data-trial data-countries={(drug.recruitment?.countries ?? []).join('|')} class="bg-white border border-gray-200 rounded-xl p-5 hover:border-emerald-200 transition-colors">
             <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 mb-1">
                   <a href={`/drugs/${drug.id}`} class="font-semibold text-gray-900 hover:text-primary-600 transition-colors">{drug.name}</a>
                   <span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">Phase {drug.phase}</span>
+                  {drug.healthyVolunteersOnly && <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full text-xs font-medium">Healthy volunteers only — not open to PKD patients</span>}
                 </div>
                 <p class="text-sm text-gray-600 mb-2">{drug.mechanism.split('—')[0].trim()}</p>
                 <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
@@ -51,6 +84,23 @@ const totalRecruiting = recruitingDrugs.length;
                   {drug.participants > 0 && <span>{drug.participants} participants</span>}
                   {drug.estimatedCompletion && <span>Est. completion: {drug.estimatedCompletion}</span>}
                 </div>
+                {drug.recruitment && (
+                  <div class="mt-3 pt-3 border-t border-gray-100 text-sm text-gray-700 space-y-1">
+                    <p>
+                      <span class="font-medium text-gray-900">{drug.recruitment.sites} open {drug.recruitment.sites === 1 ? 'site' : 'sites'}:</span>
+                      {' '}{drug.recruitment.countries.join(', ') || 'none listed yet'}
+                    </p>
+                    <p class="text-xs text-gray-500">
+                      {[
+                        ageLabel(drug.recruitment.minAge, drug.recruitment.maxAge),
+                        drug.recruitment.sex === 'FEMALE' && 'Women only',
+                        drug.recruitment.sex === 'MALE' && 'Men only',
+                        drug.recruitment.healthyVolunteers && !drug.healthyVolunteersOnly && 'Accepts healthy volunteers',
+                        'other eligibility criteria apply',
+                      ].filter(Boolean).join(' · ')}
+                    </p>
+                  </div>
+                )}
               </div>
               <div class="flex flex-col gap-2 shrink-0">
                 {drug.nctId && (
@@ -76,3 +126,28 @@ const totalRecruiting = recruitingDrugs.length;
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const select = document.getElementById('country-filter') as HTMLSelectElement | null;
+  const count = document.getElementById('country-count');
+  const trials = document.querySelectorAll<HTMLElement>('[data-trial]');
+
+  function apply() {
+    const country = select!.value;
+    let shown = 0;
+    trials.forEach((t) => {
+      t.hidden = !!country && !t.dataset.countries!.split('|').includes(country);
+      if (!t.hidden) shown++;
+    });
+    count!.textContent = country ? `${shown} of ${trials.length} trials` : '';
+    // Keep the choice in the URL so the filtered list can be shared.
+    history.replaceState(null, '', country ? `?country=${encodeURIComponent(country)}` : location.pathname);
+  }
+
+  if (select) {
+    const wanted = new URLSearchParams(location.search).get('country');
+    if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+    select.addEventListener('change', apply);
+    apply();
+  }
+</script>
