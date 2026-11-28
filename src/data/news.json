@@ -1,5 +1,39 @@
 [
   {
+    "id": "gsk4771261-reopens-recruitment-november-2026",
+    "title": "GSK's ADPKD Antibody Trial Is Recruiting Again in Eight Countries",
+    "date": "2026-11-25",
+    "category": "trial-update",
+    "summary": "The Phase 1 trial of GSK4771261, listed as closed to enrollment since July, is recruiting again according to a ClinicalTrials.gov update posted November 25, 2026. Twenty-one sites are open across the US, Canada and six European countries.",
+    "body": [
+      "GSK's first ADPKD programme has reopened enrollment. The ClinicalTrials.gov record for the Phase 1 study of GSK4771261 (NCT06734234), posted November 25, 2026, lists the study as recruiting. The same record had shown it as active but not recruiting since July 2026.",
+      "Of the 23 sites on the record, 21 are listed as recruiting: Rochester in the United States; London (Ontario), Toronto and Montreal in Canada; Cambridge, Exeter, London and Newcastle upon Tyne in the United Kingdom; Barcelona and Madrid in Spain; Brest and Paris in France; Brussels, Ghent and Leuven in Belgium; Leiden and Groningen in the Netherlands; and Lübeck in Germany. The Cologne and Rotterdam sites are marked completed.",
+      "The study is a randomised, double-blind, placebo-controlled, single ascending dose trial with a target of 86 participants. Part A enrols healthy participants and Part B enrols people with ADPKD. The registry does not say which part is currently enrolling, so anyone interested should ask a study site directly. The estimated completion date has moved from July 2027 to October 2027.",
+      "GSK describes GSK4771261 as a monoclonal antibody against a novel kidney target and has not named the target. No human data have been published. A separate study in 30 healthy participants aged 25 to 55 (NCT07600450) is also recruiting."
+    ],
+    "relatedDrugs": ["gsk4771261"],
+    "sourceUrl": "https://clinicaltrials.gov/study/NCT06734234",
+    "sourceName": "ClinicalTrials.gov",
+    "tags": ["GSK4771261", "GSK", "phase-1", "recruiting", "monoclonal-antibody"]
+  },
+  {
+    "id": "carb-restricted-plant-dominant-diet-trial-israel",
+    "title": "Israeli Crossover Trial Tests a Carb-Restricted, Plant-Dominant Diet in ADPKD",
+    "date": "2026-11-12",
+    "category": "trial-update",
+    "summary": "A randomized crossover trial at Shamir Medical Center in Israel is testing whether 12 weeks of a carbohydrate-restricted, plant-dominant diet lowers urinary MCP-1, a marker of kidney inflammation, in 36 adults with ADPKD.",
+    "body": [
+      "A new dietary trial in ADPKD is under way in Israel. The study, registered on ClinicalTrials.gov as NCT07651397 and sponsored by Assaf-Harofeh (Shamir) Medical Center, started in September 2026 and has a target of 36 adults with ADPKD. It is enrolling by invitation, so it is not open to the public.",
+      "The design is a randomized, open-label crossover: each participant spends 12 weeks on a carbohydrate-restricted, plant-dominant diet and 12 weeks on their usual diet, in random order, with a washout period between the two.",
+      "The primary outcome is the urinary MCP-1/creatinine ratio. MCP-1 is an inflammatory signal that has been linked to disease progression in ADPKD. Secondary outcomes cover metabolic parameters, insulin resistance, dietary adherence and safety. The trial does not measure kidney volume, and the investigators describe it as a source of preliminary data for future studies.",
+      "The estimated completion date is January 2029. This is a different approach from the ketogenic trials tracked on this site: the registry describes carbohydrate restriction, not ketosis, and does not report a ketone target."
+    ],
+    "relatedDrugs": [],
+    "sourceUrl": "https://clinicaltrials.gov/study/NCT07651397",
+    "sourceName": "ClinicalTrials.gov",
+    "tags": ["diet", "carbohydrate-restriction", "plant-dominant", "MCP-1", "crossover-trial"]
+  },
+  {
     "id": "juntendo-12-month-keto-results-wcn-2026",
     "title": "Landmark Result: Ketogenic Therapy Shrinks Polycystic Kidneys in 12-Month Trial",
     "date": "2026-05-28",
