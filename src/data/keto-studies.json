@@ -177,6 +177,7 @@
     "title": "Sustained Ketosis Improves Kidney Function in Diabetic CKD",
     "subtitle": "Post-hoc analysis shows dose-response between ketosis levels and eGFR improvement in type 2 diabetes",
     "type": "post_hoc",
+    "nonPkd": true,
     "status": "completed",
     "date": "June 2025",
     "presentation": "",
@@ -216,7 +217,7 @@
   "systematic-review-2026": {
     "title": "Systematic Review: Ketogenic Dietary Interventions for ADPKD",
     "subtitle": "First comprehensive synthesis of all human keto-ADPKD studies confirms metabolic feasibility, calls for longer trials",
-    "type": "post_hoc",
+    "type": "review",
     "status": "completed",
     "date": "March 2026",
     "presentation": "",
@@ -285,7 +286,7 @@
   "bhb-renoprotective-hormone-2026": {
     "title": "β-Hydroxybutyrate: A Renoprotective Hormone in PKD",
     "subtitle": "Weimbs lab review argues BHB itself — not carbohydrate restriction alone — is the active agent behind ketogenic therapy in ADPKD",
-    "type": "post_hoc",
+    "type": "review",
     "status": "completed",
     "date": "July 2026",
     "presentation": "",
@@ -309,6 +310,7 @@
     "title": "Low-Carbohydrate Telehealth Care Cuts CKD Incidence in 11,077 Adults",
     "subtitle": "Largest real-world dataset yet linking carbohydrate reduction to lower risk of new and advancing chronic kidney disease",
     "type": "observational",
+    "nonPkd": true,
     "status": "completed",
     "date": "July 2026",
     "presentation": "",
