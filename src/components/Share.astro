@@ -1,0 +1,47 @@
+---
+// Share row for detail pages (news, drug, study). "Share" opens the system share sheet where
+// the browser has one (phones, Safari, Chrome) and copies the link otherwise.
+// Pass `print` to add "Print for your doctor"; the print layout itself lives in global.css.
+interface Props {
+  print?: boolean;
+}
+
+const { print = false } = Astro.props;
+const btn = 'px-5 py-3 rounded-lg font-medium transition-colors cursor-pointer';
+---
+
+<p class="mt-10 flex flex-col sm:flex-row gap-3 print:hidden">
+  <button type="button" data-share class={`${btn} bg-gray-900 text-white hover:bg-gray-700`}>Share this page</button>
+  {print && (
+    <button type="button" data-print class={`${btn} border border-gray-300 text-gray-900 hover:bg-gray-100`}>Print for your doctor</button>
+  )}
+</p>
+
+<script>
+  const track = (method: string) =>
+    (window as any).gtag?.('event', 'share', { method, item_id: location.pathname });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: document.title, url });
+          track('native');
+        } else {
+          await navigator.clipboard.writeText(url);
+          track('copy');
+          const label = btn.textContent;
+          btn.textContent = 'Link copied';
+          setTimeout(() => { btn.textContent = label; }, 2000);
+        }
+      } catch {
+        // Share sheet dismissed, or clipboard blocked: nothing to do.
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-print]').forEach((btn) => {
+    btn.addEventListener('click', () => { track('print'); window.print(); });
+  });
+</script>

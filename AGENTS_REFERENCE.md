@@ -341,6 +341,14 @@ Every page except the homepage opens with `src/components/PageHeader.astro`: a d
 - The shared classes live in `src/styles/global.css`: `.ink` (dark band, also used by the footer), `.display` (heavy, tight headings), `.page-title`, `.ink-link` (links inside a dark band).
 - Drug pages (`drugs/[id].astro`) show a start-to-completion bar in the header for trials that are not completed/approved. Its "time until completion" text is computed at build time.
 
+## Share and Print
+
+Detail pages (`news/[id]`, `drugs/[id]`, `research/[id]`) end with `src/components/Share.astro`. "Share this page" opens the system share sheet where the browser has one and copies the link otherwise. `<Share print />` adds "Print for your doctor" (drug and study pages).
+
+- The print layout is the `@media print` block in `src/styles/global.css`: it hides everything outside `<main>`, turns the dark band black-on-white, and prints the address after external links. It applies to every page, so add `print:hidden` to anything new that should stay off paper.
+- Each click sends a GA `share` event with `method` = `native`, `copy` or `print`.
+- New detail-page templates should include `<Share />`.
+
 ## Update Frequency Recommendation
 
 - **News page:** Weekly or biweekly — timely updates on drugs, trials, conferences
@@ -373,6 +381,7 @@ src/
 │   ├── PipelineTracker.astro (the /pipeline list: phase groups, expandable drug rows)
 │   ├── TherapyCard.astro    (renders one therapy entry)
 │   ├── NewsletterSignup.astro (Kit form, compact or full-width mode)
+│   ├── Share.astro          (share + print buttons on detail pages)
 │   ├── Header.astro         (navigation)
 │   └── Footer.astro
 ├── data/
