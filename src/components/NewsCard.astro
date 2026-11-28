@@ -38,8 +38,7 @@ const drugNames = relatedDrugs.map(drugId => {
 <!-- One row of the news list: date and category on the left, story on the right. -->
 <article class="grid sm:grid-cols-[9rem_1fr] gap-x-6 gap-y-2 border-t border-gray-200 first:border-t-0 py-7">
   <p class="text-sm text-gray-500 sm:pt-1.5">
-    <time datetime={date} class="text-gray-900 font-medium">{formattedDate}</time>
-    <span class="sm:block"><span class="sm:hidden">, </span>{categoryLabels[category] || category}</span>
+    <time datetime={date} class="text-gray-900 font-medium">{formattedDate}</time><span class="sm:hidden">, </span><span class="sm:block">{categoryLabels[category] || category}</span>
   </p>
 
   <div>

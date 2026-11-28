@@ -41,6 +41,7 @@ const statusColors: Record<string, { bg: string; text: string; dot: string }> = 
 
 const sColor = statusColors[study.status] || statusColors.completed;
 const tColor = typeColors[study.type] || 'bg-gray-100 text-gray-800 border-gray-200';
+const link = 'text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700';
 ---
 
 <BaseLayout title={`${study.title} — Keto PKD Research`} description={study.subtitle}>
@@ -56,128 +57,83 @@ const tColor = typeColors[study.type] || 'bg-gray-100 text-gray-800 border-gray-
     </div>
     {study.subtitle}
   </PageHeader>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <!-- Quick facts -->
-    <div class="bg-gray-50 rounded-xl border border-gray-200 p-5 mb-10">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-        <div>
-          <p class="text-gray-500 mb-0.5">Institution</p>
-          <p class="font-medium text-gray-900">{study.institution}</p>
-        </div>
-        <div>
-          <p class="text-gray-500 mb-0.5">Date</p>
-          <p class="font-medium text-gray-900">{study.date}</p>
-        </div>
-        {study.publication && (
+
+  <div class="bg-white border-b border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+      <dl class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-5 text-sm pb-8 border-b border-gray-200">
+        {[
+          ['Institution', study.institution],
+          ['Date', study.date],
+          ['Published in', study.publication],
+          ['Presented at', study.presentation],
+          ['Authors', study.authors.join(', ')],
+        ].filter(([, v]) => v).map(([k, v]) => (
           <div>
-            <p class="text-gray-500 mb-0.5">Published In</p>
-            <p class="font-medium text-gray-900">{study.publication}</p>
+            <dt class="text-gray-500">{k}</dt>
+            <dd class="mt-0.5 font-medium text-gray-900">{v}</dd>
           </div>
-        )}
-        {study.presentation && (
-          <div>
-            <p class="text-gray-500 mb-0.5">Presented At</p>
-            <p class="font-medium text-gray-900">{study.presentation}</p>
-          </div>
-        )}
-        <div>
-          <p class="text-gray-500 mb-0.5">Authors</p>
-          <p class="font-medium text-gray-900">{study.authors.join(', ')}</p>
-        </div>
+        ))}
         {study.doi && (
           <div>
-            <p class="text-gray-500 mb-0.5">DOI</p>
-            <a href={`https://doi.org/${study.doi}`} target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 hover:text-primary-700 text-xs break-all">
-              {study.doi}
-            </a>
+            <dt class="text-gray-500">DOI</dt>
+            <dd class="mt-0.5 font-medium break-all">
+              <a href={`https://doi.org/${study.doi}`} target="_blank" rel="noopener noreferrer" class={link}>{study.doi}</a>
+            </dd>
           </div>
         )}
-      </div>
-    </div>
+      </dl>
 
-    <article class="space-y-10">
-      <!-- Study Design -->
-      <section>
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Study Design</h2>
-        <p class="text-gray-700 leading-relaxed">{study.design}</p>
-      </section>
+      <article>
+        <!-- Why the study matters comes first; the method follows. -->
+        <p class="mt-8 max-w-3xl text-xl leading-relaxed text-gray-900">{study.conclusion}</p>
 
-      <!-- Intervention -->
-      <section>
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Intervention</h2>
-        <p class="text-gray-700 leading-relaxed">{study.intervention}</p>
-      </section>
+        {study.results.length > 0 && (
+          <section class="mt-10">
+            <h2 class="display text-2xl text-gray-900 mb-3">Key Results</h2>
+            <ul class="space-y-2">
+              {study.results.map((result: any) => (
+                <li class={`border-l-4 pl-4 py-3 ${result.positive ? 'border-emerald-500' : 'border-amber-500'}`}>
+                  <p class="font-medium text-gray-900">{result.label}: {result.value}</p>
+                  <p class="mt-0.5 text-gray-600 leading-relaxed">{result.detail}</p>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-500">
+              <span class="inline-flex items-center gap-2"><span class="w-1 h-4 bg-emerald-500"></span>Favorable result</span>
+              <span class="inline-flex items-center gap-2"><span class="w-1 h-4 bg-amber-500"></span>Neutral, mixed or a caveat</span>
+            </p>
+          </section>
+        )}
 
-      <!-- Results -->
-      {study.results.length > 0 && (
-        <section>
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Key Results</h2>
-          <div class="space-y-3">
-            {study.results.map((result: any) => (
-              <div class={`flex items-start gap-3 rounded-lg p-4 border ${result.positive ? 'bg-emerald-50 border-emerald-100' : 'bg-amber-50 border-amber-100'}`}>
-                <span class={`font-bold text-sm mt-0.5 ${result.positive ? 'text-emerald-600' : 'text-amber-600'}`}>
-                  {result.positive ? '+' : '~'}
-                </span>
-                <div>
-                  <p class="text-sm font-medium text-gray-900">{result.label}: {result.value}</p>
-                  <p class="text-sm text-gray-600 mt-0.5">{result.detail}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+        {[
+          ['Study Design', study.design],
+          ['Intervention', study.intervention],
+          ['Context & Comparison', study.comparison],
+        ].filter(([, text]) => text).map(([heading, text]) => (
+          <section class="mt-10 max-w-3xl">
+            <h2 class="display text-2xl text-gray-900 mb-3">{heading}</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">{text}</p>
+          </section>
+        ))}
 
-      <!-- Comparison -->
-      {study.comparison && (
-        <section>
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Context & Comparison</h2>
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-5">
-            <p class="text-sm text-blue-900 leading-relaxed">{study.comparison}</p>
-          </div>
-        </section>
-      )}
-
-      <!-- Conclusion -->
-      <section>
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Significance</h2>
-        <div class="bg-primary-50 border border-primary-200 rounded-xl p-5">
-          <p class="text-sm text-primary-900 leading-relaxed">{study.conclusion}</p>
-        </div>
-      </section>
-
-      <!-- Tags -->
-      {study.tags && (
-        <section>
-          <div class="flex flex-wrap gap-2">
+        {study.tags && (
+          <p class="mt-10 flex flex-wrap gap-2">
             {study.tags.map((tag: string) => (
-              <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">
-                {tag}
-              </span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">{tag}</span>
             ))}
-          </div>
-        </section>
-      )}
-    </article>
+          </p>
+        )}
+      </article>
 
-    <!-- Bottom navigation -->
-    <div class="mt-12 pt-8 border-t border-gray-200 flex flex-col sm:flex-row gap-4 justify-between">
-      <a href="/keto#studies" class="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-primary-600 transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-        All Studies
-      </a>
-      <a href="/keto" class="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-primary-600 transition-colors">
-        Keto & PKD Overview
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </a>
+      <p class="mt-10 pt-6 border-t border-gray-200 flex flex-wrap gap-x-8 gap-y-3 font-medium">
+        <a href="/keto#studies" class={link}>All keto studies</a>
+        <a href="/keto" class={link}>Keto & PKD overview</a>
+      </p>
     </div>
+  </div>
 
-    <!-- Newsletter -->
-    <div class="mt-8">
-      <NewsletterSignup compact />
-    </div>
-
-    <!-- Disclaimer -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <NewsletterSignup compact />
     <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4">
       <p class="text-xs text-amber-800">
         <strong>Disclaimer:</strong> This information is for educational purposes only and is not medical advice. Study information is based on publicly available data from published research and conference presentations. Consult your nephrologist before making treatment decisions.

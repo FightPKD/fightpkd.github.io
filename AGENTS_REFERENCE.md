@@ -142,7 +142,7 @@ General web search is a poor way to find the last month's news: on the November 
 
 2. Create a new entry in `src/data/drugs.json` following the schema
 
-3. The `DrugCard` component (`src/components/DrugCard.astro`) will automatically render it
+3. `PipelineTracker.astro` will automatically render it as a row on `/pipeline`
 
 4. Assign an appropriate `id` (kebab-case of the drug name)
 
@@ -304,25 +304,14 @@ When adding or updating any citation:
 3. Confirm the journal name matches
 4. For NCT IDs, fetch from CT.gov API and verify status, enrollment, and sponsor match
 
-## Pipeline Tracker Visual System
+## Pipeline Page
 
-The `PipelineTracker.astro` component uses a bar+circle design per phase. Key rules:
+`/pipeline` is one list, rendered by `PipelineTracker.astro` from `drugs.json`: drugs grouped by phase (Approved, Phase 3, 2, 1), one expandable row (`<details>`) per drug. There are no separate drug cards.
 
-**Completed phases** (drug.phase > current column): Green bar (#10b981) + green circle with white checkmark.
-
-**Current phase** (drug.phase === column): Partial-fill bar + colored circle with status icon. The fill percentage and color are determined by status:
-
-| Status | Bar Color | Fill % | Icon |
-|--------|-----------|--------|------|
-| recruiting | Green (#10b981) | 65% | Person with + |
-| not_yet_recruiting | Amber (#f59e0b) | 25% | Clock |
-| enrolling_by_invitation | Violet (#8b5cf6) | 35% | Envelope |
-| active_not_recruiting | Sky (#0ea5e9) | 50% | Arrow/chevron |
-| completed | Green (#10b981) | 100% | Checkmark |
-
-**Future phases** (drug.phase < column): Thin gray line.
-
-The mobile view uses the same system with slightly smaller elements. Both views must always be updated together.
+- **Track** (desktop only): a thin line from Phase 1 up to the drug's current phase, ending in a pill colored by status. It deliberately shows no progress *within* a phase, because we have no data for that.
+- **Status colors** are defined once in the component (`statuses`) and match the homepage timeline.
+- **Expanded row**: mechanism, notes, the healthy-volunteers warning, links to the drug article and ClinicalTrials.gov, and the trial facts.
+- One markup serves desktop and mobile; there are no duplicated views to keep in sync.
 
 ## Homepage
 
@@ -340,6 +329,7 @@ The timeline axis sizes itself from the data, and the "Today" line follows the v
 Every page except the homepage opens with `src/components/PageHeader.astro`: a dark band with the `<h1>`, an optional lede (default slot), optional breadcrumbs (`crumbs` prop, ancestors only), badges above the title (`before` slot) and controls below it (`after` slot). Pass `width` to match the page body's container (`max-w-7xl` by default).
 
 - New pages must use `PageHeader` instead of writing their own `<h1>` block.
+- **Mobile first.** Most visitors are on phones. Check every UI change at about 390px wide: no horizontal scroll, no text cut off with "…", nothing important hidden. Lists are flat rows separated by a thin rule (not cards), and reading pages put their body on a white band at `max-w-3xl` text width.
 - The shared classes live in `src/styles/global.css`: `.ink` (dark band, also used by the footer), `.display` (heavy, tight headings), `.page-title`, `.ink-link` (links inside a dark band).
 - Drug pages (`drugs/[id].astro`) show a start-to-completion bar in the header for trials that are not completed/approved. Its "time until completion" text is computed at build time.
 
@@ -371,9 +361,8 @@ src/
 │       ├── index.astro      (news feed, reverse chronological)
 │       └── [id].astro       (dynamic route → individual news articles)
 ├── components/
-│   ├── DrugCard.astro       (renders one drug entry, links to article page)
 │   ├── NewsCard.astro       (renders one news article card on feed)
-│   ├── PipelineTracker.astro (phase overview visualization)
+│   ├── PipelineTracker.astro (the /pipeline list: phase groups, expandable drug rows)
 │   ├── TherapyCard.astro    (renders one therapy entry)
 │   ├── NewsletterSignup.astro (Kit form, compact or full-width mode)
 │   ├── Header.astro         (navigation)
@@ -420,7 +409,7 @@ Each drug has an in-depth article page at `/drugs/{id}`. Articles are stored in 
 1. Add the drug to `drugs.json` first
 2. Add a corresponding entry in `drug-articles.json` with the full article
 3. The dynamic route `[id].astro` will automatically generate the page
-4. DrugCard in `/pipeline` automatically links to it via "Read article"
+4. The drug's row on `/pipeline` links to it when expanded
 
 ## News System
 
@@ -538,6 +527,5 @@ The site has SEO infrastructure built into `BaseLayout.astro`. When adding or mo
 ## Important Implementation Notes
 
 - **Dynamic colors must use inline `style` attributes**, not Tailwind class interpolation. Astro templates don't support dynamic Tailwind classes (they get purged at build time).
-- **Desktop and mobile views are separate** in PipelineTracker.astro (`hidden md:block` and `md:hidden`). Any visual change must be applied to both.
 - **Homepage `lastReviewed` variable** (top of index.astro) should be updated whenever data changes.
 - **The PubMed URL year filter** in the stat card link must be updated each January (change `2026` to the new year in both the URL and the label text).

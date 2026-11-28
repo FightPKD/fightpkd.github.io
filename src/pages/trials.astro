@@ -38,24 +38,24 @@ const statusColors: Record<string, { bg: string; text: string; dot: string }> = 
   <PageHeader title="Active Clinical Trials" width="max-w-5xl">
     {totalActive} clinical trials currently in progress for PKD — including drug candidates, metabolic interventions, and lifestyle studies.
   </PageHeader>
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="bg-white border-b border-gray-200">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
 
     <!-- Drug Trials -->
     <section class="mb-12">
-      <h2 class="text-2xl font-semibold text-gray-900 mb-2 flex items-center gap-2">
-        <span class="w-3 h-3 bg-cyan-500 rounded-full"></span>
+      <h2 class="display text-2xl text-gray-900">
         Drug Trials ({activeDrugs.length})
       </h2>
-      <p class="text-sm text-gray-500 mb-5">Pharmaceutical compounds in clinical trials for PKD</p>
-      <div class="space-y-3">
+      <p class="text-gray-500 mb-3">Pharmaceutical compounds in clinical trials for PKD</p>
+      <div class="border-b border-gray-200">
         {activeDrugs.map((drug) => {
           const sColor = statusColors[drug.status] || statusColors.recruiting;
           return (
-            <a href={`/drugs/${drug.id}`} class="block bg-white border border-gray-200 rounded-xl p-4 hover:border-primary-300 hover:shadow-md transition-all group">
+            <a href={`/drugs/${drug.id}`} class="block border-t border-gray-200 py-4 group">
               <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
                 <div class="flex-1 min-w-0">
-                  <h3 class="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">{drug.name}</h3>
-                  <p class="text-sm text-gray-500 truncate">{drug.company} • Phase {drug.phase} • {drug.trialName}</p>
+                  <h3 class="display text-lg leading-snug text-gray-900 group-hover:text-primary-700 transition-colors">{drug.name}</h3>
+                  <p class="text-sm text-gray-500 sm:truncate">{drug.company} • Phase {drug.phase} • {drug.trialName}</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${sColor.bg} ${sColor.text}`}>
@@ -75,20 +75,19 @@ const statusColors: Record<string, { bg: string; text: string; dot: string }> = 
 
     <!-- Therapy/Lifestyle Trials -->
     <section class="mb-12">
-      <h2 class="text-2xl font-semibold text-gray-900 mb-2 flex items-center gap-2">
-        <span class="w-3 h-3 bg-purple-500 rounded-full"></span>
+      <h2 class="display text-2xl text-gray-900">
         Therapy & Lifestyle Trials ({activeTherapies.length})
       </h2>
-      <p class="text-sm text-gray-500 mb-5">Non-drug interventional studies for PKD</p>
-      <div class="space-y-3">
+      <p class="text-gray-500 mb-3">Non-drug interventional studies for PKD</p>
+      <div class="border-b border-gray-200">
         {activeTherapies.map((therapy) => {
           const sColor = statusColors['in_progress'];
           return (
-            <a href={therapy.link || '/therapies'} class="block bg-white border border-gray-200 rounded-xl p-4 hover:border-primary-300 hover:shadow-md transition-all group">
+            <a href={therapy.link || '/therapies'} class="block border-t border-gray-200 py-4 group">
               <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
                 <div class="flex-1 min-w-0">
-                  <h3 class="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">{therapy.name}</h3>
-                  <p class="text-sm text-gray-500 truncate">{therapy.institution} • {therapy.studyName}</p>
+                  <h3 class="display text-lg leading-snug text-gray-900 group-hover:text-primary-700 transition-colors">{therapy.name}</h3>
+                  <p class="text-sm text-gray-500 sm:truncate">{therapy.institution} • {therapy.studyName}</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${sColor.bg} ${sColor.text}`}>
@@ -109,20 +108,19 @@ const statusColors: Record<string, { bg: string; text: string; dot: string }> = 
     <!-- Keto/Metabolic Trials with interim results -->
     {activeKetoStudies.length > 0 && (
       <section class="mb-12">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-2 flex items-center gap-2">
-          <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
-          Metabolic Intervention Trials ({activeKetoStudies.length})
+        <h2 class="display text-2xl text-gray-900">
+        Metabolic Intervention Trials ({activeKetoStudies.length})
         </h2>
-        <p class="text-sm text-gray-500 mb-5">Ketogenic and metabolic studies with ongoing enrollment or interim results</p>
-        <div class="space-y-3">
+        <p class="text-gray-500 mb-3">Ketogenic and metabolic studies with ongoing enrollment or interim results</p>
+        <div class="border-b border-gray-200">
           {activeKetoStudies.map(([id, study]) => {
             const sColor = statusColors[study.status] || statusColors.interim;
             return (
-              <a href={`/research/${id}`} class="block bg-white border border-gray-200 rounded-xl p-4 hover:border-primary-300 hover:shadow-md transition-all group">
+              <a href={`/research/${id}`} class="block border-t border-gray-200 py-4 group">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
                   <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">{study.title}</h3>
-                    <p class="text-sm text-gray-500 truncate">{study.institution} • {study.authors[0]}</p>
+                    <h3 class="display text-lg leading-snug text-gray-900 group-hover:text-primary-700 transition-colors">{study.title}</h3>
+                    <p class="text-sm text-gray-500 sm:truncate">{study.institution} • {study.authors[0]}</p>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
                     <span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${sColor.bg} ${sColor.text}`}>
@@ -138,16 +136,11 @@ const statusColors: Record<string, { bg: string; text: string; dot: string }> = 
       </section>
     )}
 
-    <!-- CTA -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-      <a href="/pipeline" class="bg-primary-50 border border-primary-200 rounded-xl p-5 hover:border-primary-400 transition-colors text-center">
-        <p class="font-medium text-primary-900">View Drug Pipeline</p>
-        <p class="text-xs text-primary-600 mt-1">Phase visualization and detailed drug cards</p>
-      </a>
-      <a href="/research" class="bg-accent-50 border border-accent-200 rounded-xl p-5 hover:border-accent-400 transition-colors text-center">
-        <p class="font-medium text-accent-900">View Keto Research</p>
-        <p class="text-xs text-accent-600 mt-1">All published metabolic intervention studies</p>
-      </a>
-    </div>
+    <p class="flex flex-wrap gap-x-8 gap-y-3 font-medium">
+      <a href="/pipeline" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">Drug pipeline, phase by phase</a>
+      <a href="/recruiting" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">Trials recruiting now</a>
+      <a href="/research" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">Keto research studies</a>
+    </p>
+  </div>
   </div>
 </BaseLayout>
