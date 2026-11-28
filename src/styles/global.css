@@ -29,4 +29,17 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     @apply bg-gray-50 text-gray-900 antialiased;
   }
+  h1, h2 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Shared look: dark band (homepage lead, PageHeader, footer) and heavy, tight headings. */
+@layer components {
+  .ink { background: #0f3f3c; }
+  .display { font-weight: 700; letter-spacing: -0.02em; }
+  .page-title { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+  /* Links inside a dark band. */
+  .ink-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / 0.4); }
+  .ink-link:hover { text-decoration-color: #fff; }
 }

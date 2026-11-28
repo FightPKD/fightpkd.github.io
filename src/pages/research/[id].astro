@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import studies from '../../data/keto-studies.json';
 
@@ -43,33 +44,19 @@ const tColor = typeColors[study.type] || 'bg-gray-100 text-gray-800 border-gray-
 ---
 
 <BaseLayout title={`${study.title} — Keto PKD Research`} description={study.subtitle}>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <!-- Breadcrumb -->
-    <nav class="mb-6 text-sm">
-      <ol class="flex items-center gap-2 text-gray-500">
-        <li><a href="/keto" class="hover:text-primary-600 transition-colors">Keto & PKD</a></li>
-        <li><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></li>
-        <li><a href="/keto#studies" class="hover:text-primary-600 transition-colors">Studies</a></li>
-        <li><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></li>
-        <li class="text-gray-900 font-medium truncate max-w-[200px]">{study.title}</li>
-      </ol>
-    </nav>
-
-    <!-- Header -->
-    <header class="mb-8">
-      <div class="flex flex-wrap items-center gap-3 mb-3">
-        <span class={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${tColor}`}>
-          {typeLabels[study.type] || study.type}
-        </span>
-        <span class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${sColor.bg} ${sColor.text}`}>
-          <span class={`w-1.5 h-1.5 rounded-full ${sColor.dot}`}></span>
-          {statusLabels[study.status] || study.status}
-        </span>
-      </div>
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{study.title}</h1>
-      <p class="text-lg text-gray-600">{study.subtitle}</p>
-    </header>
-
+  <PageHeader title={study.title} width="max-w-4xl" crumbs={[{ href: '/keto', label: 'Keto & PKD' }, { href: '/keto#studies', label: 'Studies' }]}>
+    <div slot="before" class="flex flex-wrap items-center gap-3 mb-4">
+      <span class={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${tColor}`}>
+        {typeLabels[study.type] || study.type}
+      </span>
+      <span class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${sColor.bg} ${sColor.text}`}>
+        <span class={`w-1.5 h-1.5 rounded-full ${sColor.dot}`}></span>
+        {statusLabels[study.status] || study.status}
+      </span>
+    </div>
+    {study.subtitle}
+  </PageHeader>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <!-- Quick facts -->
     <div class="bg-gray-50 rounded-xl border border-gray-200 p-5 mb-10">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">

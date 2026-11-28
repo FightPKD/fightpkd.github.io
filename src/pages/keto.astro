@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import studies from '../data/keto-studies.json';
 
 const studyEntries = Object.entries(studies) as [string, any][];
@@ -54,13 +55,12 @@ const ketoSchema = {
 
 <BaseLayout title="Keto & PKD Research" description="Comprehensive overview of ketogenic diet and KetoCitra research for Polycystic Kidney Disease." keywords="ketogenic diet PKD, keto polycystic kidney disease, KetoCitra, KETO-ADPKD trial, Thomas Weimbs, ketosis kidney cysts, BHB PKD">
   <script type="application/ld+json" set:html={JSON.stringify(ketoSchema)} slot="head" />
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <PageHeader title="Ketogenic Interventions for PKD">
+    A comprehensive overview of the research on ketogenic diet, ketone supplements, and metabolic interventions for Polycystic Kidney Disease.
+  </PageHeader>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="lg:grid lg:grid-cols-[1fr_250px] lg:gap-12">
       <article class="prose-content">
-        <h1 class="text-3xl font-bold text-gray-900 mb-2">Ketogenic Interventions for PKD</h1>
-        <p class="text-gray-600 mb-8 text-lg">
-          A comprehensive overview of the research on ketogenic diet, ketone supplements, and metabolic interventions for Polycystic Kidney Disease.
-        </p>
 
 
         <!-- Scientific Rationale -->

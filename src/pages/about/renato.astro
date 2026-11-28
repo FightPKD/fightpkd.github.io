@@ -1,19 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 ---
 
 <BaseLayout title="About Renato" description="Meet Renato Molina Toth — the software engineer and nutritionist behind PKD Cure Tracker.">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <nav class="mb-8">
-      <a href="/about" class="text-sm text-primary-600 hover:text-primary-700 inline-flex items-center gap-1">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-        About
-      </a>
-    </nav>
-
-    <h1 class="text-3xl font-bold text-gray-900 mb-8">Meet the person behind this project</h1>
+  <PageHeader title="Meet the person behind this project" width="max-w-3xl" crumbs={[{ href: '/about', label: 'About' }]} />
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <div class="prose prose-gray max-w-none space-y-6 text-gray-600 leading-relaxed">
       <p class="text-lg">

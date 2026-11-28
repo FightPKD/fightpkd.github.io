@@ -1,0 +1,36 @@
+---
+// The dark band that opens every page except the homepage (which has its own lead story).
+// Slots: default = lede under the title, "before" = badges/dateline above it, "after" = controls below.
+interface Props {
+  title: string;
+  /** Tailwind max-width class; match the page body's container. */
+  width?: string;
+  /** Ancestor pages only; the current page is the title. */
+  crumbs?: { href: string; label: string }[];
+}
+
+const { title, width = 'max-w-7xl', crumbs = [] } = Astro.props;
+---
+
+<header class="ink text-white">
+  <div class={`${width} mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12 pb-10 md:pb-12`}>
+    {crumbs.length > 0 && (
+      <nav class="mb-5 text-sm text-primary-200" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-x-2">
+          {crumbs.map((c) => (
+            <li>
+              <a href={c.href} class="underline underline-offset-4 decoration-white/30 hover:decoration-white hover:text-white">{c.label}</a>
+              <span class="ml-2 text-primary-200/50" aria-hidden="true">/</span>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <slot name="before" />
+    <h1 class="display page-title max-w-4xl">{title}</h1>
+    {Astro.slots.has('default') && (
+      <div class="mt-4 max-w-2xl text-lg leading-relaxed text-primary-50/85"><slot /></div>
+    )}
+    <slot name="after" />
+  </div>
+</header>

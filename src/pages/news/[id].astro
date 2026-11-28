@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import news from '../../data/news.json';
 import drugs from '../../data/drugs.json';
@@ -114,43 +115,19 @@ const nextArticle = currentIndex > 0 ? sortedNews[currentIndex - 1] : null;
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <nav class="mb-6 text-sm" aria-label="Breadcrumb">
-      <ol class="flex items-center gap-2 text-gray-500" itemscope itemtype="https://schema.org/BreadcrumbList">
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a href="/news" itemprop="item" class="hover:text-primary-600 transition-colors"><span itemprop="name">News</span></a>
-          <meta itemprop="position" content="1" />
-        </li>
-        <li><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></li>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="text-gray-900 font-medium truncate max-w-[300px]">
-          <span itemprop="name">{article.title}</span>
-          <meta itemprop="position" content="2" />
-        </li>
-      </ol>
-    </nav>
-
-    <header class="mb-8">
-      <div class="flex flex-wrap items-center gap-3 mb-3">
-        <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${categoryColors[article.category] || 'bg-gray-100 text-gray-800'}`}>
-          {categoryLabels[article.category] || article.category}
-        </span>
-        <time class="text-sm text-gray-500" datetime={article.date}>{formattedDate}</time>
-      </div>
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900">{article.title}</h1>
-    </header>
-
+  <PageHeader title={article.title} width="max-w-4xl" crumbs={[{ href: '/news', label: 'News' }]}>
+    <p slot="before" class="mb-3 text-sm text-primary-200">
+      <time datetime={article.date}>{formattedDate}</time>, {categoryLabels[article.category] || article.category}
+    </p>
+    {article.summary}
+  </PageHeader>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <article itemscope itemtype="https://schema.org/NewsArticle">
       <meta itemprop="headline" content={article.title} />
       <meta itemprop="datePublished" content={article.date} />
       <meta itemprop="description" content={article.summary} />
 
-      <section>
-        <div class="bg-primary-50 border border-primary-200 rounded-xl p-5 mb-8">
-          <p class="text-sm text-primary-900 leading-relaxed font-medium" itemprop="abstract">{article.summary}</p>
-        </div>
-      </section>
-
-      <section class="space-y-4 mb-8" itemprop="articleBody">
+      <section class="space-y-5 mb-10 max-w-3xl text-lg" itemprop="articleBody">
         {article.body.map((paragraph: string) => (
           <p class="text-gray-700 leading-relaxed">{paragraph}</p>
         ))}

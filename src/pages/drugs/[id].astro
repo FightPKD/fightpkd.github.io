@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import drugs from '../../data/drugs.json';
 import articles from '../../data/drug-articles.json';
@@ -41,34 +42,52 @@ const phaseColors: Record<number, string> = {
 
 const sColor = statusColors[drug.status] || statusColors.completed;
 const pColor = phaseColors[drug.phase] || 'bg-gray-100 text-gray-800 border-gray-200';
+
+// Trial bar in the header: start to listed completion, filled up to the build date.
+// Same date convention as the homepage timeline ('YYYY' start = January, 'YYYY' end = December).
+const ym = (s: string, end = false) => { const [y, m] = s.split('-').map(Number); return y + ((m ?? (end ? 12 : 1)) - (end ? 0 : 1)) / 12; };
+const now = new Date();
+const today = now.getUTCFullYear() + now.getUTCMonth() / 12 + now.getUTCDate() / 365;
+const start = drug.startDate ? ym(drug.startDate) : 0;
+const end = drug.estimatedCompletion ? ym(drug.estimatedCompletion, true) : 0;
+const showBar = start > 0 && end > start && !['completed', 'approved'].includes(drug.status);
+const elapsed = Math.min(100, Math.max(0, ((today - start) / (end - start)) * 100));
+const monthsLeft = Math.round((end - today) * 12);
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const timeLeft = [monthsLeft >= 12 && plural(Math.floor(monthsLeft / 12), 'year'), monthsLeft % 12 > 0 && plural(monthsLeft % 12, 'month')].filter(Boolean).join(' and ');
+const barNote = drug.status === 'not_yet_recruiting'
+  ? 'This trial has not started recruiting yet.'
+  : monthsLeft <= 0
+    ? 'Past its listed completion date. The record has not been updated.'
+    : `About ${timeLeft} until the listed completion date. Sponsors can and do move these dates.`;
 ---
 
 <BaseLayout title={`${drug.name} — PKD Drug Research`} description={article?.summary || `${drug.name} clinical trial information for Polycystic Kidney Disease.`}>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <!-- Breadcrumb -->
-    <nav class="mb-6 text-sm">
-      <ol class="flex items-center gap-2 text-gray-500">
-        <li><a href="/pipeline" class="hover:text-primary-600 transition-colors">Drug Pipeline</a></li>
-        <li><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></li>
-        <li class="text-gray-900 font-medium">{drug.name}</li>
-      </ol>
-    </nav>
-
-    <!-- Header -->
-    <header class="mb-8">
-      <div class="flex flex-wrap items-center gap-3 mb-3">
-        <span class={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${pColor}`}>
-          {drug.phase === 4 ? 'Approved' : `Phase ${drug.phase}`}
-        </span>
-        <span class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${sColor.bg} ${sColor.text}`}>
-          <span class={`w-1.5 h-1.5 rounded-full ${sColor.dot}`}></span>
-          {statusLabels[drug.status] || drug.status}
-        </span>
+  <PageHeader title={drug.name} width="max-w-4xl" crumbs={[{ href: '/pipeline', label: 'Drug Pipeline' }]}>
+    <div slot="before" class="flex flex-wrap items-center gap-3 mb-4">
+      <span class={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${pColor}`}>
+        {drug.phase === 4 ? 'Approved' : `Phase ${drug.phase}`}
+      </span>
+      <span class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${sColor.bg} ${sColor.text}`}>
+        <span class={`w-1.5 h-1.5 rounded-full ${sColor.dot}`}></span>
+        {statusLabels[drug.status] || drug.status}
+      </span>
+    </div>
+    {article && article.headline}
+    {showBar && (
+      <div slot="after" class="mt-8 max-w-2xl">
+        <div class="flex justify-between text-sm text-primary-100">
+          <span>Started {drug.startDate}</span>
+          <span>Listed completion {drug.estimatedCompletion}</span>
+        </div>
+        <div class="mt-2 h-2.5 rounded-full bg-white/15 overflow-hidden" role="img" aria-label={barNote}>
+          <div class={`h-full rounded-full ${sColor.dot}`} style={`width:${drug.status === 'not_yet_recruiting' ? 0 : elapsed}%`}></div>
+        </div>
+        <p class="mt-2 text-sm text-primary-200/80">{barNote}</p>
       </div>
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{drug.name}</h1>
-      {article && <p class="text-lg text-gray-600">{article.headline}</p>}
-    </header>
-
+    )}
+  </PageHeader>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <!-- Quick facts card -->
     <div class="bg-gray-50 rounded-xl border border-gray-200 p-5 mb-10">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import DrugCard from '../components/DrugCard.astro';
 import PipelineTracker from '../components/PipelineTracker.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
@@ -40,17 +41,11 @@ const pipelineSchema = {
 
 <BaseLayout title="Drug Pipeline" description="Track all drugs currently in clinical trials for Polycystic Kidney Disease (PKD/ADPKD)." keywords="PKD drugs, ADPKD clinical trials, tolvaptan, farabursen, dapagliflozin PKD, polycystic kidney disease treatment pipeline">
   <script type="application/ld+json" set:html={JSON.stringify(pipelineSchema)} slot="head" />
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold text-gray-900">Drug Pipeline</h1>
-      <p class="mt-2 text-gray-600">
-        {drugs.length} drugs currently in clinical development for PKD/ADPKD. Data sourced from ClinicalTrials.gov.
-      </p>
-      <a href="/phases" class="inline-flex items-center gap-1 mt-2 text-sm text-primary-600 hover:text-primary-700 font-medium">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        What do the trial phases mean?
-      </a>
-    </div>
+  <PageHeader title="Drug Pipeline">
+    {drugs.length} drugs currently in clinical development for PKD/ADPKD. Data sourced from ClinicalTrials.gov.
+    <a href="/phases" class="ink-link">What do the trial phases mean?</a>
+  </PageHeader>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <PipelineTracker drugs={drugs.map(d => ({ id: d.id, name: d.name, phase: d.phase, status: d.status }))} />
 

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import drugs from '../data/drugs.json';
+import PageHeader from '../components/PageHeader.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 
 const recruitingDrugs = drugs.filter(d => d.status === 'recruiting');
@@ -23,13 +24,25 @@ function ageLabel(min?: string | null, max?: string | null) {
 ---
 
 <BaseLayout title="Currently Recruiting Trials" description="PKD clinical trials currently recruiting patients. Find enrollment links and eligibility information." keywords="PKD clinical trials recruiting, ADPKD trial enrollment, polycystic kidney disease study volunteer, PKD drug trial sign up">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <header class="mb-10">
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Currently Recruiting</h1>
-      <p class="text-lg text-gray-600">
-        {totalRecruiting} PKD drug trials recruiting in {countries.length} countries. Pick your country to see which ones have open sites near you.
-      </p>
-    </header>
+  <PageHeader title="Currently Recruiting" width="max-w-5xl">
+    {totalRecruiting} PKD drug trials recruiting in {countries.length} countries. Pick your country to see which ones have open sites near you.
+    {countries.length > 0 && (
+      <div slot="after" class="mt-7">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <label for="country-filter" class="font-medium">Show trials with open sites in</label>
+          <select id="country-filter" class="px-3 py-2.5 text-gray-900 bg-white border border-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-300">
+            <option value="">All countries</option>
+            {countries.map((c) => <option value={c}>{c} ({countryCounts[c]})</option>)}
+          </select>
+          <span id="country-count" class="text-primary-100" aria-live="polite"></span>
+        </div>
+        <p class="text-sm text-primary-200/80 mt-3 max-w-2xl">
+          Countries with at least one site listed as recruiting on ClinicalTrials.gov, checked {checked}. Sites open and close, so confirm on the trial's page.
+        </p>
+      </div>
+    )}
+  </PageHeader>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <!-- How to enroll -->
     <div class="bg-primary-50 border border-primary-200 rounded-xl p-5 mb-10">
@@ -50,22 +63,6 @@ function ageLabel(min?: string | null, max?: string | null) {
         Drug Trials Recruiting Now ({recruitingDrugs.length})
       </h2>
       <p class="text-sm text-gray-500 mb-5">Click "View on ClinicalTrials.gov" for eligibility criteria, locations, and contact information</p>
-
-      {countries.length > 0 && (
-        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-5">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-            <label for="country-filter" class="text-sm font-medium text-gray-900">Show trials with open sites in</label>
-            <select id="country-filter" class="px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
-              <option value="">All countries</option>
-              {countries.map((c) => <option value={c}>{c} ({countryCounts[c]})</option>)}
-            </select>
-            <span id="country-count" class="text-sm text-gray-600" aria-live="polite"></span>
-          </div>
-          <p class="text-xs text-gray-500 mt-2">
-            Countries with at least one site listed as recruiting on ClinicalTrials.gov, checked {checked}. Sites open and close, so confirm on the trial's page.
-          </p>
-        </div>
-      )}
 
       <div class="space-y-4">
         {recruitingDrugs.map((drug) => (

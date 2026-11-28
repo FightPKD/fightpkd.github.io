@@ -335,6 +335,14 @@ One thing to maintain by hand: **`lastReviewed`** (ISO date) at the top of the f
 
 The timeline axis sizes itself from the data, and the "Today" line follows the visitor's date. The "record not updated" labels are decided at build time, so they only change when the site is redeployed.
 
+## Page Headers (shared look)
+
+Every page except the homepage opens with `src/components/PageHeader.astro`: a dark band with the `<h1>`, an optional lede (default slot), optional breadcrumbs (`crumbs` prop, ancestors only), badges above the title (`before` slot) and controls below it (`after` slot). Pass `width` to match the page body's container (`max-w-7xl` by default).
+
+- New pages must use `PageHeader` instead of writing their own `<h1>` block.
+- The shared classes live in `src/styles/global.css`: `.ink` (dark band, also used by the footer), `.display` (heavy, tight headings), `.page-title`, `.ink-link` (links inside a dark band).
+- Drug pages (`drugs/[id].astro`) show a start-to-completion bar in the header for trials that are not completed/approved. Its "time until completion" text is computed at build time.
+
 ## Update Frequency Recommendation
 
 - **News page:** Weekly or biweekly — timely updates on drugs, trials, conferences

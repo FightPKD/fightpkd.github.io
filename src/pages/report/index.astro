@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 ---
 
 <BaseLayout title="Report an Error" description="Help us improve PKD Cure Tracker by reporting citation errors, broken links, or inaccurate information.">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <h1 class="text-3xl font-bold text-gray-900 mb-4">Report an Error</h1>
-
-    <p class="text-lg text-gray-600 mb-8">
-      Accuracy is critical for a medical research resource. If you've found an incorrect citation, broken link, misspelled author name, or any other error on this site, please let us know so we can fix it.
-    </p>
+  <PageHeader title="Report an Error" width="max-w-3xl">
+    Accuracy is critical for a medical research resource. If you've found an incorrect citation, broken link, misspelled author name, or any other error on this site, please let us know so we can fix it.
+  </PageHeader>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <div class="bg-white border border-gray-200 rounded-xl p-8 shadow-sm">
       <form action="https://formsubmit.co/pkdcuretracker@gmail.com" method="POST" class="space-y-6">
