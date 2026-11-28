@@ -1,20 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import drugs from '../data/drugs.json';
-import therapies from '../data/therapies.json';
 import ketoStudies from '../data/keto-studies.json';
 import news from '../data/news.json';
-import NewsCard from '../components/NewsCard.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 
-const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const [lead, ...rest] = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const wrap = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
-const activeStatuses = ['recruiting', 'not_yet_recruiting', 'active_not_recruiting', 'enrolling_by_invitation'];
-const activeDrugs = drugs.filter(d => activeStatuses.includes(d.status)).length;
-const activeTherapies = therapies.filter(t => t.status === 'in_progress').length;
-const ketoEntries = Object.entries(ketoStudies) as [string, any][];
-const activeKetoStudies = ketoEntries.filter(([_, s]) => s.status === 'recruiting' || s.status === 'interim').length;
-const totalActiveTrials = activeDrugs + activeTherapies + activeKetoStudies;
+// Same status colors and labels as PipelineTracker.astro.
+const dot: Record<string, string> = {
+  recruiting: '#10b981',
+  not_yet_recruiting: '#f59e0b',
+  active_not_recruiting: '#0ea5e9',
+  enrolling_by_invitation: '#8b5cf6',
+};
+const statusLabel: Record<string, string> = {
+  recruiting: 'Recruiting',
+  not_yet_recruiting: 'Not yet recruiting',
+  active_not_recruiting: 'Active',
+  enrolling_by_invitation: 'By invitation',
+};
+
+// Trial timeline. Years as decimals: a 'YYYY' start means January, a 'YYYY' end means December.
+const ym = (s: string, end = false) => { const [y, m] = s.split('-').map(Number); return y + ((m ?? (end ? 12 : 1)) - (end ? 0 : 1)) / 12; };
+const active = drugs
+  .filter(d => !['completed', 'approved'].includes(d.status) && d.startDate && d.estimatedCompletion)
+  .map(d => ({ ...d, start: ym(d.startDate), end: ym(d.estimatedCompletion, true) }));
+// The axis follows the data: earliest start to latest end, plus a year of room for the end-year label.
+const axisStart = Math.floor(Math.min(...active.map(d => d.start)));
+const span = Math.ceil(Math.max(...active.map(d => d.end))) + 1 - axisStart;
+const years = Array.from({ length: span }, (_, i) => axisStart + i);
+const pct = (v: number) => Math.min(100, Math.max(0, (v - axisStart) * 100 / span));
+// Build-time "today": decides the "record not updated" labels and is the no-JS fallback
+// for the Today line, which the script at the bottom moves to the visitor's date.
+const now = new Date();
+const today = now.getUTCFullYear() + now.getUTCMonth() / 12 + now.getUTCDate() / 365;
 
 const recruitingCount = drugs.filter(d => d.status === 'recruiting').length;
 const totalDrugs = drugs.length;
@@ -52,121 +74,132 @@ const homepageSchema = {
 
 <BaseLayout title="Home" description="PKD Cure Tracker — Tracking the drug development pipeline and therapeutic research for Polycystic Kidney Disease patients." keywords="PKD, ADPKD, polycystic kidney disease, drug pipeline, clinical trials, tolvaptan, farabursen, ketogenic diet PKD, kidney disease treatment, PKD research 2026">
   <script type="application/ld+json" set:html={JSON.stringify(homepageSchema)} slot="head" />
-  <section class="relative">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 pb-16">
-      <div class="max-w-3xl">
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-          Tracking the fight against
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-600">
-            Polycystic Kidney Disease
-          </span>
-        </h1>
-        <p class="mt-6 text-lg text-gray-600 leading-relaxed">
-          A comprehensive, up-to-date dashboard of drugs in clinical trials and therapeutic research for PKD/ADPKD patients. Knowledge is power in the fight against kidney disease.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href="/pipeline" class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-colors shadow-sm">
-            View Drug Pipeline
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-          <a href="/therapies" class="inline-flex items-center px-6 py-3 bg-white text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors border border-gray-300 shadow-sm">
-            Explore Therapies
-          </a>
+  <!-- Lead story + trial timeline -->
+  <section>
+    <div class="ink text-white">
+      <div class={`${wrap} pt-10 md:pt-14 pb-12 md:pb-16`}>
+        <h1 class="text-sm text-primary-200">What changed in polycystic kidney disease research, as of {lastUpdated}</h1>
+        <h2 class="display lead mt-4 max-w-5xl">
+          <a href={`/news/${lead.id}`} class="hover:text-primary-200 transition-colors">{lead.title}</a>
+        </h2>
+
+        <div class="mt-10 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16">
+          <div>
+            <p class="text-lg leading-relaxed text-primary-50/85">{lead.summary}</p>
+            <p class="mt-3 text-sm text-primary-200/70">Source: {lead.sourceName}</p>
+            <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={`/news/${lead.id}`} class="px-5 py-3 bg-white text-primary-900 font-medium rounded-lg hover:bg-primary-50 transition-colors">Read the full update</a>
+              <a href="/news" class="font-medium underline underline-offset-4 decoration-white/40 hover:decoration-white">All {news.length} updates</a>
+            </div>
+          </div>
+
+          <ol class="grid sm:grid-cols-2 gap-x-8">
+            {rest.slice(0, 4).map(n => (
+              <li class="border-t border-white/20 pt-3 pb-6">
+                <p class="text-sm text-primary-200/80"><time datetime={n.date}>{fmt(n.date)}</time>, {n.category.replace('-', ' ')}</p>
+                <a href={`/news/${n.id}`} class="display block mt-1 text-xl leading-snug hover:text-primary-200 transition-colors">{n.title}</a>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative -mt-10 z-10">
-    <div class="mb-3 text-right">
-      <span class="text-xs text-gray-400">Last updated: {lastUpdated}</span>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
-      <a href="/pipeline" class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md hover:border-cyan-200 transition-all group">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center">
-            <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-            </svg>
-          </div>
-          <div>
-            <p class="text-2xl font-bold text-gray-900">{totalDrugs}</p>
-            <p class="text-sm text-gray-500 group-hover:text-cyan-600 transition-colors">Drugs in Pipeline</p>
-          </div>
+    <div class="bg-white border-b border-gray-200">
+      <div class={`${wrap} py-12 md:py-16`}>
+        <div class="max-w-2xl">
+          <h2 class="display text-3xl md:text-4xl text-gray-900 leading-tight">When each trial expects to finish</h2>
+          <p class="mt-3 text-gray-600">
+            <a href="/trials" class="underline underline-offset-2 hover:text-primary-700">{active.length} drug trials</a> are running or about to start, and <a href="/recruiting" class="underline underline-offset-2 hover:text-primary-700">{recruitingCount} are recruiting</a>. Each bar runs from a trial's start to the completion date its sponsor lists on ClinicalTrials.gov. Sponsors can and do move these dates.
+          </p>
         </div>
-      </a>
 
-      <a href="/recruiting" class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md hover:border-emerald-200 transition-all group">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+        <div class="chart relative mt-8" style={`--span:${span}`}>
+          <div class="overlay" aria-hidden="true">
+            <div class="today" data-today style={`left:${pct(today)}%`}></div>
           </div>
-          <div>
-            <p class="text-2xl font-bold text-gray-900">{recruitingCount}</p>
-            <p class="text-sm text-gray-500 group-hover:text-emerald-600 transition-colors">Currently Recruiting</p>
+
+          <div class="relative grid sm:grid-cols-[10rem_1fr] gap-x-4" aria-hidden="true">
+            <div class="hidden sm:block"></div>
+            <div class="relative h-12 text-xs text-gray-500 tabular-nums">
+              <span class="absolute top-0 -translate-x-1/2 font-semibold text-gray-900" data-today style={`left:${pct(today)}%`}>Today</span>
+              {years.map((y, i) => (
+                <span class={`absolute bottom-1 pl-1 ${i % 2 ? 'hidden md:inline' : ''}`} style={`left:${pct(y)}%`}>{y}</span>
+              ))}
+            </div>
           </div>
+
+          {[3, 2, 1].map(phase => (
+            <div class="relative">
+              <h3 class="pt-5 pb-1 text-sm font-semibold text-gray-900">
+                <span class="bg-white pr-2">Phase {phase}</span>
+              </h3>
+              {active.filter(d => d.phase === phase).sort((a, b) => a.end - b.end).map((d, i) => (
+                <div class="grid sm:grid-cols-[10rem_1fr] gap-x-4 items-center py-1 sm:py-0.5">
+                  <a href={`/drugs/${d.id}`} class="text-sm text-gray-800 hover:text-primary-700 truncate">
+                    <span class="bg-white pr-2">{d.name.replace(/ \(.*\)/, '')}</span>
+                  </a>
+                  <div class="relative h-6">
+                    <a
+                      href={`/drugs/${d.id}`}
+                      class="bar"
+                      style={`left:${pct(d.start)}%;width:${pct(d.end) - pct(d.start)}%;background:${dot[d.status]};--i:${i}`}
+                      aria-label={`${d.name}, Phase ${d.phase}, ${statusLabel[d.status]}, ${d.startDate} to ${d.estimatedCompletion}`}
+                      title={`${statusLabel[d.status]}: ${d.startDate} to ${d.estimatedCompletion}`}
+                    ></a>
+                    <span class="absolute top-1 text-xs tabular-nums text-gray-500 whitespace-nowrap" style={`left:calc(${pct(d.end)}% + 6px)`}>
+                      <span class="bg-white px-0.5">{d.end < today ? `listed for ${d.estimatedCompletion.slice(0, 4)}, record not updated` : d.estimatedCompletion.slice(0, 4)}</span>
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
-      </a>
 
-      <a href="/trials" class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md hover:border-purple-200 transition-all group">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <div>
-            <p class="text-2xl font-bold text-gray-900">{totalActiveTrials}</p>
-            <p class="text-sm text-gray-500 group-hover:text-purple-600 transition-colors">Clinical Trials In Progress</p>
-          </div>
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-600">
+          {Object.entries(statusLabel).filter(([k]) => k !== 'completed').map(([k, v]) => (
+            <span class="inline-flex items-center gap-2"><span class="w-5 h-2.5 rounded-full" style={`background:${dot[k]}`}></span>{v}</span>
+          ))}
+          <a href="/pipeline" class="ml-auto font-medium text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">Open the full pipeline</a>
         </div>
-      </a>
+      </div>
+    </div>
 
-      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=polycystic+kidney+disease&filter=dates.2026%2F1%2F1-2026%2F12%2F31" target="_blank" rel="noopener noreferrer" class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all group">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-          </div>
-          <div>
-            <p class="text-2xl font-bold text-gray-900">652+</p>
-            <p class="text-sm text-gray-500 group-hover:text-blue-600 transition-colors">Studies Published in 2026 ↗</p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="mt-5">
-      <NewsletterSignup compact title="Get the next PKD trial update in your inbox" text="New trials, phase changes and published results — only when something actually changes." />
-    </div>
-  </section>
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16" aria-labelledby="latest-updates">
-    <div class="flex items-baseline justify-between mb-6">
-      <h2 id="latest-updates" class="text-2xl font-semibold text-gray-900">Latest Updates</h2>
-      <a href="/news" class="text-primary-600 hover:text-primary-700 font-medium text-sm">All news →</a>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {latestNews.map((article) => (
-        <NewsCard
-          id={article.id}
-          title={article.title}
-          date={article.date}
-          category={article.category}
-          summary={article.summary}
-          relatedDrugs={article.relatedDrugs}
-          tags={article.tags}
-        />
-      ))}
+    <div class={`${wrap} py-8`}>
+      <NewsletterSignup compact title="Get an email when one of these dates moves" text="New trials, phase changes and published results. Nothing else." />
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <script is:inline define:vars={{ axisStart, span }}>
+    (function () {
+      var t = new Date(), v = t.getUTCFullYear() + t.getUTCMonth() / 12 + t.getUTCDate() / 365;
+      var left = Math.min(100, Math.max(0, (v - axisStart) * 100 / span)) + '%';
+      document.querySelectorAll('[data-today]').forEach(function (e) { e.style.left = left; });
+    })();
+  </script>
+
+  <style>
+    .display { font-weight: 700; letter-spacing: -0.02em; }
+    .ink { background: #0f3f3c; }
+    .lead { font-size: clamp(2.25rem, 6vw, 4.75rem); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+    .chart { --gutter: 0px; }
+    @media (min-width: 640px) { .chart { --gutter: 11rem; } }
+    .overlay {
+      position: absolute; top: 1.75rem; bottom: 0; right: 0; left: var(--gutter);
+      background: repeating-linear-gradient(to right, #e5e7eb 0 1px, transparent 1px calc(100% / var(--span)));
+    }
+    .today { position: absolute; top: -0.5rem; bottom: 0; width: 2px; margin-left: -1px; background: #111827; }
+    .bar { position: absolute; top: 7px; height: 10px; border-radius: 999px; transform-origin: left; }
+    .bar:hover { filter: brightness(0.85); }
+    .bar:focus-visible { outline: 2px solid #111827; outline-offset: 2px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bar { animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 50ms); }
+    }
+    @keyframes grow { from { transform: scaleX(0); } }
+  </style>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div class="bg-gradient-to-br from-primary-50 to-primary-100/50 rounded-xl p-8 border border-primary-200">
         <h2 class="text-xl font-semibold text-gray-900 mb-3">Drug Pipeline</h2>
