@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import Share from '../../components/Share.astro';
 import studies from '../../data/keto-studies.json';
 
 export function getStaticPaths() {
@@ -125,7 +126,9 @@ const link = 'text-primary-700 underline underline-offset-4 decoration-primary-3
         )}
       </article>
 
-      <p class="mt-10 pt-6 border-t border-gray-200 flex flex-wrap gap-x-8 gap-y-3 font-medium">
+      <Share print />
+
+      <p class="mt-10 pt-6 border-t border-gray-200 flex flex-wrap gap-x-8 gap-y-3 font-medium print:hidden">
         <a href="/keto#studies" class={link}>All keto studies</a>
         <a href="/keto" class={link}>Keto & PKD overview</a>
       </p>

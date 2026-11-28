@@ -43,3 +43,13 @@
   .ink-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / 0.4); }
   .ink-link:hover { text-decoration-color: #fff; }
 }
+
+/* Print (the "Print for your doctor" button, or the browser's own Print): content only.
+   Browsers drop backgrounds on paper, so the dark band's white text has to turn black. */
+@media print {
+  body > :not(main) { display: none !important; }
+  body { background: #fff; }
+  .ink, .ink * { background: none !important; color: #000 !important; }
+  /* A paper link is useless without its address. */
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; word-break: break-all; }
+}

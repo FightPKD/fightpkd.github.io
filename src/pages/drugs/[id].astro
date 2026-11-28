@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import Share from '../../components/Share.astro';
 import drugs from '../../data/drugs.json';
 import articles from '../../data/drug-articles.json';
 import news from '../../data/news.json';
@@ -194,7 +195,9 @@ const link = 'text-primary-700 underline underline-offset-4 decoration-primary-3
         </p>
       )}
 
-      <p class="mt-10 pt-6 border-t border-gray-200">
+      <Share print />
+
+      <p class="mt-10 pt-6 border-t border-gray-200 print:hidden">
         <a href="/pipeline" class={`font-medium ${link}`}>Back to the drug pipeline</a>
       </p>
     </div>
