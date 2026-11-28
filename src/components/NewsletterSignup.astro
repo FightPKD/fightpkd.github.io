@@ -1,9 +1,15 @@
 ---
 interface Props {
   compact?: boolean;
+  title?: string;
+  text?: string;
 }
 
-const { compact = false } = Astro.props;
+const {
+  compact = false,
+  title = 'Stay updated on PKD research',
+  text = 'Get notified when new drugs enter trials or results are published.',
+} = Astro.props;
 const formId = '9477759';
 ---
 
@@ -12,8 +18,8 @@ const formId = '9477759';
     <div class="newsletter-wrap">
       <div class="newsletter-form flex flex-col sm:flex-row sm:items-center gap-3">
         <div class="flex-1">
-          <p class="font-medium text-gray-900 text-sm">Stay updated on PKD research</p>
-          <p class="text-xs text-gray-600 mt-0.5">Get notified when new drugs enter trials or results are published.</p>
+          <p class="font-medium text-gray-900 text-sm">{title}</p>
+          <p class="text-xs text-gray-600 mt-0.5">{text}</p>
         </div>
         <form
           data-kit-form={formId}
@@ -34,6 +40,7 @@ const formId = '9477759';
           </button>
         </form>
       </div>
+      <p class="newsletter-error hidden text-sm text-red-700 mt-2" role="alert">Something went wrong. Please try again.</p>
       <div class="newsletter-success hidden">
         <p class="text-sm font-medium text-emerald-700">Thanks for subscribing! Check your email to confirm (check spam/promotions if you don't see it).</p>
       </div>
@@ -68,6 +75,7 @@ const formId = '9477759';
               </button>
             </form>
           </div>
+          <p class="newsletter-error hidden text-sm text-red-700 mt-2" role="alert">Something went wrong. Please try again.</p>
           <div class="newsletter-success hidden">
             <p class="text-sm font-medium text-emerald-700 mt-3">Thanks for subscribing! Check your email to confirm.</p>
           </div>
@@ -78,13 +86,17 @@ const formId = '9477759';
   </section>
 )}
 
-<script is:inline>
+<!-- Not is:inline: Astro must dedupe this, or pages with two forms submit twice. -->
+<script>
   document.querySelectorAll('form[data-kit-form]').forEach(function(form) {
     form.addEventListener('submit', function(e) {
       e.preventDefault();
       var formId = form.getAttribute('data-kit-form');
       var email = form.querySelector('input[name="email_address"]').value;
       var btn = form.querySelector('button[type="submit"]');
+      var wrap = form.closest('.newsletter-wrap');
+      var error = wrap.querySelector('.newsletter-error');
+      error.classList.add('hidden');
       btn.textContent = 'Sending...';
       btn.disabled = true;
 
@@ -94,7 +106,6 @@ const formId = '9477759';
         body: JSON.stringify({ email_address: email })
       }).then(function(response) {
         if (response.ok) {
-          var wrap = form.closest('.newsletter-wrap');
           wrap.querySelector('.newsletter-form').classList.add('hidden');
           wrap.querySelector('.newsletter-success').classList.remove('hidden');
         } else {
@@ -103,7 +114,7 @@ const formId = '9477759';
       }).catch(function() {
         btn.textContent = 'Subscribe';
         btn.disabled = false;
-        alert('Something went wrong. Please try again.');
+        error.classList.remove('hidden');
       });
     });
   });
