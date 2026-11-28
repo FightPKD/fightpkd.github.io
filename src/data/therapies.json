@@ -139,5 +139,18 @@
     "link": "",
     "publicationDate": "2024",
     "researchers": "Multiple groups"
+  },
+  {
+    "id": "carb-restricted-plant-dominant-diet",
+    "name": "Carbohydrate-Restricted, Plant-Dominant Diet",
+    "category": "dietary",
+    "status": "in_progress",
+    "studyName": "Dietary Modulation of Urinary MCP-1 in ADPKD",
+    "institution": "Shamir Medical Center (Assaf Harofeh), Israel",
+    "resultsSummary": "Randomized, open-label crossover trial in 36 adults with ADPKD: 12 weeks on a carbohydrate-restricted, plant-dominant diet versus 12 weeks on usual diet, with a washout between. Primary outcome is the urinary MCP-1/creatinine ratio, a marker of kidney inflammation. Started September 2026, enrolling by invitation, estimated completion January 2029. No results yet.",
+    "link": "",
+    "publicationDate": "",
+    "researchers": "",
+    "nctId": "NCT07651397"
   }
 ]

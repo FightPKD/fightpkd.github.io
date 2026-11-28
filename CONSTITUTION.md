@@ -11,6 +11,9 @@ This file defines the principles, processes, and reminders for maintaining this 
 
 ## Update Rules
 
+### To check what is out of date:
+Run `node scripts/sweep.mjs` and follow "How to Run a Sweep" in `AGENTS_REFERENCE.md`.
+
 ### When you find new information:
 1. Update the relevant data file (`src/data/drugs.json` or `src/data/therapies.json`)
 2. If it's a significant finding (new trial, acquisition, major result), add it to the Sources Log below
@@ -58,6 +61,12 @@ Add it to the Sources Log section below with:
 | 2026-10-28 | Exogenous ketones (KETO-CKD) | ClinicalTrials.gov (NCT06867471) | Completed 2025-12, actual enrollment 45. Results not yet published. |
 | 2026-10-28 | Keto + KetoCitra (Royal Melbourne) | ANZCTR ACTRN12625000785404; santabarbaranutrients.com/pages/clinical-trials | New therapy entry. 12-week single-arm low-carb/keto + KetoCitra + CGM, PI Karen Dwyer. SBN lists as recruiting, up to 50; registry last updated 2025-07 (not yet recruiting). |
 | 2026-10-29 | Homepage stat | PubMed esearch (pdat 2026) | 652 PKD publications in 2026 (was 534+). |
+| 2026-11-27 | All drugs | `node scripts/sweep.mjs` (ClinicalTrials.gov API v2, PubMed, SBN feed) | Sweep of records updated since 2026-10-29. Completion dates corrected to the registry: metformin IMPEDE-PKD 2030-12, tirzepatide 2029-06, probenecid completed 2025-12. BEAT-PKD record updated 2026-11-27, still 3 recruiting sites. Ohio State keto (NCT06325644) still recruiting, primary completion 2026-12. No new Santa Barbara Nutrients posts. |
+| 2026-11-27 | GSK4771261 | ClinicalTrials.gov (NCT06734234, posted 2026-11-25; NCT07600450) | Back to recruiting, 21 of 23 sites open in 8 countries, completion moved to 2027-10. Record does not say which part is enrolling. Separate healthy-volunteer study NCT07600450 (n=30) recruiting. News item added. |
+| 2026-11-27 | JMKX003142 | ClinicalTrials.gov (NCT07909070) | Hepatic impairment PK study registered 2026-11-02, n=32, not yet recruiting. Noted in pipeline entry. |
+| 2026-11-27 | Carb-restricted plant-dominant diet | ClinicalTrials.gov (NCT07651397) | New therapy entry + news. Shamir (Assaf-Harofeh) Medical Center, randomized crossover, n=36, primary urinary MCP-1/creatinine, enrolling by invitation. No investigator named on the record. |
+| 2026-11-27 | Farabursen | ClinicalTrials.gov | Phase 3 still not registered. Novartis sources and CTIS not rechecked this sweep; web search returned nothing newer than October. Next hard checkpoint: Novartis Q4 results deck (late January 2027). |
+| 2026-11-27 | Not added | ClinicalTrials.gov; PubMed; web search | Observational, out of scope: NCT07217158 (Mayo biomarkers), NCT07260071 (KCL paediatric hypertension), NCT06747572 (Vertex PKD1 variant groups), NCT07950878 (CHOP ARPKD quality of life). Papers: caloric restriction RCT protocol now published (Am J Nephrol, 10.1159/ajn/ablag025); tolvaptan urine osmolality and prognosis (Nephron, 10.1159/nef/adtag020); tolvaptan uric acid ratio and eGFR slope (Clin Exp Nephrol, 10.1007/s10157-026-02955-1); SGLT2 intrafamilial letter (10.55730/1300-0144.6410). HighTide HTD1801 preclinical organoid data at Kidney Week 2026 (secondary coverage only, not verified). |
 
 ## Data Validation Checklist
 

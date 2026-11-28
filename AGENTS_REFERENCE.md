@@ -73,6 +73,49 @@ Non-drug therapeutic interventions studied for PKD.
 }
 ```
 
+## How to Run a Sweep (start here)
+
+A sweep is the monthly "is anything out of date?" pass. Do it in this order. The order is what keeps it cheap: the script finds the changes, and you only read about the things it flags.
+
+1. **Run the sweep script.** It is read-only and prints only differences since the latest date in the Sources Log (or pass a date):
+   ```
+   node scripts/sweep.mjs [YYYY-MM-DD]
+   ```
+   It prints four sections:
+   - tracked trials whose site data differs from ClinicalTrials.gov (status, phase, enrollment, dates) or whose record was updated since
+   - PKD studies updated on ClinicalTrials.gov since, whose NCT ID appears nowhere on the site or in `CONSTITUTION.md`
+   - PubMed papers added since, whose DOI appears nowhere on the site (case reports and errata are skipped)
+   - new Santa Barbara Nutrients posts
+2. **Look up only what was flagged.** One compact call covers several trials:
+   ```
+   https://clinicaltrials.gov/api/v2/studies?filter.ids=NCT1,NCT2&format=csv&fields=NCT%20Number,Study%20Title,Study%20Status,Phases,Enrollment,Start%20Date,Primary%20Completion%20Date,Completion%20Date,Last%20Update%20Posted
+   ```
+   (CSV takes column names, not API field names. For sites, summary and investigators, use the JSON form with `fields=NCTId,BriefSummary,OverallOfficialName,LocationCountry,LocationStatus,LocationCity`.)
+3. **Check the sources the script cannot see** (table below). Only the rows marked "manual".
+4. **Edit the data**, then run `node scripts/update-recruitment.mjs` and `npm run build`.
+5. **Bump the stamps:** `lastReviewed` in `src/pages/index.astro`, "Last updated" in `src/pages/pipeline.astro`, and `lastReviewed` in `keto.astro` only if the keto page changed.
+6. **Log it** in the Sources Log in `CONSTITUTION.md`, including things reviewed and deliberately not added. Logging an NCT ID or DOI there stops the script from flagging it again.
+
+Known noise in the script output: `empagliflozin` always shows phase, participants and start differences, because that entry combines three trials and its `nctId` is only EMPA-PKD.
+
+### Where news shows up
+
+| What | Where | How |
+|------|-------|-----|
+| Trial status, dates, enrollment, sites, new registrations | ClinicalTrials.gov API v2 | script |
+| New papers | PubMed E-utilities | script |
+| KetoCitra / Ren-Nu / Weimbs lab | santabarbaranutrients.com/blogs/news.atom | script |
+| Farabursen Phase 3 start | Novartis quarterly results deck ("Key innovation milestones" slide; late Jan, Apr, Jul, Oct) and novartis.com/news | manual |
+| GSK4771261 | gsk.com/en-gb/innovation/pipeline | manual, only when the registry record changes |
+| PYC-003 | PYC Therapeutics ASX announcements | manual |
+| VX-407, AZD1613, ABBV-CLS-628 | sponsor quarterly results and pipeline pages | manual, quarterly |
+| European trials not on CT.gov | euclinicaltrials.eu (CTIS) | manual, quarterly |
+| Australian/NZ trials | anzctr.org.au | manual, quarterly |
+| Conference data | ASN Kidney Week (Oct/Nov), ERA (May/Jun), WCN (Feb to Apr) abstract sites | manual, only in the weeks after each meeting |
+| Community announcements | pkdcure.org | manual |
+
+General web search is a poor way to find the last month's news: on the November 2026 sweep it returned nothing newer than October. Search for a specific sponsor page or document, not for "ADPKD news".
+
 ## How to Update Drug Information
 
 1. **Search ClinicalTrials.gov API:**

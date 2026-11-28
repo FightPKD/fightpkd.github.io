@@ -175,7 +175,7 @@
     "mechanism": "Anti-miR-17 oligonucleotide — inhibits microRNA-17, restoring polycystin-1/2 protein production to reduce cyst growth. 300mg SC every 2 weeks.",
     "participants": 0,
     "nctId": "",
-    "notes": "Phase 1b (NCT05521191, 68 patients, completed) showed htTKV growth halted (0.05% vs 2.58% placebo). Novartis acquired Regulus for $1.7B (closed Jun 2025). Phase 3 registrational trial design presented at ERA 2026 (Abstract #3398). Novartis's Q3 2026 investor presentation (Oct 27, 2026) lists the Phase 3 first patient dosed as a key study start planned for H2 2026, not yet achieved as of the end of Q3. No Phase 3 registration on ClinicalTrials.gov or the EU CTIS as of late October 2026."
+    "notes": "Phase 1b (NCT05521191, 68 patients, completed) showed htTKV growth halted (0.05% vs 2.58% placebo). Novartis acquired Regulus for $1.7B (closed Jun 2025). Phase 3 registrational trial design presented at ERA 2026 (Abstract #3398). Novartis's Q3 2026 investor presentation (Oct 27, 2026) lists the Phase 3 first patient dosed as a key study start planned for H2 2026, not yet achieved as of the end of Q3. No Phase 3 registration on ClinicalTrials.gov or the EU CTIS as of late October 2026. Still no Phase 3 registration on ClinicalTrials.gov as of November 27, 2026."
   },
   {
     "id": "gbp-213",
@@ -198,14 +198,32 @@
     "company": "GlaxoSmithKline",
     "companyLocation": "London, UK",
     "phase": 1,
-    "status": "active_not_recruiting",
+    "status": "recruiting",
     "trialName": "Phase 1a/1b Single Ascending Dose",
     "startDate": "2024-12",
-    "estimatedCompletion": "2027-07",
+    "estimatedCompletion": "2027-10",
     "mechanism": "Monoclonal antibody against a novel kidney target (per GSK's pipeline). GSK has not named the target.",
     "participants": 86,
     "nctId": "NCT06734234",
-    "notes": "GSK's first disclosed ADPKD programme. Randomised, double-blind, placebo-controlled: Part A in healthy participants, Part B in ADPKD patients, with blood and urine biomarker readouts. 23 sites across the US, Canada, UK, Germany, France, Spain, Belgium and the Netherlands. No longer recruiting as of July 2026."
+    "notes": "GSK's first disclosed ADPKD programme. Randomised, double-blind, placebo-controlled: Part A in healthy participants, Part B in ADPKD patients, with blood and urine biomarker readouts. 23 sites across the US, Canada, UK, Germany, France, Spain, Belgium and the Netherlands. Listed as closed to enrollment from July 2026, then reopened: the ClinicalTrials.gov record posted November 25, 2026 shows the study recruiting again, with 21 of the 23 sites open and completion moved to October 2027. The record does not say which part is enrolling. A separate healthy-volunteer study (NCT07600450, n=30, ages 25–55) is also recruiting.",
+    "recruitment": {
+      "countries": [
+        "Belgium",
+        "Canada",
+        "France",
+        "Germany",
+        "Netherlands",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "sites": 21,
+      "minAge": "25 Years",
+      "maxAge": "65 Years",
+      "sex": "ALL",
+      "healthyVolunteers": true,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "gv-100",
@@ -279,7 +297,7 @@
     "mechanism": "Oral small molecule — mechanism not publicly disclosed. Targets TKV reduction in rapidly progressive ADPKD.",
     "participants": 135,
     "nctId": "NCT06800651",
-    "notes": "Multiple Phase 1 PK/DDI studies also ongoing.",
+    "notes": "Multiple Phase 1 PK/DDI studies also ongoing. A hepatic impairment PK study (NCT07909070, n=32) was registered in November 2026.",
     "recruitment": {
       "countries": [
         "China"
@@ -301,7 +319,7 @@
     "status": "recruiting",
     "trialName": "IMPEDE-PKD",
     "startDate": "2022-11",
-    "estimatedCompletion": "2027",
+    "estimatedCompletion": "2030-12",
     "mechanism": "AMPK activator — inhibits CFTR (reduces cyst fluid secretion) and indirectly inhibits mTOR pathway",
     "participants": 1174,
     "nctId": "NCT04939935",
@@ -328,7 +346,7 @@
     "status": "completed",
     "trialName": "Probenecid + Tolvaptan",
     "startDate": "2022-09",
-    "estimatedCompletion": "2024",
+    "estimatedCompletion": "2025-12",
     "mechanism": "Reduces tolvaptan-induced polyuria — makes tolvaptan therapy more tolerable",
     "participants": 36,
     "nctId": "NCT05190744",
@@ -412,7 +430,7 @@
     "status": "recruiting",
     "trialName": "Tirzepatide in Overweight ADPKD",
     "startDate": "2025-03",
-    "estimatedCompletion": "2027",
+    "estimatedCompletion": "2029-06",
     "mechanism": "GLP-1/GIP dual receptor agonist — targets visceral adiposity, insulin resistance, and kidney inflammation",
     "participants": 126,
     "nctId": "NCT06582875",
