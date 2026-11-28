@@ -5,6 +5,7 @@ import therapies from '../data/therapies.json';
 import ketoStudies from '../data/keto-studies.json';
 import news from '../data/news.json';
 import NewsCard from '../components/NewsCard.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 
 const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
@@ -139,6 +140,9 @@ const homepageSchema = {
           </div>
         </div>
       </a>
+    </div>
+    <div class="mt-5">
+      <NewsletterSignup compact title="Get the next PKD trial update in your inbox" text="New trials, phase changes and published results — only when something actually changes." />
     </div>
   </section>
 

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import drugs from '../data/drugs.json';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 
 const recruitingDrugs = drugs.filter(d => d.status === 'recruiting');
 const totalRecruiting = recruitingDrugs.length;
@@ -64,6 +65,8 @@ const totalRecruiting = recruitingDrugs.length;
         ))}
       </div>
     </section>
+
+    <NewsletterSignup compact title="Get an email when a new PKD trial starts recruiting" text="We check ClinicalTrials.gov regularly and write when a trial opens or closes enrollment." />
 
     <!-- Disclaimer -->
     <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4">

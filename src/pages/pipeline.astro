@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DrugCard from '../components/DrugCard.astro';
 import PipelineTracker from '../components/PipelineTracker.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 import drugs from '../data/drugs.json';
 
 const sortedDrugs = [...drugs].sort((a, b) => {
@@ -52,6 +53,10 @@ const pipelineSchema = {
     </div>
 
     <PipelineTracker drugs={drugs.map(d => ({ id: d.id, name: d.name, phase: d.phase, status: d.status }))} />
+
+    <div class="mb-8">
+      <NewsletterSignup compact title="Follow the pipeline by email" text="Get notified when a drug changes phase, starts recruiting or reports results." />
+    </div>
 
     <div class="mb-6 flex flex-wrap gap-3">
       <div class="flex items-center gap-2 text-sm text-gray-600">
