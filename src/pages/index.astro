@@ -4,6 +4,7 @@ import drugs from '../data/drugs.json';
 import ketoStudies from '../data/keto-studies.json';
 import news from '../data/news.json';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
+import NewSince from '../components/NewSince.astro';
 
 const [lead, ...rest] = [...news].sort((a, b) => b.date.localeCompare(a.date));
 const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -79,6 +80,10 @@ const homepageSchema = {
     <div class="ink text-white">
       <div class={`${wrap} pt-10 md:pt-14 pb-12 md:pb-16`}>
         <h1 class="text-sm text-primary-200">What changed in polycystic kidney disease research, as of {lastUpdated}</h1>
+        <!-- Filled and revealed by NewSince.astro for returning visitors. -->
+        <a href="/news" data-new-summary hidden class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-sm font-medium transition-colors">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span><span></span>
+        </a>
         <h2 class="display lead mt-4 max-w-5xl">
           <a href={`/news/${lead.id}`} class="hover:text-primary-200 transition-colors">{lead.title}</a>
         </h2>
@@ -95,8 +100,11 @@ const homepageSchema = {
 
           <ol class="grid sm:grid-cols-2 gap-x-8">
             {rest.slice(0, 4).map(n => (
-              <li class="border-t border-white/20 pt-3 pb-6">
-                <p class="text-sm text-primary-200/80"><time datetime={n.date}>{fmt(n.date)}</time>, {n.category.replace('-', ' ')}</p>
+              <li data-news-id={n.id} class="border-t border-white/20 pt-3 pb-6">
+                <p class="text-sm text-primary-200/80">
+                  <time datetime={n.date}>{fmt(n.date)}</time>, {n.category.replace('-', ' ')}
+                  <span data-new hidden class="ml-1 px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900 text-xs font-semibold">New</span>
+                </p>
                 <a href={`/news/${n.id}`} class="display block mt-1 text-xl leading-snug hover:text-primary-200 transition-colors">{n.title}</a>
               </li>
             ))}
@@ -104,6 +112,7 @@ const homepageSchema = {
         </div>
       </div>
     </div>
+    <NewSince />
 
     <div class="bg-white border-b border-gray-200">
       <div class={`${wrap} py-12 md:py-16`}>

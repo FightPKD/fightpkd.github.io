@@ -1,0 +1,37 @@
+---
+// Shows returning visitors which news they have not seen. Place it after the news markup.
+// It reveals the [data-new] badge inside each [data-news-id] element whose article was not on
+// the site at the last visit, and fills [data-new-summary] with a count. Compares article ids,
+// not dates, because sweeps add articles with dates in the past.
+import news from '../data/news.json';
+const ids = news.map(n => n.id);
+---
+
+<script is:inline define:vars={{ ids }}>
+  (function () {
+    try {
+      // The baseline is frozen per tab session, so badges survive going from the homepage to /news.
+      // ponytail: a fresh tab opened mid-visit starts a new session and shows no badges.
+      var base = sessionStorage.getItem('news_base');
+      if (base === null) {
+        base = localStorage.getItem('news_seen') || '';
+        sessionStorage.setItem('news_base', base);
+      }
+      localStorage.setItem('news_seen', JSON.stringify({ ids: ids, at: Date.now() }));
+      if (!base) return; // first visit: nothing is "new"
+      var seen = JSON.parse(base);
+      var fresh = ids.filter(function (id) { return seen.ids.indexOf(id) < 0; });
+      if (!fresh.length) return;
+      document.querySelectorAll('[data-news-id]').forEach(function (el) {
+        if (fresh.indexOf(el.getAttribute('data-news-id')) >= 0) el.querySelector('[data-new]').hidden = false;
+      });
+      var summary = document.querySelector('[data-new-summary]');
+      if (summary) {
+        var when = new Date(seen.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        summary.querySelector('span:last-child').textContent =
+          fresh.length + (fresh.length === 1 ? ' update' : ' updates') + ' since your last visit on ' + when;
+        summary.hidden = false;
+      }
+    } catch (e) { /* storage blocked or corrupt: show the page as it is */ }
+  })();
+</script>

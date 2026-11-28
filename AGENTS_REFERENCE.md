@@ -332,6 +332,10 @@ One thing to maintain by hand: **`lastReviewed`** (ISO date) at the top of the f
 
 The timeline axis sizes itself from the data, and the "Today" line follows the visitor's date. The "record not updated" labels are decided at build time, so they only change when the site is redeployed.
 
+### "New since your last visit"
+
+`src/components/NewSince.astro` (used on the homepage and `/news`) remembers in the visitor's `localStorage` which news ids existed at their last visit. On a later visit it reveals the hidden `[data-new]` badge inside each `[data-news-id]` element that is new to them, and on the homepage fills the `[data-new-summary]` pill ("3 updates since your last visit on Oct 12"). First-time visitors and visitors without JavaScript see nothing. Any new list of news items needs `data-news-id` and a hidden `[data-new]` badge to take part. Renaming an article's `id` makes it show as new again.
+
 ## Page Headers (shared look)
 
 Every page except the homepage opens with `src/components/PageHeader.astro`: a dark band with the `<h1>`, an optional lede (default slot), optional breadcrumbs (`crumbs` prop, ancestors only), badges above the title (`before` slot) and controls below it (`after` slot). Pass `width` to match the page body's container (`max-w-7xl` by default).
