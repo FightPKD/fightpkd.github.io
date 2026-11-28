@@ -4,14 +4,21 @@ import drugs from '../data/drugs.json';
 import PageHeader from '../components/PageHeader.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 
-const recruitingDrugs = drugs.filter(d => d.status === 'recruiting');
-const totalRecruiting = recruitingDrugs.length;
+const recruiting = drugs.filter(d => d.status === 'recruiting');
+// Trials that enrol no PKD patients are listed last and left out of every count.
+const forPatients = recruiting.filter(d => !d.healthyVolunteersOnly);
+const volunteersOnly = recruiting.filter(d => d.healthyVolunteersOnly);
+
+const groups = [
+  ...[3, 2, 1].map(phase => ({ kind: 'patient', label: `Phase ${phase}`, note: '', drugs: forPatients.filter(d => d.phase === phase) })),
+  { kind: 'volunteers', label: 'Not open to PKD patients', note: 'These studies enrol healthy volunteers only. They are an early step in testing a drug, listed here so the picture is complete.', drugs: volunteersOnly },
+].filter(g => g.drugs.length > 0);
 
 // `recruitment` is written by scripts/update-recruitment.mjs from ClinicalTrials.gov.
 const countryCounts: Record<string, number> = {};
-for (const d of recruitingDrugs) for (const c of d.recruitment?.countries ?? []) countryCounts[c] = (countryCounts[c] ?? 0) + 1;
+for (const d of forPatients) for (const c of d.recruitment?.countries ?? []) countryCounts[c] = (countryCounts[c] ?? 0) + 1;
 const countries = Object.keys(countryCounts).sort();
-const checkedIso = recruitingDrugs.map(d => d.recruitment?.checked ?? '').sort().at(-1);
+const checkedIso = recruiting.map(d => d.recruitment?.checked ?? '').sort().at(-1);
 const checked = checkedIso && new Date(`${checkedIso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const years = (s: string) => s.replace(' Years', '');
@@ -21,11 +28,12 @@ function ageLabel(min?: string | null, max?: string | null) {
   if (max) return `Ages up to ${years(max)}`;
   return null;
 }
+const link = 'underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700';
 ---
 
 <BaseLayout title="Currently Recruiting Trials" description="PKD clinical trials currently recruiting patients. Find enrollment links and eligibility information." keywords="PKD clinical trials recruiting, ADPKD trial enrollment, polycystic kidney disease study volunteer, PKD drug trial sign up">
   <PageHeader title="Currently Recruiting" width="max-w-5xl">
-    {totalRecruiting} PKD drug trials recruiting in {countries.length} countries. Pick your country to see which ones have open sites near you.
+    {forPatients.length} PKD drug trials are recruiting patients in {countries.length} countries. Pick your country to see which ones have open sites near you.
     {countries.length > 0 && (
       <div slot="after" class="mt-7">
         <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
@@ -33,6 +41,7 @@ function ageLabel(min?: string | null, max?: string | null) {
           <select id="country-filter" class="px-3 py-2.5 text-gray-900 bg-white border border-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-300">
             <option value="">All countries</option>
             {countries.map((c) => <option value={c}>{c} ({countryCounts[c]})</option>)}
+            <option value="none">My country is not listed</option>
           </select>
           <span id="country-count" class="text-primary-100" aria-live="polite"></span>
         </div>
@@ -42,80 +51,75 @@ function ageLabel(min?: string | null, max?: string | null) {
       </div>
     )}
   </PageHeader>
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-    <!-- How to enroll -->
-    <div class="bg-primary-50 border border-primary-200 rounded-xl p-5 mb-10">
-      <div class="flex gap-3">
-        <svg class="w-5 h-5 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <div>
-          <p class="text-sm text-primary-900 font-medium mb-1">How to enroll in a clinical trial</p>
-          <p class="text-sm text-primary-800">Click the "View on ClinicalTrials.gov" link for any trial below to see eligibility criteria, locations, and contact information. Always discuss participation with your nephrologist first.</p>
-        </div>
+  <div class="bg-white border-b border-gray-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+      <p class="max-w-2xl text-gray-600">
+        Each button opens the trial's page on ClinicalTrials.gov, with the eligibility criteria, site addresses and who to contact.
+        New to trials? <a href="/phases" class={`text-primary-700 ${link}`}>See what each phase means</a>.
+      </p>
+
+      <div id="no-trials" hidden class="mt-8 mb-6 max-w-2xl">
+        <h2 class="display text-2xl text-gray-900">No open site in your country yet</h2>
+        <p class="mt-2 text-gray-700 leading-relaxed">
+          No PKD drug trial on this list has a recruiting site outside the countries in the menu. Sponsors add countries as a trial grows, and we write when they do. To see every trial anyway, switch the menu back to "All countries".
+        </p>
       </div>
-    </div>
 
-    <section class="mb-12">
-      <h2 class="text-2xl font-semibold text-gray-900 mb-2 flex items-center gap-2">
-        <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
-        Drug Trials Recruiting Now ({recruitingDrugs.length})
-      </h2>
-      <p class="text-sm text-gray-500 mb-5">Click "View on ClinicalTrials.gov" for eligibility criteria, locations, and contact information</p>
+      {groups.map((g) => (
+        <section data-group={g.kind}>
+          <h2 class="display text-xl text-gray-900 pt-8 pb-2">
+            {g.label} <span class="text-sm font-normal tracking-normal text-gray-500">(<span data-group-count>{g.drugs.length}</span>)</span>
+          </h2>
+          {g.note && <p class="max-w-2xl text-sm text-gray-600 pb-3">{g.note}</p>}
 
-      <div class="space-y-4">
-        {recruitingDrugs.map((drug) => (
-          <div data-trial data-countries={(drug.recruitment?.countries ?? []).join('|')} class="bg-white border border-gray-200 rounded-xl p-5 hover:border-emerald-200 transition-colors">
-            <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 mb-1">
-                  <a href={`/drugs/${drug.id}`} class="font-semibold text-gray-900 hover:text-primary-600 transition-colors">{drug.name}</a>
-                  <span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">Phase {drug.phase}</span>
-                  {drug.healthyVolunteersOnly && <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full text-xs font-medium">Healthy volunteers only — not open to PKD patients</span>}
-                </div>
-                <p class="text-sm text-gray-600 mb-2">{drug.mechanism.split('—')[0].trim()}</p>
-                <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
-                  <span>{drug.company}</span>
-                  <span>{drug.trialName}</span>
-                  {drug.participants > 0 && <span>{drug.participants} participants</span>}
-                  {drug.estimatedCompletion && <span>Est. completion: {drug.estimatedCompletion}</span>}
-                </div>
-                {drug.recruitment && (
-                  <div class="mt-3 pt-3 border-t border-gray-100 text-sm text-gray-700 space-y-1">
-                    <p>
-                      <span class="font-medium text-gray-900">{drug.recruitment.sites} open {drug.recruitment.sites === 1 ? 'site' : 'sites'}:</span>
-                      {' '}{drug.recruitment.countries.join(', ') || 'none listed yet'}
+          <ul>
+            {g.drugs.map((drug) => (
+              <li data-trial data-countries={(drug.recruitment?.countries ?? []).join('|')} class="grid sm:grid-cols-[1fr_auto] sm:items-start gap-x-8 gap-y-4 border-t border-gray-200 py-5">
+                <div class="min-w-0">
+                  <h3 class="display text-lg leading-snug">
+                    <a href={`/drugs/${drug.id}`} class="text-gray-900 hover:text-primary-700 transition-colors">{drug.name}</a>
+                  </h3>
+                  <p class="text-sm text-gray-500">{drug.company}, {drug.trialName}</p>
+                  <p class="mt-2 text-gray-700 leading-relaxed">{drug.mechanism.split('—')[0].trim()}</p>
+                  {drug.recruitment && (
+                    <p class="mt-3 text-sm text-gray-900">
+                      <span class="font-semibold">{drug.recruitment.sites} open {drug.recruitment.sites === 1 ? 'site' : 'sites'}</span>
+                      {drug.recruitment.countries.length > 0 && <> in {drug.recruitment.countries.join(', ')}</>}
                     </p>
-                    <p class="text-xs text-gray-500">
-                      {[
-                        ageLabel(drug.recruitment.minAge, drug.recruitment.maxAge),
-                        drug.recruitment.sex === 'FEMALE' && 'Women only',
-                        drug.recruitment.sex === 'MALE' && 'Men only',
-                        drug.recruitment.healthyVolunteers && !drug.healthyVolunteersOnly && 'Accepts healthy volunteers',
-                        'other eligibility criteria apply',
-                      ].filter(Boolean).join(' · ')}
-                    </p>
-                  </div>
-                )}
-              </div>
-              <div class="flex flex-col gap-2 shrink-0">
-                {drug.nctId && (
-                  <a href={`https://clinicaltrials.gov/study/${drug.nctId}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    View on ClinicalTrials.gov
+                  )}
+                  <p class="mt-1 text-sm text-gray-500">
+                    {[
+                      ageLabel(drug.recruitment?.minAge, drug.recruitment?.maxAge),
+                      drug.recruitment?.sex === 'FEMALE' && 'Women only',
+                      drug.recruitment?.sex === 'MALE' && 'Men only',
+                      g.kind === 'patient' && drug.recruitment?.healthyVolunteers && 'Also accepts healthy volunteers',
+                      drug.participants > 0 && `${drug.participants} participants`,
+                      drug.estimatedCompletion && `listed completion ${drug.estimatedCompletion}`,
+                      g.kind === 'patient' && 'other eligibility criteria apply',
+                    ].filter(Boolean).join(' · ')}
+                  </p>
+                </div>
+                {drug.nctId && (g.kind === 'patient' ? (
+                  <a href={`https://clinicaltrials.gov/study/${drug.nctId}`} target="_blank" rel="noopener noreferrer" class="px-4 py-3 text-sm font-medium text-center text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors">
+                    Check eligibility<span class="sm:hidden"> on ClinicalTrials.gov</span><span class="sr-only"> for {drug.name}</span>
                   </a>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+                ) : (
+                  <a href={`https://clinicaltrials.gov/study/${drug.nctId}`} target="_blank" rel="noopener noreferrer" class={`text-sm font-medium text-primary-700 ${link}`}>
+                    View on ClinicalTrials.gov<span class="sr-only">: {drug.name}</span>
+                  </a>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
 
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <NewsletterSignup compact title="Get an email when a new PKD trial starts recruiting" text="We check ClinicalTrials.gov regularly and write when a trial opens or closes enrollment." />
 
-    <!-- Disclaimer -->
     <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4">
       <p class="text-xs text-amber-800">
         <strong>Disclaimer:</strong> Enrollment links direct to ClinicalTrials.gov, where you can find full eligibility criteria and site locations. Meeting eligibility criteria does not guarantee enrollment. Always consult your nephrologist before participating in a clinical trial.
@@ -125,24 +129,42 @@ function ageLabel(min?: string | null, max?: string | null) {
 </BaseLayout>
 
 <script>
+  const KEY = 'trial_country';
   const select = document.getElementById('country-filter') as HTMLSelectElement | null;
-  const count = document.getElementById('country-count');
-  const trials = document.querySelectorAll<HTMLElement>('[data-trial]');
+  const count = document.getElementById('country-count')!;
+  const empty = document.getElementById('no-trials')!;
+  const groups = document.querySelectorAll<HTMLElement>('[data-group]');
+  const alertTitle = document.querySelector<HTMLElement>('[data-newsletter-title]')!;
+  const defaultTitle = alertTitle.textContent;
 
   function apply() {
     const country = select!.value;
-    let shown = 0;
-    trials.forEach((t) => {
-      t.hidden = !!country && !t.dataset.countries!.split('|').includes(country);
-      if (!t.hidden) shown++;
+    let shown = 0, total = 0;
+    groups.forEach((g) => {
+      let visible = 0;
+      g.querySelectorAll<HTMLElement>('[data-trial]').forEach((t) => {
+        t.hidden = !!country && !t.dataset.countries!.split('|').includes(country);
+        if (!t.hidden) visible++;
+        // Only trials open to patients count.
+        if (g.dataset.group === 'patient') { total++; if (!t.hidden) shown++; }
+      });
+      g.hidden = !visible;
+      g.querySelector('[data-group-count]')!.textContent = String(visible);
     });
-    count!.textContent = country ? `${shown} of ${trials.length} trials` : '';
-    // Keep the choice in the URL so the filtered list can be shared.
+    const unlisted = country === 'none';
+    empty.hidden = !unlisted;
+    count.textContent = country && !unlisted ? `${shown} of ${total} trials` : '';
+    alertTitle.textContent = unlisted
+      ? 'Get an email when a trial opens in a new country'
+      : country ? `Get an email when a trial opens in ${country}` : defaultTitle;
+    // Keep the choice in the URL so the filtered list can be shared, and in storage for the next visit.
     history.replaceState(null, '', country ? `?country=${encodeURIComponent(country)}` : location.pathname);
+    try { country ? localStorage.setItem(KEY, country) : localStorage.removeItem(KEY); } catch { /* storage blocked */ }
   }
 
   if (select) {
-    const wanted = new URLSearchParams(location.search).get('country');
+    let wanted = new URLSearchParams(location.search).get('country');
+    try { wanted ??= localStorage.getItem(KEY); } catch { /* storage blocked */ }
     if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
     select.addEventListener('change', apply);
     apply();

@@ -313,6 +313,14 @@ When adding or updating any citation:
 - **Expanded row**: mechanism, notes, the healthy-volunteers warning, links to the drug article and ClinicalTrials.gov, and the trial facts.
 - One markup serves desktop and mobile; there are no duplicated views to keep in sync.
 
+## Recruiting Page
+
+`/recruiting` lists every drug in `drugs.json` with status `recruiting`, grouped by phase (3, 2, 1) as flat rows. Drugs with `healthyVolunteersOnly: true` go in a last group, "Not open to PKD patients", and are left out of the headline count and the per-country counts.
+
+- The country menu filters rows by `recruitment.countries`. The choice is kept in the URL (`?country=France`) and in `localStorage` (`trial_country`), so a returning visitor sees their country again.
+- "My country is not listed" (`?country=none`) hides every trial and shows a short explanation above the newsletter form.
+- The script rewrites the newsletter title to name the chosen country, through the `data-newsletter-title` attribute on `NewsletterSignup.astro`. The email itself is the same list for everyone: the country is not sent to Kit.
+
 ## Homepage
 
 `src/pages/index.astro` opens with two blocks, both computed from the JSON data:
