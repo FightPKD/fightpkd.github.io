@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import DrugCard from '../components/DrugCard.astro';
 import PipelineTracker from '../components/PipelineTracker.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import drugs from '../data/drugs.json';
@@ -42,59 +41,18 @@ const pipelineSchema = {
 <BaseLayout title="Drug Pipeline" description="Track all drugs currently in clinical trials for Polycystic Kidney Disease (PKD/ADPKD)." keywords="PKD drugs, ADPKD clinical trials, tolvaptan, farabursen, dapagliflozin PKD, polycystic kidney disease treatment pipeline">
   <script type="application/ld+json" set:html={JSON.stringify(pipelineSchema)} slot="head" />
   <PageHeader title="Drug Pipeline">
-    {drugs.length} drugs currently in clinical development for PKD/ADPKD. Data sourced from ClinicalTrials.gov.
+    {drugs.length} drugs currently in clinical development for PKD/ADPKD. Data sourced from ClinicalTrials.gov. Select a drug to see its trial details.
     <a href="/phases" class="ink-link">What do the trial phases mean?</a>
   </PageHeader>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-    <PipelineTracker drugs={drugs.map(d => ({ id: d.id, name: d.name, phase: d.phase, status: d.status }))} />
+    <PipelineTracker drugs={drugs} />
 
     <div class="mb-8">
       <NewsletterSignup compact title="Follow the pipeline by email" text="Get notified when a drug changes phase, starts recruiting or reports results." />
     </div>
 
-    <div class="mb-6 flex flex-wrap gap-3">
-      <div class="flex items-center gap-2 text-sm text-gray-600">
-        <span class="font-medium">Legend:</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-        <span class="text-xs text-gray-600">Recruiting</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
-        <span class="text-xs text-gray-600">Not Yet Recruiting</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
-        <span class="text-xs text-gray-600">Active</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
-        <span class="text-xs text-gray-600">Completed</span>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {sortedDrugs.map((drug) => (
-        <DrugCard
-          id={drug.id}
-          name={drug.name}
-          company={drug.company}
-          companyLocation={drug.companyLocation}
-          phase={drug.phase}
-          status={drug.status}
-          trialName={drug.trialName}
-          startDate={drug.startDate}
-          mechanism={drug.mechanism}
-          participants={drug.participants}
-          nctId={drug.nctId}
-          notes={drug.notes}
-        />
-      ))}
-    </div>
-
-    <div class="mt-12 bg-gray-50 rounded-xl p-6 border border-gray-200">
+    <div class="mt-8">
       <p class="text-sm text-gray-500 text-center">
         Last updated: November 2026. Information sourced from ClinicalTrials.gov and published research.
         <br />

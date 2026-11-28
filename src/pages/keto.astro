@@ -51,6 +51,21 @@ const ketoSchema = {
     ]
   }
 };
+
+const toc = [
+  ['rationale', 'Scientific Rationale'],
+  ['active-trials', 'Active Trials'],
+  ['juntendo', 'Juntendo Trial'],
+  ['ohio-state', 'Ohio State / Volek'],
+  ['keto-adpkd', 'KETO-ADPKD Trial'],
+  ['reset-pkd', 'RESET-PKD Pilot'],
+  ['ketocitra', 'KetoCitra & Supplements'],
+  ['preclinical', 'Preclinical Evidence'],
+  ['reviews-2026', '2026 Reviews'],
+  ['tre', 'Time-Restricted Eating'],
+  ['studies', 'All Studies'],
+  ['researchers', 'Key Researchers'],
+];
 ---
 
 <BaseLayout title="Keto & PKD Research" description="Comprehensive overview of ketogenic diet and KetoCitra research for Polycystic Kidney Disease." keywords="ketogenic diet PKD, keto polycystic kidney disease, KetoCitra, KETO-ADPKD trial, Thomas Weimbs, ketosis kidney cysts, BHB PKD">
@@ -58,19 +73,27 @@ const ketoSchema = {
   <PageHeader title="Ketogenic Interventions for PKD">
     A comprehensive overview of the research on ketogenic diet, ketone supplements, and metabolic interventions for Polycystic Kidney Disease.
   </PageHeader>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="lg:grid lg:grid-cols-[1fr_250px] lg:gap-12">
-      <article class="prose-content">
+  <div class="bg-white border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-16">
+      <article class="max-w-3xl">
+        <details class="lg:hidden mb-10 border-y border-gray-200">
+          <summary class="cursor-pointer py-3 font-medium text-gray-900">On this page</summary>
+          <ul class="pb-4 space-y-3">
+            {toc.map(([id, label]) => <li><a href={`#${id}`} class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">{label}</a></li>)}
+          </ul>
+        </details>
+
 
 
         <!-- Scientific Rationale -->
-        <section id="rationale" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Scientific Rationale</h2>
-          <p class="text-gray-700 mb-4">
+        <section id="rationale" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">Scientific Rationale</h2>
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             PKD cysts rely heavily on glucose for growth through a metabolic shift similar to the Warburg effect in cancer cells.
             A ketogenic state may counteract cyst growth through multiple mechanisms:
           </p>
-          <ul class="space-y-2 text-gray-700 mb-4">
+          <ul class="space-y-2 text-lg text-gray-700 leading-relaxed mb-4">
             <li class="flex items-start gap-2">
               <span class="w-1.5 h-1.5 bg-primary-500 rounded-full mt-2 shrink-0"></span>
               <span><strong>Beta-hydroxybutyrate (BHB)</strong> — the primary ketone body — may directly inhibit cyst cell proliferation through signaling pathways independent of its role as fuel</span>
@@ -88,55 +111,55 @@ const ketoSchema = {
               <span><strong>CFTR inhibition</strong> — AMPK activation inhibits chloride secretion through CFTR channels, reducing cyst fluid accumulation</span>
             </li>
           </ul>
-          <p class="text-gray-700">
+          <p class="text-lg text-gray-700 leading-relaxed">
             Initial preclinical work by Thomas Weimbs' lab at UCSB demonstrated that ketosis slowed cyst growth in animal models, leading to the first human trials.
           </p>
         </section>
 
         <!-- Active Clinical Trials Overview -->
-        <section id="active-trials" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Active Clinical Trials</h2>
-          <p class="text-gray-700 mb-5">
+        <section id="active-trials" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">Active Clinical Trials</h2>
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             There are currently five clinical trials investigating ketogenic interventions for ADPKD — the most activity this field has ever seen.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <a href="#juntendo" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-emerald-300 hover:shadow-sm transition-all group">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-b border-gray-200">
+            <a href="#juntendo" class="block border-t border-gray-200 py-4 group">
               <div class="flex items-center gap-2 mb-2">
                 <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Interim Results</span>
               </div>
-              <h3 class="font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors">Juntendo University</h3>
+              <h3 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">Juntendo University</h3>
               <p class="text-sm text-gray-500 mt-1">KetoCitra + Ren-Nu &middot; &gt;50 patients &middot; Tokyo</p>
               <p class="text-xs text-emerald-700 font-medium mt-2">First trial to shrink kidneys in ADPKD</p>
             </a>
-            <a href="#ohio-state" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-emerald-300 hover:shadow-sm transition-all group">
+            <a href="#ohio-state" class="block border-t border-gray-200 py-4 group">
               <div class="flex items-center gap-2 mb-2">
                 <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Recruiting</span>
               </div>
-              <h3 class="font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors">Ohio State / Jeff Volek</h3>
+              <h3 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">Ohio State / Jeff Volek</h3>
               <p class="text-sm text-gray-500 mt-1">Keto diet alone &middot; 20 patients &middot; 52 weeks</p>
               <p class="text-xs text-gray-500 mt-2">DoD-funded &middot; Continuous ketone monitoring</p>
             </a>
-            <a href="/research/cleveland-clinic" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-emerald-300 hover:shadow-sm transition-all group">
+            <a href="/research/cleveland-clinic" class="block border-t border-gray-200 py-4 group">
               <div class="flex items-center gap-2 mb-2">
                 <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Recruiting</span>
               </div>
-              <h3 class="font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors">Cleveland Clinic</h3>
+              <h3 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">Cleveland Clinic</h3>
               <p class="text-sm text-gray-500 mt-1">KetoCitra + Ren-Nu &middot; 20 patients &middot; 3 months</p>
               <p class="text-xs text-gray-500 mt-2">Independent academic validation</p>
             </a>
-            <div class="bg-white border border-gray-200 rounded-lg p-4">
+            <div class="border-t border-gray-200 py-4">
               <div class="flex items-center gap-2 mb-2">
                 <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Recruiting</span>
               </div>
-              <h3 class="font-semibold text-gray-900">Royal Melbourne Hospital</h3>
+              <h3 class="display text-lg text-gray-900">Royal Melbourne Hospital</h3>
               <p class="text-sm text-gray-500 mt-1">Low-carb/keto + KetoCitra &middot; up to 50 patients &middot; 12 weeks</p>
               <p class="text-xs text-gray-500 mt-2">Melbourne, Australia &middot; Continuous glucose monitoring</p>
             </div>
-            <div class="bg-white border border-gray-200 rounded-lg p-4">
+            <div class="border-t border-gray-200 py-4">
               <div class="flex items-center gap-2 mb-2">
                 <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-sky-100 text-sky-800">Completed &middot; Results Pending</span>
               </div>
-              <h3 class="font-semibold text-gray-900">KETO-CKD (Denmark)</h3>
+              <h3 class="display text-lg text-gray-900">KETO-CKD (Denmark)</h3>
               <p class="text-sm text-gray-500 mt-1">Exogenous ketones &middot; 14 patients &middot; Crossover RCT</p>
               <p class="text-xs text-gray-500 mt-2">Only double-blinded ketone trial in PKD</p>
             </div>
@@ -144,68 +167,42 @@ const ketoSchema = {
         </section>
 
         <!-- Juntendo Breakthrough -->
-        <section id="juntendo" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Juntendo University Trial (2025–2026)</h2>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mb-4">
-            <p class="text-sm text-emerald-900 font-medium">First intervention to demonstrate actual kidney volume decrease in ADPKD</p>
-          </div>
-          <p class="text-gray-700 mb-4">
+        <section id="juntendo" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">Juntendo University Trial (2025–2026)</h2>
+          <p class="text-xl leading-relaxed text-gray-900 mb-4">First intervention to demonstrate actual kidney volume decrease in ADPKD</p>
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             Led by Dr. Shigeo Horie at Juntendo University (Tokyo), this is the first clinical trial in Asia investigating ketogenic metabolic therapy for ADPKD. Results have been presented at ASN 2025 and WCN 2026.
           </p>
 
-          <h3 class="text-lg font-medium text-gray-900 mt-6 mb-3">3-Month Results (ASN 2025)</h3>
+          <h3 class="display text-lg text-gray-900 mt-8 mb-3">3-Month Results (ASN 2025)</h3>
           <div class="space-y-2 mb-4">
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>TKV: -5.01%</strong> (intervention) vs <strong>+8.03%</strong> (control) — statistically significant</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>eGFR: +0.59</strong> (intervention) vs <strong>-1.57 mL/min</strong> (control)</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>100% adherence</strong> — zero participants discontinued</p>
-            </div>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>TKV: -5.01%</strong> (intervention) vs <strong>+8.03%</strong> (control) — statistically significant</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>eGFR: +0.59</strong> (intervention) vs <strong>-1.57 mL/min</strong> (control)</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>100% adherence</strong> — zero participants discontinued</p>
           </div>
 
-          <h3 class="text-lg font-medium text-gray-900 mt-6 mb-3">12-Month Results (WCN 2026)</h3>
+          <h3 class="display text-lg text-gray-900 mt-8 mb-3">12-Month Results (WCN 2026)</h3>
           <div class="space-y-2 mb-4">
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>TKV significantly decreased</strong> (p=0.026) in 7 completers — kidneys actually shrank over 12 months</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>Liver volume significantly decreased</strong> at both 3 and 12 months</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>Strong dose-response:</strong> ketone levels correlated with kidney shrinkage (ρ = -0.86, p=0.012)</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>eGFR stabilized</strong> vs historical pre-trial decline of -5.6 mL/min/year</p>
-            </div>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>TKV significantly decreased</strong> (p=0.026) in 7 completers — kidneys actually shrank over 12 months</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>Liver volume significantly decreased</strong> at both 3 and 12 months</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>Strong dose-response:</strong> ketone levels correlated with kidney shrinkage (ρ = -0.86, p=0.012)</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>eGFR stabilized</strong> vs historical pre-trial decline of -5.6 mL/min/year</p>
           </div>
 
-          <p class="text-gray-700 mb-3">
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             For comparison, tolvaptan (TEMPO 3:4) only slowed kidney growth from +5.51%/year to +2.80%/year — kidneys still grow. This is the first intervention where kidneys actually shrank.
           </p>
           <p class="text-sm text-gray-500">
             Enrollment completed with &gt;50 participants plus a control group. Final results expected in approximately one year.
-            <a href="/research/juntendo-12-month" class="text-primary-600 hover:text-primary-700 font-medium ml-1">Read full analysis →</a>
+            <a href="/research/juntendo-12-month" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700 font-medium ml-1">Read full analysis</a>
           </p>
         </section>
 
         <!-- Ohio State Trial -->
-        <section id="ohio-state" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Ohio State / Jeff Volek Trial (2024–2026)</h2>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mb-4">
-            <p class="text-sm text-emerald-900 font-medium">First year-long keto diet trial in U.S. with continuous ketone monitoring — DoD funded</p>
-          </div>
-          <div class="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-200">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+        <section id="ohio-state" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">Ohio State / Jeff Volek Trial (2024–2026)</h2>
+          <p class="text-xl leading-relaxed text-gray-900 mb-4">First year-long keto diet trial in U.S. with continuous ketone monitoring — DoD funded</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4 text-sm py-4 mb-5 border-y border-gray-200">
               <div>
                 <p class="text-gray-500">Status</p>
                 <p class="font-medium text-emerald-700">Recruiting</p>
@@ -222,25 +219,23 @@ const ketoSchema = {
                 <p class="text-gray-500">Completion</p>
                 <p class="font-medium text-gray-900">Dec 2026</p>
               </div>
-            </div>
           </div>
-          <p class="text-gray-700 mb-4">
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             Led by Jeff Volek, PhD — one of the world's foremost ketogenic diet researchers — at Ohio State University. Funded by the U.S. Department of Defense. This is the longest-duration ketogenic diet trial for ADPKD, testing diet alone (no KetoCitra) in high-risk patients (Mayo Class 1C-1E).
           </p>
-          <p class="text-gray-700 mb-3">
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             Patients follow a well-formulated ketogenic diet (&lt;50g carbs/day) for a full year with continuous glucose and ketone monitoring, DEXA scans, and MRI-based kidney volume measurement at baseline, 6 months, and 12 months.
           </p>
           <p class="text-sm text-gray-500">
             NCT06325644. Primary completion estimated December 2026.
-            <a href="/research/ohio-state-volek" class="text-primary-600 hover:text-primary-700 font-medium ml-1">Read full analysis →</a>
+            <a href="/research/ohio-state-volek" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700 font-medium ml-1">Read full analysis</a>
           </p>
         </section>
 
         <!-- KETO-ADPKD Trial -->
-        <section id="keto-adpkd" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">KETO-ADPKD Trial</h2>
-          <div class="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-200">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+        <section id="keto-adpkd" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">KETO-ADPKD Trial</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4 text-sm py-4 mb-5 border-y border-gray-200">
               <div>
                 <p class="text-gray-500">Status</p>
                 <p class="font-medium text-gray-900">Completed</p>
@@ -257,48 +252,29 @@ const ketoSchema = {
                 <p class="text-gray-500">Published</p>
                 <p class="font-medium text-gray-900">Nov 2023</p>
               </div>
-            </div>
           </div>
 
-          <p class="text-gray-700 mb-4">
-            The KETO-ADPKD trial (NCT04680780) was the first randomized controlled trial of ketogenic diet in ADPKD patients, led by Roman-Ulrich Müller at the University of Cologne in collaboration with Thomas Weimbs. Published in <em>Cell Reports Medicine</em> (<a href="https://doi.org/10.1016/j.xcrm.2023.101283" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700">DOI</a>).
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
+            The KETO-ADPKD trial (NCT04680780) was the first randomized controlled trial of ketogenic diet in ADPKD patients, led by Roman-Ulrich Müller at the University of Cologne in collaboration with Thomas Weimbs. Published in <em>Cell Reports Medicine</em> (<a href="https://doi.org/10.1016/j.xcrm.2023.101283" target="_blank" rel="noopener noreferrer" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">DOI</a>).
           </p>
 
-          <h3 class="text-lg font-medium text-gray-900 mt-6 mb-3">Design</h3>
-          <p class="text-gray-700 mb-4">
+          <h3 class="display text-lg text-gray-900 mt-8 mb-3">Design</h3>
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             66 ADPKD patients were randomized to one of three arms: ketogenic diet (KD), water fasting (WF, 3 days/month), or control (standard diet) for 3 months.
           </p>
 
-          <h3 class="text-lg font-medium text-gray-900 mt-6 mb-3">Key Results</h3>
+          <h3 class="display text-lg text-gray-900 mt-8 mb-3">Key Results</h3>
           <div class="space-y-3 mb-4">
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>Feasibility:</strong> 95% of participants found the ketogenic diet feasible; significant ketogenesis was achieved</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>eGFR improvement:</strong> KD group showed +5.51% (creatinine-based) and +13.9% (cystatin-C-based) eGFR improvement while controls declined</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>Liver volume:</strong> Significant reduction in the KD group (-4.73%) vs. control (+2.04%)</p>
-            </div>
-            <div class="flex items-start gap-3 bg-amber-50 rounded-lg p-3 border border-amber-100">
-              <span class="text-amber-600 font-bold text-sm mt-0.5">~</span>
-              <p class="text-sm text-gray-700"><strong>Kidney volume:</strong> Trend in right direction (KD -0.55% vs. control +0.79%) but <strong>NOT statistically significant</strong> — likely underpowered and too short</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>Body composition:</strong> -7.2% body weight, -20.5% body fat in KD group</p>
-            </div>
-            <div class="flex items-start gap-3 bg-emerald-50 rounded-lg p-3 border border-emerald-100">
-              <span class="text-emerald-600 font-bold text-sm mt-0.5">+</span>
-              <p class="text-sm text-gray-700"><strong>Safety:</strong> Only mild, transient "keto-flu" symptoms reported</p>
-            </div>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>Feasibility:</strong> 95% of participants found the ketogenic diet feasible; significant ketogenesis was achieved</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>eGFR improvement:</strong> KD group showed +5.51% (creatinine-based) and +13.9% (cystatin-C-based) eGFR improvement while controls declined</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>Liver volume:</strong> Significant reduction in the KD group (-4.73%) vs. control (+2.04%)</p>
+            <p class="border-l-4 border-amber-500 pl-4 py-1.5 text-gray-700"><strong>Kidney volume:</strong> Trend in right direction (KD -0.55% vs. control +0.79%) but <strong>NOT statistically significant</strong> — likely underpowered and too short</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>Body composition:</strong> -7.2% body weight, -20.5% body fat in KD group</p>
+            <p class="border-l-4 border-emerald-500 pl-4 py-1.5 text-gray-700"><strong>Safety:</strong> Only mild, transient "keto-flu" symptoms reported</p>
           </div>
 
-          <h3 class="text-lg font-medium text-gray-900 mt-6 mb-3">Limitations</h3>
-          <ul class="space-y-1 text-sm text-gray-600">
+          <h3 class="display text-lg text-gray-900 mt-8 mb-3">Limitations</h3>
+          <ul class="space-y-2 text-gray-700">
             <li>- Short duration (3 months) — insufficient to detect kidney volume changes</li>
             <li>- Small sample size (66 patients) — underpowered for primary endpoint</li>
             <li>- Open-label design — participants knew their diet assignment</li>
@@ -307,12 +283,12 @@ const ketoSchema = {
         </section>
 
         <!-- RESET-PKD -->
-        <section id="reset-pkd" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">RESET-PKD Pilot</h2>
-          <p class="text-gray-700 mb-4">
+        <section id="reset-pkd" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">RESET-PKD Pilot</h2>
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             A precursor pilot study with 10 ADPKD patients who underwent either a 14-day ketogenic diet or 3-day water fast. Established feasibility and safety.
           </p>
-          <ul class="space-y-1 text-sm text-gray-700">
+          <ul class="space-y-2 text-gray-700">
             <li class="flex items-start gap-2">
               <span class="w-1.5 h-1.5 bg-primary-500 rounded-full mt-2 shrink-0"></span>
               <span>Significant liver volume reduction (-7.7%)</span>
@@ -329,15 +305,15 @@ const ketoSchema = {
         </section>
 
         <!-- KetoCitra -->
-        <section id="ketocitra" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">KetoCitra & Ketone Supplements</h2>
+        <section id="ketocitra" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">KetoCitra & Ketone Supplements</h2>
 
-          <h3 class="text-lg font-medium text-gray-900 mt-4 mb-3">What is KetoCitra?</h3>
-          <p class="text-gray-700 mb-4">
+          <h3 class="display text-lg text-gray-900 mt-8 mb-3">What is KetoCitra?</h3>
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             KetoCitra is classified as a "medical food" (not a drug or supplement) produced by Santa Barbara Nutrients, Inc.,
             co-founded by Thomas Weimbs. It requires medical supervision and contains:
           </p>
-          <ul class="space-y-1 text-sm text-gray-700 mb-4">
+          <ul class="space-y-2 text-gray-700 mb-4">
             <li class="flex items-start gap-2">
               <span class="w-1.5 h-1.5 bg-primary-500 rounded-full mt-2 shrink-0"></span>
               <span><strong>BHB (beta-hydroxybutyrate)</strong> — to promote therapeutic ketosis</span>
@@ -352,9 +328,8 @@ const ketoSchema = {
             </li>
           </ul>
 
-          <h3 class="text-lg font-medium text-gray-900 mt-6 mb-3">Ren-Nu Program (Real-World Data, 2026)</h3>
-          <div class="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-200">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+          <h3 class="display text-lg text-gray-900 mt-8 mb-3">Ren-Nu Program (Real-World Data, 2026)</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4 text-sm py-4 mb-5 border-y border-gray-200">
               <div>
                 <p class="text-gray-500">Patients</p>
                 <p class="font-medium text-gray-900">103</p>
@@ -371,10 +346,9 @@ const ketoSchema = {
                 <p class="text-gray-500">Control group</p>
                 <p class="font-medium text-gray-900 text-amber-700">None</p>
               </div>
-            </div>
           </div>
-          <p class="text-gray-700 mb-3">Results:</p>
-          <ul class="space-y-1 text-sm text-gray-700 mb-4">
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">Results:</p>
+          <ul class="space-y-2 text-gray-700 mb-4">
             <li class="flex items-start gap-2">
               <span class="w-1.5 h-1.5 bg-primary-500 rounded-full mt-2 shrink-0"></span>
               <span>eGFR increased 6.3% (P&lt;0.001)</span>
@@ -392,60 +366,59 @@ const ketoSchema = {
         </section>
 
         <!-- Preclinical Evidence -->
-        <section id="preclinical" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Key Preclinical Evidence</h2>
+        <section id="preclinical" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">Key Preclinical Evidence</h2>
 
           <div class="space-y-6">
             <div class="border-l-4 border-primary-400 pl-4">
-              <h3 class="font-medium text-gray-900">BHB alone recapitulates ketogenic therapy</h3>
-              <p class="text-sm text-gray-500 mb-1">Torres et al. — iScience, 2024 · <a href="https://doi.org/10.1016/j.isci.2024.110773" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700">DOI</a></p>
-              <p class="text-sm text-gray-700">Both D-BHB and L-BHB stereoisomers reduced cyst growth in PKD animal models, implying a signaling mechanism rather than purely metabolic effect.</p>
+              <h3 class="display text-lg text-gray-900">BHB alone recapitulates ketogenic therapy</h3>
+              <p class="text-sm text-gray-500 mb-1">Torres et al. — iScience, 2024 · <a href="https://doi.org/10.1016/j.isci.2024.110773" target="_blank" rel="noopener noreferrer" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">DOI</a></p>
+              <p class="text-gray-700 leading-relaxed">Both D-BHB and L-BHB stereoisomers reduced cyst growth in PKD animal models, implying a signaling mechanism rather than purely metabolic effect.</p>
             </div>
 
             <div class="border-l-4 border-primary-400 pl-4">
-              <h3 class="font-medium text-gray-900">BHB + Citrate synergistic effect</h3>
-              <p class="text-sm text-gray-500 mb-1">Torres et al. — Am J Physiol Renal Physiol, 2024 · <a href="https://doi.org/10.1152/ajprenal.00205.2023" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700">DOI</a></p>
-              <p class="text-sm text-gray-700">Combination of BHB and citrate at lower doses outperformed either compound alone at higher doses in a rat PKD model, suggesting synergistic benefit.</p>
+              <h3 class="display text-lg text-gray-900">BHB + Citrate synergistic effect</h3>
+              <p class="text-sm text-gray-500 mb-1">Torres et al. — Am J Physiol Renal Physiol, 2024 · <a href="https://doi.org/10.1152/ajprenal.00205.2023" target="_blank" rel="noopener noreferrer" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">DOI</a></p>
+              <p class="text-gray-700 leading-relaxed">Combination of BHB and citrate at lower doses outperformed either compound alone at higher doses in a rat PKD model, suggesting synergistic benefit.</p>
             </div>
 
             <div class="border-l-4 border-primary-400 pl-4">
-              <h3 class="font-medium text-gray-900">DIPAK Consortium observational data</h3>
-              <p class="text-sm text-gray-500 mb-1">Knol et al. — Nephrol Dial Transplant, 2024 · <a href="https://doi.org/10.1093/ndt/gfad239" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700">DOI</a></p>
-              <p class="text-sm text-gray-700">In 521 ADPKD patients, higher endogenous BHB levels predicted 0.33 mL/min/1.73m² better annual eGFR slope (P=0.008). Independent support from the Netherlands.</p>
+              <h3 class="display text-lg text-gray-900">DIPAK Consortium observational data</h3>
+              <p class="text-sm text-gray-500 mb-1">Knol et al. — Nephrol Dial Transplant, 2024 · <a href="https://doi.org/10.1093/ndt/gfad239" target="_blank" rel="noopener noreferrer" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700">DOI</a></p>
+              <p class="text-gray-700 leading-relaxed">In 521 ADPKD patients, higher endogenous BHB levels predicted 0.33 mL/min/1.73m² better annual eGFR slope (P=0.008). Independent support from the Netherlands.</p>
             </div>
           </div>
         </section>
 
         <!-- 2026 Reviews & Guidance -->
-        <section id="reviews-2026" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">2026 Reviews & Practical Guidance</h2>
+        <section id="reviews-2026" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">2026 Reviews & Practical Guidance</h2>
 
           <div class="space-y-6">
             <div class="border-l-4 border-blue-400 pl-4">
-              <h3 class="font-medium text-gray-900">Systematic Review: All KDI Studies in ADPKD</h3>
+              <h3 class="display text-lg text-gray-900">Systematic Review: All KDI Studies in ADPKD</h3>
               <p class="text-sm text-gray-500 mb-1">Metabolism Open, March 2026 — Grammatikopoulou et al.</p>
-              <p class="text-sm text-gray-700 mb-2">
+              <p class="text-gray-700 leading-relaxed mb-2">
                 The first comprehensive systematic review synthesizing all human studies of ketogenic interventions in ADPKD. Found that KDIs are safe (no adverse lipid/BP changes), eGFR was stable or improved in all studies, and weight loss was consistent. Concluded that metabolic feasibility is well-supported but longer trials are needed for structural kidney outcomes.
               </p>
-              <a href="/research/systematic-review-2026" class="text-primary-600 hover:text-primary-700 font-medium text-sm">Read full analysis →</a>
+              <a href="/research/systematic-review-2026" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700 font-medium">Read full analysis</a>
             </div>
 
             <div class="border-l-4 border-blue-400 pl-4">
-              <h3 class="font-medium text-gray-900">Nutritional Adequacy of Keto Diets for ADPKD</h3>
+              <h3 class="display text-lg text-gray-900">Nutritional Adequacy of Keto Diets for ADPKD</h3>
               <p class="text-sm text-gray-500 mb-1">Journal of Nephrology, April 2026 — Croucher et al. (University of Sydney)</p>
-              <p class="text-sm text-gray-700 mb-2">
+              <p class="text-gray-700 leading-relaxed mb-2">
                 Developed ADPKD-specific ketogenic meal plans and demonstrated they can meet nutritional requirements with only minor supplementation (iodine, iron, zinc). Also created modified versions addressing kidney stone risk and hyperkalemia. A practical resource supporting clinical implementation of keto for PKD.
               </p>
-              <a href="/research/nutritional-adequacy-2026" class="text-primary-600 hover:text-primary-700 font-medium text-sm">Read full analysis →</a>
+              <a href="/research/nutritional-adequacy-2026" class="text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700 font-medium">Read full analysis</a>
             </div>
           </div>
         </section>
 
         <!-- Time-Restricted Eating -->
-        <section id="tre" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Time-Restricted Eating</h2>
-          <div class="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-200">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+        <section id="tre" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">Time-Restricted Eating</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4 text-sm py-4 mb-5 border-y border-gray-200">
               <div>
                 <p class="text-gray-500">Patients</p>
                 <p class="font-medium text-gray-900">29</p>
@@ -462,72 +435,68 @@ const ketoSchema = {
                 <p class="text-gray-500">Published</p>
                 <p class="font-medium text-gray-900">2025</p>
               </div>
-            </div>
           </div>
-          <p class="text-gray-700 mb-3">
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             29 patients were randomized to an 8-hour eating window (time-restricted eating) vs. healthy eating for 12 months, led by Kristen Nowak.
           </p>
-          <p class="text-gray-700 mb-3">
+          <p class="text-lg text-gray-700 leading-relaxed mb-4">
             <strong>Key finding:</strong> Adherence target was not met (60% vs. 75% goal). Both groups lost modest weight.
             The study concluded that <strong>weight and adiposity loss may matter more than eating timing</strong> per se.
           </p>
         </section>
 
         <!-- All Studies -->
-        <section id="studies" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">All Published Studies</h2>
+        <section id="studies" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">All Published Studies</h2>
 
-          <h3 class="text-lg font-medium text-gray-900 mb-3 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 bg-blue-500 rounded-full"></span>
+          <h3 class="display text-lg text-gray-900 mt-8 mb-1">
             Clinical Trials
           </h3>
-          <div class="space-y-3 mb-8">
+          <div class="mb-8 border-b border-gray-200">
             {clinicalTrials.map(([id, study]) => (
-              <a href={`/research/${id}`} class="block bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:shadow-sm transition-all group">
+              <a href={`/research/${id}`} class="block border-t border-gray-200 py-4 group">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                   <span class={`px-2 py-0.5 rounded-full text-xs font-medium ${typeColors[study.type]}`}>{typeLabels[study.type]}</span>
                   <span class={`text-xs font-medium ${statusColors[study.status]}`}>{statusLabels[study.status]}</span>
                   <span class="text-xs text-gray-400">{study.date}</span>
                 </div>
-                <h4 class="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">{study.title}</h4>
+                <h4 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">{study.title}</h4>
                 <p class="text-sm text-gray-600 mt-0.5">{study.subtitle}</p>
                 <p class="text-xs text-gray-500 mt-1">{study.institution} • {study.publication || study.presentation}</p>
               </a>
             ))}
           </div>
 
-          <h3 class="text-lg font-medium text-gray-900 mb-3 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 bg-purple-500 rounded-full"></span>
+          <h3 class="display text-lg text-gray-900 mt-8 mb-1">
             Observational & Post-Hoc Analyses
           </h3>
-          <div class="space-y-3 mb-8">
+          <div class="mb-8 border-b border-gray-200">
             {observational.map(([id, study]) => (
-              <a href={`/research/${id}`} class="block bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:shadow-sm transition-all group">
+              <a href={`/research/${id}`} class="block border-t border-gray-200 py-4 group">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                   <span class={`px-2 py-0.5 rounded-full text-xs font-medium ${typeColors[study.type]}`}>{typeLabels[study.type]}</span>
                   <span class={`text-xs font-medium ${statusColors[study.status]}`}>{statusLabels[study.status]}</span>
                   <span class="text-xs text-gray-400">{study.date}</span>
                 </div>
-                <h4 class="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">{study.title}</h4>
+                <h4 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">{study.title}</h4>
                 <p class="text-sm text-gray-600 mt-0.5">{study.subtitle}</p>
                 <p class="text-xs text-gray-500 mt-1">{study.institution} • {study.publication || study.presentation}</p>
               </a>
             ))}
           </div>
 
-          <h3 class="text-lg font-medium text-gray-900 mb-3 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 bg-teal-500 rounded-full"></span>
+          <h3 class="display text-lg text-gray-900 mt-8 mb-1">
             Preclinical Research
           </h3>
-          <div class="space-y-3">
+          <div class="border-b border-gray-200">
             {preclinical.map(([id, study]) => (
-              <a href={`/research/${id}`} class="block bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:shadow-sm transition-all group">
+              <a href={`/research/${id}`} class="block border-t border-gray-200 py-4 group">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                   <span class={`px-2 py-0.5 rounded-full text-xs font-medium ${typeColors[study.type]}`}>{typeLabels[study.type]}</span>
                   <span class={`text-xs font-medium ${statusColors[study.status]}`}>{statusLabels[study.status]}</span>
                   <span class="text-xs text-gray-400">{study.date}</span>
                 </div>
-                <h4 class="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">{study.title}</h4>
+                <h4 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">{study.title}</h4>
                 <p class="text-sm text-gray-600 mt-0.5">{study.subtitle}</p>
                 <p class="text-xs text-gray-500 mt-1">{study.institution} • {study.publication || study.presentation}</p>
               </a>
@@ -536,31 +505,31 @@ const ketoSchema = {
         </section>
 
         <!-- Key Researchers -->
-        <section id="researchers" class="mb-12">
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Key Researchers</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <a href="https://www.mcdb.ucsb.edu/people/faculty/thomas-weimbs" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:shadow-md transition-all group">
-              <h3 class="font-medium text-gray-900 group-hover:text-primary-600 transition-colors">Thomas Weimbs, PhD</h3>
+        <section id="researchers" class="mb-14 scroll-mt-24">
+          <h2 class="display text-2xl text-gray-900 mb-3">Key Researchers</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-b border-gray-200">
+            <a href="https://www.mcdb.ucsb.edu/people/faculty/thomas-weimbs" target="_blank" rel="noopener noreferrer" class="block border-t border-gray-200 py-4 group">
+              <h3 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">Thomas Weimbs, PhD</h3>
               <p class="text-sm text-gray-500">UC Santa Barbara</p>
               <p class="text-xs text-gray-600 mt-2">Foundational ketosis-PKD research. BHB mechanisms. Pioneer of metabolic interventions for PKD.</p>
             </a>
-            <a href="https://www.cmmc-uni-koeln.de/about-us/cmmc-community/who-is-roman-ulrich-mueller" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:shadow-md transition-all group">
-              <h3 class="font-medium text-gray-900 group-hover:text-primary-600 transition-colors">Roman-Ulrich Mueller, MD</h3>
+            <a href="https://www.cmmc-uni-koeln.de/about-us/cmmc-community/who-is-roman-ulrich-mueller" target="_blank" rel="noopener noreferrer" class="block border-t border-gray-200 py-4 group">
+              <h3 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">Roman-Ulrich Mueller, MD</h3>
               <p class="text-sm text-gray-500">University of Cologne</p>
               <p class="text-xs text-gray-600 mt-2">Led KETO-ADPKD and RESET-PKD clinical trials. First RCTs of ketogenic diet in ADPKD.</p>
             </a>
-            <a href="https://ehe.osu.edu/human-sciences/directory/?id=volek.1" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:shadow-md transition-all group">
-              <h3 class="font-medium text-gray-900 group-hover:text-primary-600 transition-colors">Jeff Volek, PhD, RD</h3>
+            <a href="https://ehe.osu.edu/human-sciences/directory/?id=volek.1" target="_blank" rel="noopener noreferrer" class="block border-t border-gray-200 py-4 group">
+              <h3 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">Jeff Volek, PhD, RD</h3>
               <p class="text-sm text-gray-500">Ohio State University</p>
               <p class="text-xs text-gray-600 mt-2">Leading keto researcher. Running the DoD-funded 52-week ADPKD trial with continuous ketone monitoring.</p>
             </a>
-            <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/22902" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:shadow-md transition-all group">
-              <h3 class="font-medium text-gray-900 group-hover:text-primary-600 transition-colors">Kristen Nowak, PhD</h3>
+            <a href="https://som.cuanschutz.edu/Profiles/Faculty/Profile/22902" target="_blank" rel="noopener noreferrer" class="block border-t border-gray-200 py-4 group">
+              <h3 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">Kristen Nowak, PhD</h3>
               <p class="text-sm text-gray-500">University of Colorado</p>
               <p class="text-xs text-gray-600 mt-2">Time-restricted eating trial. Dietary interventions and metabolic health in ADPKD.</p>
             </a>
-            <a href="https://www.rug.nl/staff/r.t.gansevoort/" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:shadow-md transition-all group">
-              <h3 class="font-medium text-gray-900 group-hover:text-primary-600 transition-colors">Ron Gansevoort, MD, PhD</h3>
+            <a href="https://www.rug.nl/staff/r.t.gansevoort/" target="_blank" rel="noopener noreferrer" class="block border-t border-gray-200 py-4 group">
+              <h3 class="display text-lg text-gray-900 group-hover:text-primary-700 transition-colors">Ron Gansevoort, MD, PhD</h3>
               <p class="text-sm text-gray-500">Univ. of Groningen (DIPAK Consortium)</p>
               <p class="text-xs text-gray-600 mt-2">Independent observational study linking endogenous BHB levels to better eGFR outcomes in 521 ADPKD patients.</p>
             </a>
@@ -571,24 +540,14 @@ const ketoSchema = {
 
       <!-- Sidebar TOC -->
       <aside class="hidden lg:block">
-        <nav class="sticky top-24">
+        <nav class="sticky top-24" aria-label="On this page">
           <h2 class="text-sm font-semibold text-gray-900 mb-3">On this page</h2>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#rationale" class="text-gray-600 hover:text-primary-600 transition-colors">Scientific Rationale</a></li>
-            <li><a href="#active-trials" class="text-gray-600 hover:text-primary-600 transition-colors font-medium text-primary-700">Active Trials (4)</a></li>
-            <li><a href="#juntendo" class="text-gray-600 hover:text-primary-600 transition-colors">Juntendo Trial</a></li>
-            <li><a href="#ohio-state" class="text-gray-600 hover:text-primary-600 transition-colors">Ohio State / Volek</a></li>
-            <li><a href="#keto-adpkd" class="text-gray-600 hover:text-primary-600 transition-colors">KETO-ADPKD Trial</a></li>
-            <li><a href="#reset-pkd" class="text-gray-600 hover:text-primary-600 transition-colors">RESET-PKD Pilot</a></li>
-            <li><a href="#ketocitra" class="text-gray-600 hover:text-primary-600 transition-colors">KetoCitra & Supplements</a></li>
-            <li><a href="#preclinical" class="text-gray-600 hover:text-primary-600 transition-colors">Preclinical Evidence</a></li>
-            <li><a href="#reviews-2026" class="text-gray-600 hover:text-primary-600 transition-colors">2026 Reviews</a></li>
-            <li><a href="#tre" class="text-gray-600 hover:text-primary-600 transition-colors">Time-Restricted Eating</a></li>
-            <li><a href="#studies" class="text-gray-600 hover:text-primary-600 transition-colors">All Studies (13)</a></li>
-            <li><a href="#researchers" class="text-gray-600 hover:text-primary-600 transition-colors">Key Researchers</a></li>
+          <ul class="space-y-2 text-sm border-l border-gray-200 pl-4">
+            {toc.map(([id, label]) => <li><a href={`#${id}`} class="text-gray-600 hover:text-primary-700 transition-colors">{label}</a></li>)}
           </ul>
         </nav>
       </aside>
     </div>
+  </div>
   </div>
 </BaseLayout>

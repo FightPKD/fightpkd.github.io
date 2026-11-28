@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import drugs from '../../data/drugs.json';
 import articles from '../../data/drug-articles.json';
+import news from '../../data/news.json';
 
 export function getStaticPaths() {
   return drugs.map((drug) => ({
@@ -40,6 +41,11 @@ const phaseColors: Record<number, string> = {
   4: 'bg-emerald-100 text-emerald-800 border-emerald-200',
 };
 
+const shortName = drug.name.replace(/ \(.*\)/, '');
+const drugNews = news.filter((n) => n.relatedDrugs.includes(drug.id)).sort((a, b) => b.date.localeCompare(a.date));
+const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const canEnroll = drug.status === 'recruiting' && !!drug.nctId;
+
 const sColor = statusColors[drug.status] || statusColors.completed;
 const pColor = phaseColors[drug.phase] || 'bg-gray-100 text-gray-800 border-gray-200';
 
@@ -60,6 +66,7 @@ const barNote = drug.status === 'not_yet_recruiting'
   : monthsLeft <= 0
     ? 'Past its listed completion date. The record has not been updated.'
     : `About ${timeLeft} until the listed completion date. Sponsors can and do move these dates.`;
+const link = 'text-primary-700 underline underline-offset-4 decoration-primary-300 hover:decoration-primary-700';
 ---
 
 <BaseLayout title={`${drug.name} — PKD Drug Research`} description={article?.summary || `${drug.name} clinical trial information for Polycystic Kidney Disease.`}>
@@ -86,138 +93,115 @@ const barNote = drug.status === 'not_yet_recruiting'
         <p class="mt-2 text-sm text-primary-200/80">{barNote}</p>
       </div>
     )}
-  </PageHeader>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <!-- Quick facts card -->
-    <div class="bg-gray-50 rounded-xl border border-gray-200 p-5 mb-10">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-        <div>
-          <p class="text-gray-500 mb-0.5">Sponsor</p>
-          <p class="font-medium text-gray-900">{drug.company}</p>
-        </div>
-        <div>
-          <p class="text-gray-500 mb-0.5">Trial Name</p>
-          <p class="font-medium text-gray-900">{drug.trialName}</p>
-        </div>
-        <div>
-          <p class="text-gray-500 mb-0.5">Start Date</p>
-          <p class="font-medium text-gray-900">{drug.startDate || 'TBD'}</p>
-        </div>
-        <div>
-          <p class="text-gray-500 mb-0.5">Est. Completion</p>
-          <p class="font-medium text-gray-900">{drug.estimatedCompletion || 'TBD'}</p>
-        </div>
-        <div>
-          <p class="text-gray-500 mb-0.5">Participants</p>
-          <p class="font-medium text-gray-900">{drug.participants > 0 ? drug.participants : 'TBD'}</p>
-        </div>
-        <div>
-          <p class="text-gray-500 mb-0.5">Location</p>
-          <p class="font-medium text-gray-900">{drug.companyLocation || 'Undisclosed'}</p>
-        </div>
-        <div>
-          <p class="text-gray-500 mb-0.5">NCT ID</p>
-          {drug.nctId ? (
-            <a href={`https://clinicaltrials.gov/study/${drug.nctId}`} target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 hover:text-primary-700">
-              {drug.nctId}
-            </a>
-          ) : (
-            <p class="font-medium text-gray-400">Not registered</p>
-          )}
-        </div>
-        <div>
-          <p class="text-gray-500 mb-0.5">Mechanism</p>
-          <p class="font-medium text-gray-900">{drug.mechanism.split('—')[0].trim()}</p>
-        </div>
-      </div>
-    </div>
-
-    {article ? (
-      <article class="space-y-10">
-        <!-- Summary -->
-        <section>
-          <div class="bg-primary-50 border border-primary-200 rounded-xl p-5">
-            <p class="text-sm text-primary-900 leading-relaxed">{article.summary}</p>
-          </div>
-        </section>
-
-        <!-- Background -->
-        <section>
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Background</h2>
-          <p class="text-gray-700 leading-relaxed">{article.background}</p>
-        </section>
-
-        <!-- How it works -->
-        <section>
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">How It Works</h2>
-          <p class="text-gray-700 leading-relaxed">{article.mechanism_detail}</p>
-        </section>
-
-        <!-- Trial details -->
-        <section>
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Clinical Trial Details</h2>
-          <p class="text-gray-700 leading-relaxed">{article.trial_detail}</p>
-        </section>
-
-        <!-- Potential -->
-        <section>
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Why It's Promising</h2>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5">
-            <div class="flex gap-3">
-              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <p class="text-sm text-emerald-900 leading-relaxed">{article.potential}</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Concerns -->
-        <section>
-          <h2 class="text-2xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">Limitations & Concerns</h2>
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
-            <div class="flex gap-3">
-              <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
-              </svg>
-              <p class="text-sm text-amber-900 leading-relaxed">{article.concerns}</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Tags -->
-        {article.tags && (
-          <section>
-            <div class="flex flex-wrap gap-2">
-              {article.tags.map((tag: string) => (
-                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </section>
+    {canEnroll && (
+      <div slot="after" class="mt-7 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
+        <a href={`https://clinicaltrials.gov/study/${drug.nctId}`} target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-white text-primary-900 font-medium rounded-lg hover:bg-primary-50 transition-colors text-center">
+          {drug.healthyVolunteersOnly ? 'View on ClinicalTrials.gov' : 'Check eligibility on ClinicalTrials.gov'}
+        </a>
+        {drug.healthyVolunteersOnly ? (
+          <span class="text-amber-200">Healthy volunteers only — not open to PKD patients.</span>
+        ) : drug.recruitment && drug.recruitment.sites > 0 && (
+          <a href="/recruiting" class="ink-link text-primary-100">
+            {drug.recruitment.sites} open {drug.recruitment.sites === 1 ? 'site' : 'sites'} in {drug.recruitment.countries.length} {drug.recruitment.countries.length === 1 ? 'country' : 'countries'}
+          </a>
         )}
-      </article>
-    ) : (
-      <div class="bg-gray-50 rounded-xl border border-gray-200 p-8 text-center">
-        <p class="text-gray-500">Detailed article coming soon. See the trial details above for current information.</p>
       </div>
     )}
+  </PageHeader>
 
-    <!-- Bottom navigation -->
-    <div class="mt-12 pt-8 border-t border-gray-200">
-      <a href="/pipeline" class="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-primary-600 transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-        Back to Drug Pipeline
-      </a>
+  <div class="bg-white border-b border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+      <dl class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-5 text-sm pb-8 border-b border-gray-200">
+        {[
+          ['Sponsor', drug.company],
+          ['Trial name', drug.trialName],
+          ['Start date', drug.startDate || 'TBD'],
+          ['Listed completion', drug.estimatedCompletion || 'TBD'],
+          ['Participants', drug.participants > 0 ? drug.participants : 'TBD'],
+          ['Location', drug.companyLocation || 'Undisclosed'],
+          ['Mechanism', drug.mechanism.split('—')[0].trim()],
+        ].map(([k, v]) => (
+          <div>
+            <dt class="text-gray-500">{k}</dt>
+            <dd class="mt-0.5 font-medium text-gray-900">{v}</dd>
+          </div>
+        ))}
+        <div>
+          <dt class="text-gray-500">NCT ID</dt>
+          <dd class="mt-0.5 font-medium">
+            {drug.nctId ? (
+              <a href={`https://clinicaltrials.gov/study/${drug.nctId}`} target="_blank" rel="noopener noreferrer" class={link}>{drug.nctId}</a>
+            ) : (
+              <span class="text-gray-400">Not registered</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+
+      {article ? (
+        <article>
+          <p class="mt-8 max-w-3xl text-xl leading-relaxed text-gray-900">{article.summary}</p>
+
+          {[
+            ['Background', article.background],
+            ['How It Works', article.mechanism_detail],
+            ['Clinical Trial Details', article.trial_detail],
+          ].map(([heading, text]) => (
+            <section class="mt-10 max-w-3xl">
+              <h2 class="display text-2xl text-gray-900 mb-3">{heading}</h2>
+              <p class="text-lg text-gray-700 leading-relaxed">{text}</p>
+            </section>
+          ))}
+
+          <!-- The case for and against, side by side so neither is read without the other. -->
+          <div class="mt-12 grid md:grid-cols-2 gap-x-10 gap-y-10">
+            <section class="border-t-4 border-emerald-500 pt-4">
+              <h2 class="display text-xl text-gray-900 mb-2">Why It's Promising</h2>
+              <p class="text-gray-700 leading-relaxed">{article.potential}</p>
+            </section>
+            <section class="border-t-4 border-amber-500 pt-4">
+              <h2 class="display text-xl text-gray-900 mb-2">Limitations & Concerns</h2>
+              <p class="text-gray-700 leading-relaxed">{article.concerns}</p>
+            </section>
+          </div>
+        </article>
+      ) : (
+        <p class="mt-8 text-lg text-gray-600">Detailed article coming soon. See the trial details above for current information.</p>
+      )}
+
+      {drugNews.length > 0 && (
+        <section class="mt-14">
+          <h2 class="display text-2xl text-gray-900 mb-3">News about {shortName}</h2>
+          <ul>
+            {drugNews.map((n) => (
+              <li class="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-1 border-t border-gray-200 py-4">
+                <time datetime={n.date} class="text-sm text-gray-500 sm:pt-1">{fmtDate(n.date)}</time>
+                <div>
+                  <a href={`/news/${n.id}`} class="display text-lg leading-snug text-gray-900 hover:text-primary-700 transition-colors">{n.title}</a>
+                  <p class="mt-1 text-gray-600 leading-relaxed">{n.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {article?.tags && (
+        <p class="mt-10 flex flex-wrap gap-2">
+          {article.tags.map((tag: string) => (
+            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">{tag}</span>
+          ))}
+        </p>
+      )}
+
+      <p class="mt-10 pt-6 border-t border-gray-200">
+        <a href="/pipeline" class={`font-medium ${link}`}>Back to the drug pipeline</a>
+      </p>
     </div>
+  </div>
 
-    <!-- Newsletter -->
-    <div class="mt-8">
-      <NewsletterSignup compact />
-    </div>
-
-    <!-- Disclaimer -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <NewsletterSignup compact />
     <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4">
       <p class="text-xs text-amber-800">
         <strong>Disclaimer:</strong> This information is for educational purposes only and is not medical advice. Clinical trial information is based on publicly available data from ClinicalTrials.gov and published research. Consult your nephrologist before making treatment decisions.
