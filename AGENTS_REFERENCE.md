@@ -33,9 +33,17 @@ Pipeline drugs currently in clinical trials for PKD.
   "mechanism": "string (brief mechanism of action)",
   "participants": "number (target enrollment)",
   "nctId": "string (ClinicalTrials.gov NCT number, empty if unknown)",
-  "notes": "string (additional context)"
+  "notes": "string (additional context)",
+  "healthyVolunteersOnly": "boolean (optional, set by hand: true when the trial enrols no PKD patients; /recruiting shows a warning badge)",
+  "recruitment": "object, recruiting drugs only — GENERATED, do not edit by hand (see below)"
 }
 ```
+
+**`recruitment` (generated):** `{ countries, sites, minAge, maxAge, sex, healthyVolunteers, checked }` — countries and count of sites whose status is RECRUITING on ClinicalTrials.gov, plus age range and sex. Powers the country filter on `/recruiting`. After any change to a drug's `status` or `nctId`, and on every pipeline sweep, run:
+```
+node scripts/update-recruitment.mjs
+```
+It rewrites the block for every `recruiting` drug, removes it from the others, and prints `CHECK …` when ClinicalTrials.gov no longer lists a trial as recruiting.
 
 **Status values:**
 - `recruiting` — actively enrolling patients

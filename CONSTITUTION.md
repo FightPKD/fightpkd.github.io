@@ -15,7 +15,8 @@ This file defines the principles, processes, and reminders for maintaining this 
 1. Update the relevant data file (`src/data/drugs.json` or `src/data/therapies.json`)
 2. If it's a significant finding (new trial, acquisition, major result), add it to the Sources Log below
 3. If the keto page content needs updating, edit `src/pages/keto.astro` directly
-4. Run `npm run build` to verify the site builds cleanly before committing
+4. If you touched `src/data/drugs.json`, run `node scripts/update-recruitment.mjs` to refresh the recruiting-site countries shown on `/recruiting`
+5. Run `npm run build` to verify the site builds cleanly before committing
 
 ### When you find a new source:
 Add it to the Sources Log section below with:

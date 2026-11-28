@@ -12,7 +12,28 @@
     "mechanism": "Undisclosed mechanism; IV infusion every 4 weeks for 92 weeks",
     "participants": 240,
     "nctId": "NCT06902558",
-    "notes": "Multicenter across ~100 sites in 11 countries. Primary endpoint: Total Kidney Volume change via MRI at Week 96. Study completion extended to August 2029; the Week 96 TKV readout is expected earlier."
+    "notes": "Multicenter across ~100 sites in 11 countries. Primary endpoint: Total Kidney Volume change via MRI at Week 96. Study completion extended to August 2029; the Week 96 TKV readout is expected earlier.",
+    "recruitment": {
+      "countries": [
+        "Australia",
+        "Belgium",
+        "France",
+        "Germany",
+        "Italy",
+        "Japan",
+        "Netherlands",
+        "Portugal",
+        "South Korea",
+        "Spain",
+        "United States"
+      ],
+      "sites": 72,
+      "minAge": "18 Years",
+      "maxAge": "55 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "al01211",
@@ -57,7 +78,20 @@
     "mechanism": "Human monoclonal antibody against PAPPA — blocks IGFBP4 cleavage, reducing the local IGF-1 signaling that drives cyst growth",
     "participants": 40,
     "nctId": "NCT07228364",
-    "notes": "Novel mechanism. SC/IV multiple ascending dose study in ADPKD patients. Sites in US, UK, China. First human results at ASN Kidney Week 2026 (healthy-volunteer study NCT06995820, 8 single-dose cohorts, n=64): no serious adverse events or discontinuations, dose-proportional pharmacokinetics, and suppression of cleaved IGFBP4 lasting more than 100 days, confirming sustained PAPPA inhibition."
+    "notes": "Novel mechanism. SC/IV multiple ascending dose study in ADPKD patients. Sites in US, UK, China. First human results at ASN Kidney Week 2026 (healthy-volunteer study NCT06995820, 8 single-dose cohorts, n=64): no serious adverse events or discontinuations, dose-proportional pharmacokinetics, and suppression of cleaved IGFBP4 lasting more than 100 days, confirming sustained PAPPA inhibition.",
+    "recruitment": {
+      "countries": [
+        "China",
+        "United Kingdom",
+        "United States"
+      ],
+      "sites": 10,
+      "minAge": "18 Years",
+      "maxAge": "65 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "bempedoic-acid",
@@ -72,7 +106,18 @@
     "mechanism": "ACLY inhibitor / AMPK activator — FDA-approved for cholesterol, pro-drug activated in kidney/liver",
     "participants": 120,
     "nctId": "NCT07282821",
-    "notes": "Preclinical data showed cyst growth inhibition in ADPKD models. 180mg daily for 2 years. Recruiting since September 2026 at the University of Vermont, University of Maryland and Tufts Medical Center. Open to rapidly progressive ADPKD (Mayo class 1C–1E, or 1B with documented eGFR decline), eGFR ≥35, ages 18–60, with or without stable tolvaptan."
+    "notes": "Preclinical data showed cyst growth inhibition in ADPKD models. 180mg daily for 2 years. Recruiting since September 2026 at the University of Vermont, University of Maryland and Tufts Medical Center. Open to rapidly progressive ADPKD (Mayo class 1C–1E, or 1B with documented eGFR decline), eGFR ≥35, ages 18–60, with or without stable tolvaptan.",
+    "recruitment": {
+      "countries": [
+        "United States"
+      ],
+      "sites": 3,
+      "minAge": "18 Years",
+      "maxAge": "60 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "dapagliflozin",
@@ -87,7 +132,20 @@
     "mechanism": "SGLT2 inhibitor — first dedicated Phase 3 in ADPKD",
     "participants": 420,
     "nctId": "NCT07280585",
-    "notes": "10mg daily for 36 months vs placebo. Primary endpoint: chronic eGFR slope. Sites across Germany, Netherlands, Austria, Spain."
+    "notes": "10mg daily for 36 months vs placebo. Primary endpoint: chronic eGFR slope. Sites across Germany, Netherlands, Austria, Spain.",
+    "recruitment": {
+      "countries": [
+        "Austria",
+        "Germany",
+        "Netherlands"
+      ],
+      "sites": 24,
+      "minAge": "18 Years",
+      "maxAge": "60 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "empagliflozin",
@@ -162,7 +220,19 @@
     "mechanism": "Undisclosed oral drug candidate developed for ADPKD.",
     "participants": 80,
     "nctId": "NCT07788014",
-    "notes": "First-in-human, randomized, double-blind, placebo-controlled study in healthy volunteers, run at CMAX Clinical Research in Adelaide, Australia. Four parts: single ascending dose, multiple ascending dose, food effect and drug-drug interaction. No ADPKD patients are enrolled at this stage."
+    "healthyVolunteersOnly": true,
+    "notes": "First-in-human, randomized, double-blind, placebo-controlled study in healthy volunteers, run at CMAX Clinical Research in Adelaide, Australia. Four parts: single ascending dose, multiple ascending dose, food effect and drug-drug interaction. No ADPKD patients are enrolled at this stage.",
+    "recruitment": {
+      "countries": [
+        "Australia"
+      ],
+      "sites": 1,
+      "minAge": "18 Years",
+      "maxAge": "65 Years",
+      "sex": "ALL",
+      "healthyVolunteers": true,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "hydrochlorothiazide",
@@ -177,7 +247,24 @@
     "mechanism": "Thiazide diuretic added to tolvaptan — aims to improve V2 receptor antagonist efficacy while reducing the polyuria that limits tolerability",
     "participants": 300,
     "nctId": "NCT05373264",
-    "notes": "Investigator-initiated European trial: hydrochlorothiazide 25 mg vs placebo on top of tolvaptan. Co-primary focus on eGFR decline and quality of life. 22 sites across the Netherlands, Germany, France, Spain, Belgium and Switzerland. Primary completion estimated July 2030."
+    "notes": "Investigator-initiated European trial: hydrochlorothiazide 25 mg vs placebo on top of tolvaptan. Co-primary focus on eGFR decline and quality of life. 22 sites across the Netherlands, Germany, France, Spain, Belgium and Switzerland. Primary completion estimated July 2030.",
+    "recruitment": {
+      "countries": [
+        "Austria",
+        "Belgium",
+        "France",
+        "Germany",
+        "Netherlands",
+        "Spain",
+        "Switzerland"
+      ],
+      "sites": 25,
+      "minAge": "18 Years",
+      "maxAge": "80 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "jmkx003142",
@@ -192,7 +279,18 @@
     "mechanism": "Oral small molecule — mechanism not publicly disclosed. Targets TKV reduction in rapidly progressive ADPKD.",
     "participants": 135,
     "nctId": "NCT06800651",
-    "notes": "Multiple Phase 1 PK/DDI studies also ongoing."
+    "notes": "Multiple Phase 1 PK/DDI studies also ongoing.",
+    "recruitment": {
+      "countries": [
+        "China"
+      ],
+      "sites": 1,
+      "minAge": "18 Years",
+      "maxAge": "55 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "metformin",
@@ -207,7 +305,19 @@
     "mechanism": "AMPK activator — inhibits CFTR (reduces cyst fluid secretion) and indirectly inhibits mTOR pathway",
     "participants": 1174,
     "nctId": "NCT04939935",
-    "notes": "Largest PKD trial to date. Prior Phase 2 (TAME-PKD) showed safety and encouraging trend. Up to 2000mg daily."
+    "notes": "Largest PKD trial to date. Prior Phase 2 (TAME-PKD) showed safety and encouraging trend. Up to 2000mg daily.",
+    "recruitment": {
+      "countries": [
+        "New Zealand",
+        "United Kingdom"
+      ],
+      "sites": 24,
+      "minAge": "18 Years",
+      "maxAge": "70 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "probenecid",
@@ -237,7 +347,20 @@
     "mechanism": "Peptide-oligonucleotide conjugate that blocks the miR-17 binding site on PKD1 mRNA, restoring polycystin-1 (PC1) production while leaving miR-17's other targets untouched. Delivered IV.",
     "participants": 166,
     "nctId": "NCT06714006",
-    "notes": "PINACLE-1: healthy volunteer SAD, then ADPKD patient SAD, MAD and an open-label extension of up to 24 months. 10 sites in Australia, 1 in New Zealand and 1 in Hong Kong. Enrollment target raised from 116 to 166 in 2026. At ASN Kidney Week 2026, single doses up to 2.4 mg/kg in 18 ADPKD patients showed no treatment-related serious adverse events or discontinuations, a directional increase in urinary PC1 and early TKV changes PYC called directionally encouraging. Multiple-dose and extension data are expected in 2027."
+    "notes": "PINACLE-1: healthy volunteer SAD, then ADPKD patient SAD, MAD and an open-label extension of up to 24 months. 10 sites in Australia, 1 in New Zealand and 1 in Hong Kong. Enrollment target raised from 116 to 166 in 2026. At ASN Kidney Week 2026, single doses up to 2.4 mg/kg in 18 ADPKD patients showed no treatment-related serious adverse events or discontinuations, a directional increase in urinary PC1 and early TKV changes PYC called directionally encouraging. Multiple-dose and extension data are expected in 2027.",
+    "recruitment": {
+      "countries": [
+        "Australia",
+        "Hong Kong",
+        "New Zealand"
+      ],
+      "sites": 12,
+      "minAge": "18 Years",
+      "maxAge": "65 Years",
+      "sex": "ALL",
+      "healthyVolunteers": true,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "rotigotine",
@@ -252,7 +375,18 @@
     "mechanism": "Dopamine D5 receptor agonist (transdermal patch) — restores endothelial mechanosensitivity and NO release",
     "participants": 120,
     "nctId": "NCT06291116",
-    "notes": "Prior IMPROVE-PKD study showed beneficial effects over 2 months. Addresses defective polycystin-mediated mechanotransduction. Dosing 4 mg/24h transdermal for 24 months; first patient enrolled May 2026."
+    "notes": "Prior IMPROVE-PKD study showed beneficial effects over 2 months. Addresses defective polycystin-mediated mechanotransduction. Dosing 4 mg/24h transdermal for 24 months; first patient enrolled May 2026.",
+    "recruitment": {
+      "countries": [
+        "France"
+      ],
+      "sites": 4,
+      "minAge": "18 Years",
+      "maxAge": "60 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "tamibarotene",
@@ -282,7 +416,18 @@
     "mechanism": "GLP-1/GIP dual receptor agonist — targets visceral adiposity, insulin resistance, and kidney inflammation",
     "participants": 126,
     "nctId": "NCT06582875",
-    "notes": "With Washington University and Mayo Clinic (NIDDK/NIH). Restricted to overweight/obese ADPKD patients (BMI ≥ 27)."
+    "notes": "With Washington University and Mayo Clinic (NIDDK/NIH). Restricted to overweight/obese ADPKD patients (BMI ≥ 27).",
+    "recruitment": {
+      "countries": [
+        "United States"
+      ],
+      "sites": 1,
+      "minAge": "18 Years",
+      "maxAge": "65 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-11-27"
+    }
   },
   {
     "id": "vx-407",

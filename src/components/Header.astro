@@ -6,6 +6,7 @@ const navItems = [
   { href: '/', label: 'Home' },
   { href: '/news', label: 'News' },
   { href: '/pipeline', label: 'Drug Pipeline' },
+  { href: '/recruiting', label: 'Recruiting' },
   { href: '/keto', label: 'Keto & PKD' },
   { href: '/therapies', label: 'Therapies' },
   { href: '/phases', label: 'Trial Phases' },
@@ -30,14 +31,15 @@ function isActive(href: string): boolean {
         </picture>
       </a>
 
-      <div class="hidden md:flex items-center gap-1">
+      <!-- lg, not md: seven items don't fit next to the logo on a 768px tablet -->
+      <div class="hidden lg:flex items-center gap-1">
         {navItems.map((item) => (
           <a
             href={item.href}
             class:list={[
-              'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
+              'px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors',
               isActive(item.href)
-                ? 'bg-primary-50 text-primary-700'
+                ?'bg-primary-50 text-primary-700'
                 : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
             ]}
           >
@@ -46,14 +48,14 @@ function isActive(href: string): boolean {
         ))}
       </div>
 
-      <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+      <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden pb-4">
+    <div id="mobile-menu" class="hidden lg:hidden pb-4">
       {navItems.map((item) => (
         <a
           href={item.href}
