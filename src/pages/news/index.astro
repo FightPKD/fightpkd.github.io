@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import NewSince from '../../components/NewSince.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import news from '../../data/news.json';
 
@@ -101,6 +102,7 @@ const faqSchema = {
           />
         ))}
       </div>
+      <NewSince />
     </section>
 
     <section class="mt-16" aria-label="Frequently asked questions about PKD treatments">
