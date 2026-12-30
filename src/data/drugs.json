@@ -32,7 +32,7 @@
       "maxAge": "55 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -90,7 +90,7 @@
       "maxAge": "65 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -116,7 +116,7 @@
       "maxAge": "60 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -144,7 +144,7 @@
       "maxAge": "60 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -168,19 +168,30 @@
     "company": "Novartis (acquired Regulus Therapeutics)",
     "companyLocation": "Basel, Switzerland",
     "phase": 3,
-    "status": "not_yet_recruiting",
-    "trialName": "Phase 3 Registrational Trial",
-    "startDate": "2026",
-    "estimatedCompletion": "2029",
-    "mechanism": "Anti-miR-17 oligonucleotide — inhibits microRNA-17, restoring polycystin-1/2 protein production to reduce cyst growth. 300mg SC every 2 weeks.",
-    "participants": 0,
-    "nctId": "",
-    "notes": "Phase 1b (NCT05521191, 68 patients, completed) showed htTKV growth halted (0.05% vs 2.58% placebo). Novartis acquired Regulus for $1.7B (closed Jun 2025). Phase 3 registrational trial design presented at ERA 2026 (Abstract #3398). Novartis's Q3 2026 investor presentation (Oct 27, 2026) lists the Phase 3 first patient dosed as a key study start planned for H2 2026, not yet achieved as of the end of Q3. No Phase 3 registration on ClinicalTrials.gov or the EU CTIS as of late October 2026. Still no Phase 3 registration on ClinicalTrials.gov as of November 27, 2026."
+    "status": "recruiting",
+    "trialName": "TARGET-PKD (Phase 3)",
+    "startDate": "2026-12",
+    "estimatedCompletion": "2030-06",
+    "mechanism": "Anti-miR-17 oligonucleotide — inhibits microRNA-17, restoring polycystin-1/2 protein production to reduce cyst growth. Given as a subcutaneous injection; the Phase 3 tests two fixed doses (300mg every 2 weeks was the dose selected from Phase 1b).",
+    "participants": 966,
+    "nctId": "NCT07981012",
+    "notes": "The Phase 3 (TARGET-PKD, EU CTIS 2025-524049-28-00) was registered on December 8, 2026 and is recruiting: randomized, double-blind, placebo-controlled, comparing a high and a low fixed dose of farabursen with placebo in 966 adults (18+) with ADPKD at risk of progression, judged by Mayo imaging class, age and eGFR. Two primary endpoints: total kidney volume at week 52 and change in eGFR at week 104. People who used tolvaptan or a somatostatin analogue within 3 months of screening are excluded, as are those with earlier exposure to farabursen. Six US sites were open as of December 16, 2026; the trial is described as global, so more countries are expected. Primary completion is estimated for June 2030. Background: Phase 1b (NCT05521191, 68 patients, completed) showed htTKV growth halted (0.05% vs 2.58% placebo). Novartis acquired Regulus for $1.7B (closed Jun 2025) and presented the Phase 3 design at ERA 2026 (Abstract #3398).",
+    "recruitment": {
+      "countries": [
+        "United States"
+      ],
+      "sites": 6,
+      "minAge": "18 Years",
+      "maxAge": "99 Years",
+      "sex": "ALL",
+      "healthyVolunteers": false,
+      "checked": "2026-12-29"
+    }
   },
   {
     "id": "gbp-213",
     "name": "GBP-213",
-    "company": "RenJi Hospital, Shanghai Jiao Tong University",
+    "company": "GondolaBio (patient study run by RenJi Hospital, Shanghai)",
     "companyLocation": "Shanghai, China",
     "phase": 1,
     "status": "not_yet_recruiting",
@@ -190,7 +201,7 @@
     "mechanism": "Undisclosed. Given as a subcutaneous injection; the registry does not name the target.",
     "participants": 24,
     "nctId": "NCT07891364",
-    "notes": "Open-label, non-randomized dose escalation (three dose levels) and expansion study in adults 18–65 with rapidly progressive ADPKD and eGFR 30–100. Tolvaptan, somatostatin analogs and mTOR inhibitors are not allowed within 30 days of dosing. Single site at RenJi Hospital (principal investigator Leyi Gu). Primary endpoint is safety and tolerability, with pharmacokinetics, pharmacodynamics and preliminary efficacy as secondary measures. Follow-up runs to 2028-12."
+    "notes": "Open-label, non-randomized dose escalation (three dose levels) and expansion study in adults 18–65 with rapidly progressive ADPKD and eGFR 30–100. Tolvaptan, somatostatin analogs and mTOR inhibitors are not allowed within 30 days of dosing. Single site at RenJi Hospital (principal investigator Leyi Gu). Primary endpoint is safety and tolerability, with pharmacokinetics, pharmacodynamics and preliminary efficacy as secondary measures. Follow-up runs to 2028-12. The registry still listed this study as not yet recruiting on December 29, 2026. A separate company-sponsored study registered on December 17, 2026 (NCT07999212, GondolaBio) will test single ascending doses against placebo in 28 healthy adults in Melbourne, Australia, in four dose cohorts; it does not enrol PKD patients."
   },
   {
     "id": "gsk4771261",
@@ -222,7 +233,7 @@
       "maxAge": "65 Years",
       "sex": "ALL",
       "healthyVolunteers": true,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -249,7 +260,7 @@
       "maxAge": "65 Years",
       "sex": "ALL",
       "healthyVolunteers": true,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -281,7 +292,7 @@
       "maxAge": "80 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -307,7 +318,7 @@
       "maxAge": "55 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -334,7 +345,7 @@
       "maxAge": "70 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -377,7 +388,7 @@
       "maxAge": "65 Years",
       "sex": "ALL",
       "healthyVolunteers": true,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -403,7 +414,7 @@
       "maxAge": "60 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
@@ -444,7 +455,7 @@
       "maxAge": "65 Years",
       "sex": "ALL",
       "healthyVolunteers": false,
-      "checked": "2026-11-27"
+      "checked": "2026-12-29"
     }
   },
   {
