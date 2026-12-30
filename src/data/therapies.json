@@ -48,11 +48,24 @@
     "status": "in_progress",
     "studyName": "Metabolic effects of a low-carbohydrate/ketogenic diet combined with ketone supplementation in ADPKD",
     "institution": "The Royal Melbourne Hospital, Australia",
-    "resultsSummary": "Up to 50 adults with ADPKD, 12 weeks: low-carb/ketogenic diet supported by the Defeat Diabetes app, plus KetoCitra (about 10g twice daily) and continuous glucose monitoring. Primary outcomes are tolerability, quality of life and eGFR. Recruiting per Santa Barbara Nutrients (registry ACTRN12625000785404 still lists 'not yet recruiting').",
+    "resultsSummary": "Up to 50 adults with ADPKD, 12 weeks: low-carb/ketogenic diet supported by the Defeat Diabetes app, plus KetoCitra (about 10g twice daily) and continuous glucose monitoring. Primary outcomes are tolerability, quality of life and eGFR. Recruiting per ClinicalTrials.gov (NCT08010405, registered December 2026; started January 2026, primary completion December 2026). Also registered as ACTRN12625000785404.",
     "link": "/keto",
     "publicationDate": "",
     "researchers": "Karen Dwyer",
+    "nctId": "NCT08010405",
     "highlight": true
+  },
+  {
+    "id": "fasting-mimicking-diet",
+    "name": "Fasting-Mimicking Diet",
+    "category": "dietary",
+    "status": "completed",
+    "studyName": "Cyclic FMD in Pkd1RC/RC mice and an exploratory patient pilot",
+    "institution": "Tianjin Medical University; Peking University First Hospital, China",
+    "resultsSummary": "In mice, 6 cycles of a fasting-mimicking diet reduced kidney-to-body weight ratio, cyst index and blood urea nitrogen. In a non-randomized pilot of 18 ADPKD patients (12 chose FMD, 6 controls; 3 monthly cycles) the diet was well tolerated and feasible. No kidney volume or kidney function benefit is reported in patients. DOI: 10.1152/ajprenal.90131.2026",
+    "link": "/news/fasting-mimicking-diet-adpkd-mice-pilot-2026",
+    "publicationDate": "2026-12",
+    "researchers": "Bo Qing, Xu-Jie Zhou, Zhiheng Liu"
   },
   {
     "id": "ketone-supplement-rct",

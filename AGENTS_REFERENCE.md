@@ -105,7 +105,8 @@ Known noise in the script output: `empagliflozin` always shows phase, participan
 | Trial status, dates, enrollment, sites, new registrations | ClinicalTrials.gov API v2 | script |
 | New papers | PubMed E-utilities | script |
 | KetoCitra / Ren-Nu / Weimbs lab | santabarbaranutrients.com/blogs/news.atom | script |
-| Farabursen Phase 3 start | Novartis quarterly results deck ("Key innovation milestones" slide; late Jan, Apr, Jul, Oct) and novartis.com/news | manual |
+| Farabursen Phase 3 (TARGET-PKD, NCT07981012): new sites and countries | ClinicalTrials.gov | script (`update-recruitment.mjs`) |
+| Farabursen company statements | Novartis quarterly results deck (late Jan, Apr, Jul, Oct) and novartis.com/news | manual, quarterly |
 | GSK4771261 | gsk.com/en-gb/innovation/pipeline | manual, only when the registry record changes |
 | PYC-003 | PYC Therapeutics ASX announcements | manual |
 | VX-407, AZD1613, ABBV-CLS-628 | sponsor quarterly results and pipeline pages | manual, quarterly |
@@ -471,7 +472,7 @@ The news page at `/news` displays timely updates about PKD drug/therapy developm
 4. Write a concise `summary` (shown on the feed card) and detailed `body` paragraphs (shown on the detail page)
 5. Link `relatedDrugs` to existing drug IDs in `drugs.json` where applicable
 6. The `NewsCard` component and dynamic route `[id].astro` will automatically render it
-7. The homepage automatically shows the 5 articles with the most recent `date` (the newest as the headline). An article entered with an older `date` will not appear there, so check the homepage after adding news
+7. The homepage automatically shows the 5 articles with the most recent `date` (the newest as the headline). An article entered with an older `date` will not appear there, so check the homepage after adding news. When adding several items in one sweep, check which one ends up as the headline: a minor item with a later date displaces the important one. Fold minor items into the pipeline entry instead of giving them an article
 
 ### Key Sources for PKD News
 
@@ -549,4 +550,3 @@ The site has SEO infrastructure built into `BaseLayout.astro`. When adding or mo
 
 - **Dynamic colors must use inline `style` attributes**, not Tailwind class interpolation. Astro templates don't support dynamic Tailwind classes (they get purged at build time).
 - **Homepage `lastReviewed` variable** (top of index.astro) should be updated whenever data changes.
-- **The PubMed URL year filter** in the stat card link must be updated each January (change `2026` to the new year in both the URL and the label text).

@@ -262,13 +262,15 @@
     "id": "royal-melbourne-keto-ketocitra-trial",
     "title": "Royal Melbourne Hospital Tests Keto Plus KetoCitra in ADPKD",
     "date": "2026-10-28",
+    "updated": "2026-12-28",
     "category": "trial-update",
     "summary": "A 12-week Royal Melbourne Hospital study is testing a low-carb/ketogenic diet with KetoCitra and glucose monitoring in up to 50 adults with ADPKD.",
     "body": [
       "The Royal Melbourne Hospital in Australia is running an interventional study of a low-carbohydrate/ketogenic diet combined with ketone supplementation in adults with ADPKD. The trial is led by Professor Karen Dwyer, Director of Nephrology at the Royal Melbourne Hospital and Professor of Nephrology at the University of Melbourne, and is registered on the Australian New Zealand Clinical Trials Registry as ACTRN12625000785404.",
       "Participants follow a structured low-carb/ketogenic program delivered through the Defeat Diabetes app, which provides meal plans, education and behavioural support. They also take KetoCitra, about 10g twice daily, and wear continuous glucose monitors during the first and third months, with the research team using the glucose data to give personalised feedback.",
       "The primary outcomes are tolerability, quality of life (AQOL-8D) and kidney function (eGFR) at three months. Secondary outcomes include cystatin C, fasting glucose, insulin resistance (HOMA-IR), HbA1c, glucose variability, lipids, uric acid, liver function and proteinuria.",
-      "This brings the number of clinical trials of ketogenic interventions in ADPKD to five worldwide, alongside Juntendo University, Cleveland Clinic, Ohio State and the Danish KETO-CKD trial. Santa Barbara Nutrients lists the study as recruiting and enrolling up to 50 participants; the registry record has not been updated since July 2025."
+      "This brings the number of clinical trials of ketogenic interventions in ADPKD to five worldwide, alongside Juntendo University, Cleveland Clinic, Ohio State and the Danish KETO-CKD trial. Santa Barbara Nutrients lists the study as recruiting and enrolling up to 50 participants; the registry record has not been updated since July 2025.",
+      "Update, December 28, 2026: the study is now also registered on ClinicalTrials.gov as NCT08010405, which confirms it is recruiting at the Royal Melbourne Hospital in Parkville, with 50 participants planned, a start date of January 22, 2026 and primary completion in December 2026. That record describes KetoCitra taken twice daily for 3 months, with tolerability and feasibility as the primary outcome, in adults with ADPKD and CKD stages 1 to 4. It does not mention the diet program, which is described in the Australian registry entry."
     ],
     "relatedDrugs": [],
     "sourceUrl": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389844&isReview=true",
@@ -343,5 +345,42 @@
     "sourceUrl": "https://www.novartis.com/sites/novartis_com/files/q3-2026-investor-presentation.pdf",
     "sourceName": "Novartis Q3 2026 Investor Presentation",
     "tags": ["farabursen", "novartis", "phase-3", "anti-miR-17", "trial-update"]
+  },
+  {
+    "id": "farabursen-phase-3-recruiting-december-2026",
+    "title": "Farabursen Phase 3 Is Open: Six US Sites Recruiting",
+    "date": "2026-12-16",
+    "category": "trial-update",
+    "summary": "Novartis's Phase 3 trial of farabursen, TARGET-PKD, is registered and recruiting 966 adults with ADPKD. Six US sites are open. Recent tolvaptan use excludes.",
+    "body": [
+      "The Phase 3 trial of farabursen is now public and recruiting. Novartis registered it on ClinicalTrials.gov on December 8, 2026 as NCT07981012, under the name TARGET-PKD, with a start date of the same day. A registry update posted on December 16 lists six sites, all in the United States and all recruiting: Floridian Clinical Research (Hialeah, Florida), Florida Kidney Physicians (Riverview, Florida), Georgia Nephrology Research Institute (Lawrenceville, Georgia), Mayo Clinic (Rochester, Minnesota), the Rogosin Institute (New York) and UT Southwestern Medical Center (Dallas, Texas).",
+      "The trial plans to enrol 966 adults and is randomized, double-blind and placebo-controlled. It compares two fixed doses of farabursen, a high and a low dose, each against placebo, given as subcutaneous injections from a prefilled syringe. The registry does not state the doses in milligrams or how often they are given.",
+      "There are two primary endpoints: total kidney volume at week 52, and the change in kidney function (eGFR) from the start of the trial to week 104. Secondary measures include the yearly rate of eGFR decline, a composite of serious kidney outcomes (a sustained eGFR drop of 30% or more, kidney failure, dialysis, transplant or kidney death), unplanned healthcare visits for ADPKD complications, and patient-reported pain.",
+      "Who can join: adults aged 18 and over with ADPKD confirmed by imaging, who are at risk of progression as defined by Mayo imaging class, age and eGFR. The public record does not give the exact cut-offs. Important for many readers: anyone who used an approved ADPKD therapy, including tolvaptan or a somatostatin analogue, within 3 months of screening is excluded. People who took part in an earlier farabursen trial, who have a single kidney or a kidney transplant are also excluded. Stopping tolvaptan to qualify is a decision to make with your nephrologist, not on your own.",
+      "The trial is described as global and also carries an EU trial number (2025-524049-28-00), so sites outside the United States are expected, but none are listed yet. We will add countries to our recruiting page as the registry lists them. The estimated primary completion date is June 2030, so results are several years away.",
+      "This confirms the community reports of recruitment we mentioned in October. We found no Novartis press release announcing the start; the registry entry is the source for everything above. Farabursen is the most closely watched drug in the ADPKD pipeline after its Phase 1b, in which kidney growth was effectively halted (0.05% vs 2.58% on placebo)."
+    ],
+    "relatedDrugs": ["farabursen"],
+    "sourceUrl": "https://clinicaltrials.gov/study/NCT07981012",
+    "sourceName": "ClinicalTrials.gov NCT07981012",
+    "tags": ["farabursen", "novartis", "phase-3", "TARGET-PKD", "recruiting", "anti-miR-17"]
+  },
+  {
+    "id": "fasting-mimicking-diet-adpkd-mice-pilot-2026",
+    "title": "Fasting-Mimicking Diet Slows Cysts in Mice; Small Patient Pilot Finds It Feasible",
+    "date": "2026-12-15",
+    "category": "clinical-data",
+    "summary": "A Chinese team reports that cycles of a fasting-mimicking diet slowed cyst growth in ADPKD mice. An 18-patient pilot found the diet tolerable, but was not designed to show a kidney benefit.",
+    "body": [
+      "A paper published online on December 15, 2026 in the American Journal of Physiology-Renal Physiology tests a fasting-mimicking diet (FMD) in ADPKD for the first time. An FMD is a periodic low-calorie regimen that induces fasting-like metabolism. The work comes from Tianjin Medical University and Peking University First Hospital (first author Bo Qing, senior author Zhiheng Liu).",
+      "In mice with a slowly progressive form of the disease (Pkd1RC/RC), six cycles of FMD between 6 and 9 months of age significantly reduced the kidney-to-body weight ratio, the cyst index and blood urea nitrogen, with less cyst cell proliferation, inflammation and fibrosis. Single-nucleus RNA sequencing showed marked reductions in disease-specific cyst cell populations, and metabolomics showed a reversal of ADPKD-associated metabolic changes.",
+      "The human part was an exploratory, single-center, open-label, non-randomized pilot study of 18 patients with ADPKD: 12 who opted for FMD and 6 controls, over 3 monthly FMD cycles. According to the abstract, the diet was well tolerated and feasible, with favorable adherence and alterations in circulating energy metabolites.",
+      "The limits matter here. Patients chose their own group, the study was small and lasted three months, and the abstract reports no effect on kidney volume or kidney function in people. The authors describe the human data as preliminary evidence supporting further investigation. This is not a reason to start fasting regimens without medical supervision, especially with reduced kidney function.",
+      "The result fits a line of research on metabolism in ADPKD that began with food restriction in mice in 2016 and continued with ketogenic diets, which are covered on our keto page."
+    ],
+    "relatedDrugs": [],
+    "sourceUrl": "https://doi.org/10.1152/ajprenal.90131.2026",
+    "sourceName": "Am J Physiol Renal Physiol (DOI)",
+    "tags": ["fasting-mimicking-diet", "dietary", "preclinical", "pilot-study", "metabolism"]
   }
 ]
